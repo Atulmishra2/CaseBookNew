@@ -68,8 +68,8 @@ describe('components/tabs/todo/tab-todo.html & tab-todo.js - Master Calendar Sty
     const cssContent = fs.readFileSync(cssPath, 'utf8');
 
     // Title wrapper background same as tab background
-    expect(cssContent).toMatch(/\.todo-master-head\.board-head\s*\{[^}]*background:\s*transparent\s*!important/);
-    expect(cssContent).toMatch(/\.todo-master-head\.board-head\s*\{[^}]*box-shadow:\s*none\s*!important/);
+    expect(cssContent).toMatch(/\.todo-master-head\.board-head\s*\{[^}]*background:\s*transparent/);
+    expect(cssContent).toMatch(/\.todo-master-head\.board-head\s*\{[^}]*box-shadow:\s*none/);
 
     // Downside golden border is retained
     expect(cssContent).toMatch(/\.todo-master-head\.board-head::before\s*\{[^}]*var\(--cl-gold-light/);

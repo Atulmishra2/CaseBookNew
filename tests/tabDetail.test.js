@@ -254,4 +254,67 @@ describe("Case Detail Tab Suite (components/tabs/detail)", () => {
     expect(document.getElementById("detailSnapshotTableBody").textContent).toContain("Prathvipal");
     expect(document.getElementById("detailSnapshotTableBody").textContent).toContain("Banvari & others");
   });
+
+  it("11. Action Deck & Record Proceeding wire to openForwardDateModal and copyPassOverNote", () => {
+    window.openForwardDateModal = vi.fn();
+    window.copyPassOverNote = vi.fn();
+
+    window.initDetailTab();
+    window.loadCaseInDetailTab("CS/200/2026");
+
+    document.getElementById("detailActForwardDate").click();
+    expect(window.openForwardDateModal).toHaveBeenCalledWith("CS/200/2026");
+
+    document.getElementById("detailActPassOver").click();
+    expect(window.copyPassOverNote).toHaveBeenCalledWith("CS/200/2026");
+
+    document.getElementById("detailRecordProceedingBtn").click();
+    expect(window.openForwardDateModal).toHaveBeenCalledTimes(2);
+  });
+
+  it("12. docLink uses Lucide SVGs (no iconify-icon) and timeline buttons use scoped CSS classes", () => {
+    window.allCaseRecords[0].docLink = "https://example.com/file.pdf";
+    window.loadCaseInDetailTab("CS/200/2026");
+
+    const snapHtml = document.getElementById("detailSnapshotTableBody").innerHTML;
+    expect(snapHtml).not.toContain("iconify-icon");
+    expect(snapHtml).toContain("lucide lucide-file-text");
+    expect(snapHtml).toContain("lucide lucide-arrow-up-right");
+
+    const timelineHtml = document.getElementById("detailProceedingsTimelineStream").innerHTML;
+    expect(timelineHtml).toContain("timeline-act-btn");
+    expect(timelineHtml).not.toContain("#dc2626");
+  });
+
+  it("13. tab-detail.html and JS fallback template share identical action IDs and ledger headers", () => {
+    expect(detailHtml).toContain('id="detailRecordProceedingBtn"');
+    expect(detailHtml).toContain('id="detailAddDeadlineBtn"');
+    expect(detailHtml).toContain("<th>Transaction Type</th>");
+    expect(detailJs).toContain('id="detailRecordProceedingBtn"');
+    expect(detailJs).toContain('id="detailAddDeadlineBtn"');
+  });
+
+  it("14. State vs Accused case shows accused client on Client card and State on Opposite Party card", () => {
+    window.allCaseRecords = [
+      {
+        caseNo: "405/2025",
+        caseName: "State of U.P. vs Aasharam",
+        caseType: "criminal",
+        courtName: "ADJ EC Act",
+        nextHearing: "2026-12-16",
+        hearingProcess: "Apperance",
+        clientName: "Aasha Ram",
+        clientNumber: "1234567890"
+      }
+    ];
+    window.loadCaseInDetailTab("405/2025");
+
+    expect(document.getElementById("detailClientHeroName").textContent).toBe("Aasha Ram");
+    expect(document.getElementById("detailClientRoleText").textContent).toBe("Accused / Defense Client");
+    expect(document.getElementById("detailClientRelationTag").textContent).toBe("Accused");
+    expect(document.getElementById("detailClientContactBody").textContent).not.toContain("State of U.P.");
+    expect(document.getElementById("detailOpponentHeroName").textContent).toBe("State of U.P.");
+    expect(document.getElementById("detailOpponentContactBody").textContent).toContain("State of U.P.");
+    expect(document.getElementById("detailOpponentContactBody").textContent).not.toContain("Aasharam");
+  });
 });

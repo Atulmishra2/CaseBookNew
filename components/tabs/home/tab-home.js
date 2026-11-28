@@ -3643,12 +3643,12 @@ function renderCaseCards() {
   if (filtered.length === 0) {
     grid.innerHTML = `
       <div class="empty-state">
-        <div class="icon">🔍</div>
+        <div class="icon"><iconify-icon icon="lucide:search"></iconify-icon></div>
         <div class="msg">No cases match your criteria</div>
         <div>Try adjusting your status filter or clearing the search query.</div>
         <div>
-          <button type="button" class="btn btn-out" onclick="resetCaseCardsFilters()">🔄 Reset Filters</button>
-          <button type="button" class="btn btn-dark" onclick="showTab('add')">➕ Add New Case</button>
+          <button type="button" class="btn btn-out" onclick="resetCaseCardsFilters()"><iconify-icon icon="lucide:rotate-ccw"></iconify-icon> Reset Filters</button>
+          <button type="button" class="btn btn-dark" onclick="showTab('add')"><iconify-icon icon="lucide:plus"></iconify-icon> Add New Case</button>
         </div>
       </div>
     `;

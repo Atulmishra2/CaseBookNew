@@ -592,6 +592,52 @@ function extractParties(caseName, c = {}, isCriminal = false) {
   };
 }
 
+function normalizePartyKey(str) {
+  return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function resolveClientRepresentationSide({
+  pName,
+  rName,
+  clientRecordedName,
+  appearingForRaw,
+  isCriminal
+}) {
+  const pKey = normalizePartyKey(pName);
+  const rKey = normalizePartyKey(rName);
+  const cKey = normalizePartyKey(clientRecordedName);
+  const appKey = normalizePartyKey(appearingForRaw);
+  const appLower = String(appearingForRaw || "").toLowerCase().trim();
+
+  if (appLower) {
+    if (/\b(accused|defendant|respondent|defense|defence|opposite)\b/.test(appLower)) {
+      return "second";
+    }
+    if (/\b(plaintiff|petitioner|applicant|complainant|prosecution)\b/.test(appLower)) {
+      return "first";
+    }
+    if (appKey && rKey && (appKey === rKey || rKey.includes(appKey) || appKey.includes(rKey)) && appKey !== pKey) {
+      return "second";
+    }
+    if (appKey && pKey && (appKey === pKey || pKey.includes(appKey) || appKey.includes(pKey)) && appKey !== rKey) {
+      return "first";
+    }
+  }
+
+  if (cKey) {
+    const matchesR = Boolean(rKey && (cKey === rKey || (cKey.length >= 4 && (rKey.includes(cKey) || cKey.includes(rKey)))));
+    const matchesP = Boolean(pKey && (cKey === pKey || (cKey.length >= 4 && (pKey.includes(cKey) || cKey.includes(pKey)))));
+    if (matchesR && !matchesP) return "second";
+    if (matchesP && !matchesR) return "first";
+  }
+
+  if (isCriminal && /\bstate\b/i.test(String(pName || "")) && !/\bstate\b/i.test(String(clientRecordedName || ""))) {
+    return "second";
+  }
+
+  return "first";
+}
+
 // 3. Tab State
 let activeDetailSegmentIndex = 0;
 let currentDetailCase = null;
@@ -883,7 +929,9 @@ function loadCaseInDetailTab(caseIdentifier) {
   const actForward = container.querySelector("#detailActForwardDate");
   if (actForward) {
     actForward.onclick = () => {
-      if (typeof openForwardHearingModalByCaseNo === "function") {
+      if (typeof openForwardDateModal === "function") {
+        openForwardDateModal(caseNo);
+      } else if (typeof openForwardHearingModalByCaseNo === "function") {
         openForwardHearingModalByCaseNo(caseNo);
       } else if (typeof openForwardModal === "function") {
         openForwardModal(c);
@@ -894,7 +942,9 @@ function loadCaseInDetailTab(caseIdentifier) {
   const actPassOver = container.querySelector("#detailActPassOver");
   if (actPassOver) {
     actPassOver.onclick = () => {
-      if (typeof openPassOverSlipModal === "function") {
+      if (typeof copyPassOverNote === "function") {
+        copyPassOverNote(caseNo);
+      } else if (typeof openPassOverSlipModal === "function") {
         openPassOverSlipModal(caseNo);
       } else if (typeof generatePassOverSlip === "function") {
         generatePassOverSlip(c);
@@ -974,7 +1024,7 @@ function loadCaseInDetailTab(caseIdentifier) {
       snapHtml += `<tr><th>Case Remarks / Notes</th><td>${safeDetailHtml(remarkStr)}</td></tr>`;
     }
     if (c.docLink) {
-      snapHtml += `<tr><th>Document Link</th><td><a href="${safeDetailHtml(c.docLink)}" target="_blank" rel="noopener">📄 Open Case Document File ↗</a></td></tr>`;
+      snapHtml += `<tr><th>Document Link</th><td><a href="${safeDetailHtml(c.docLink)}" target="_blank" rel="noopener" class="detail-doc-link"><svg class="lucide lucide-file-text" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Open Case Document File <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></td></tr>`;
     }
     snapshotBody.innerHTML = snapHtml;
   }
@@ -1096,8 +1146,30 @@ function loadCaseInDetailTab(caseIdentifier) {
   const clientHeroRole = container.querySelector("#detailClientRoleText");
   const clientRelationTag = container.querySelector("#detailClientRelationTag");
 
-  const isClientDistinct = clientRecordedName && clientRecordedName.toLowerCase() !== pName.toLowerCase() && clientRecordedName.toLowerCase() !== rName.toLowerCase();
-  const displayName = clientRecordedName || pName;
+  const clientSide = resolveClientRepresentationSide({
+    pName,
+    rName,
+    clientRecordedName,
+    appearingForRaw,
+    isCriminal
+  });
+  const representedParty = clientSide === "second" ? rName : pName;
+  const oppositeParty = clientSide === "second" ? pName : rName;
+  const representedRoleLabel = clientSide === "second"
+    ? (isCriminal ? "Accused" : isFamily ? "Respondent" : isRevenue ? "Opposite Party" : "Defendant")
+    : (isCriminal ? "Complainant / State" : isFamily ? "Petitioner" : isRevenue ? "Applicant" : "Plaintiff");
+  const oppositeRoleLabel = clientSide === "second"
+    ? (isCriminal ? "Complainant / State" : isFamily ? "Petitioner" : isRevenue ? "Applicant" : "Plaintiff")
+    : (isCriminal ? "Accused" : isFamily ? "Respondent" : isRevenue ? "Opposite Party" : "Defendant");
+
+  const repKey = normalizePartyKey(representedParty);
+  const cliKey = normalizePartyKey(clientRecordedName);
+  const isClientDistinct = Boolean(
+    clientRecordedName &&
+    cliKey !== repKey &&
+    !(cliKey.length >= 4 && repKey && (repKey.includes(cliKey) || cliKey.includes(repKey)))
+  );
+  const displayName = clientRecordedName || representedParty;
 
   if (clientHeroName) clientHeroName.textContent = displayName;
   if (clientHeroAvatar) {
@@ -1110,23 +1182,27 @@ function loadCaseInDetailTab(caseIdentifier) {
   }
   if (clientHeroRole) {
     clientHeroRole.textContent = isClientDistinct
-      ? `Client (Appearing for ${pName})`
-      : (normType === "criminal" ? "Appearing Litigant / Complainant" : "Plaintiff / Petitioner");
+      ? `Client (Appearing for ${representedParty})`
+      : (clientSide === "second" && isCriminal ? "Accused / Defense Client" : representedRoleLabel);
   }
   if (clientRelationTag) {
-    clientRelationTag.textContent = isClientDistinct ? "Client" : (normType === "criminal" ? "Complainant" : "Plaintiff");
+    clientRelationTag.textContent = isClientDistinct ? "Client" : representedRoleLabel;
   }
 
   const oppHeroName = container.querySelector("#detailOpponentHeroName");
   const oppHeroAvatar = container.querySelector("#detailOpponentAvatar");
-  if (oppHeroName) oppHeroName.textContent = rName;
+  const oppHeroRole = container.querySelector("#detailOpponentRoleText");
+  if (oppHeroName) oppHeroName.textContent = oppositeParty;
   if (oppHeroAvatar) {
-    oppHeroAvatar.textContent = rName
+    oppHeroAvatar.textContent = oppositeParty
       .split(" ")
       .filter(Boolean)
       .slice(0, 2)
       .map((w) => w[0].toUpperCase())
       .join("") || "OP";
+  }
+  if (oppHeroRole) {
+    oppHeroRole.textContent = oppositeRoleLabel;
   }
 
   const clientContactBody = container.querySelector("#detailClientContactBody");
@@ -1135,7 +1211,7 @@ function loadCaseInDetailTab(caseIdentifier) {
       <tr><th>Full Name</th><td><strong>${safeDetailHtml(displayName)}</strong></td></tr>
     `;
     if (isClientDistinct) {
-      clientHtml += `<tr><th>Suit Representation</th><td>${safeDetailHtml(pName)} (Plaintiff / Litigant)</td></tr>`;
+      clientHtml += `<tr><th>Suit Representation</th><td>${safeDetailHtml(representedParty)} (${safeDetailHtml(representedRoleLabel)} / Litigant)</td></tr>`;
     }
     clientHtml += `
       <tr><th>Primary Contact</th><td>${phone ? `<a href="tel:${safeDetailHtml(phone)}"><svg class="lucide lucide-phone" style="display:inline-block;vertical-align:middle;margin-right:4px;" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${safeDetailHtml(phone)}</a>` : "No contact number recorded"}</td></tr>
@@ -1152,7 +1228,7 @@ function loadCaseInDetailTab(caseIdentifier) {
   const oppContactBody = container.querySelector("#detailOpponentContactBody");
   if (oppContactBody) {
     let oppHtml = `
-      <tr><th>Opposite Party</th><td><strong>${safeDetailHtml(rName)}</strong></td></tr>
+      <tr><th>Opposite Party</th><td><strong>${safeDetailHtml(oppositeParty)}</strong></td></tr>
       <tr><th>Opposite Counsel</th><td>${safeDetailHtml(c.opposingCounsel || c.oppositeAdvocate || "Not Disclosed")}</td></tr>
     `;
     if (c.opposingCounselPhone) {
@@ -1184,11 +1260,11 @@ function loadCaseInDetailTab(caseIdentifier) {
           const hStage = safeDetailHtml(hStageRaw);
           const hOrder = safeDetailHtml(h.remarks || h.notes || h.action_taken || h.order || "Case attended and proceedings recorded.");
           const actionBtns = hDateISO ? `
-            <div style="display:inline-flex; gap:6px; margin-left:auto;">
-              <button type="button" class="act" style="padding:3px 7px; font-size:11.5px;" title="Fix / Edit this hearing date" onclick="if (typeof promptEditHearingRecord === 'function') promptEditHearingRecord('${safeDetailHtml(caseNo)}', '${safeDetailHtml(hDateISO)}', '${safeDetailHtml(hStageRaw)}')">
+            <div class="timeline-action-group">
+              <button type="button" class="act timeline-act-btn" title="Fix / Edit this hearing date" onclick="if (typeof promptEditHearingRecord === 'function') promptEditHearingRecord('${safeDetailHtml(caseNo)}', '${safeDetailHtml(hDateISO)}', '${safeDetailHtml(hStageRaw)}')">
                 <svg class="lucide lucide-pencil" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
               </button>
-              <button type="button" class="act" style="padding:3px 7px; font-size:11.5px; color: var(--feedback-danger, #dc2626);" title="Delete / Revert this hearing date" onclick="if (typeof confirmDeleteHearingRecord === 'function') confirmDeleteHearingRecord('${safeDetailHtml(caseNo)}', '${safeDetailHtml(hDateISO)}')">
+              <button type="button" class="act timeline-act-btn danger" title="Delete / Revert this hearing date" onclick="if (typeof confirmDeleteHearingRecord === 'function') confirmDeleteHearingRecord('${safeDetailHtml(caseNo)}', '${safeDetailHtml(hDateISO)}')">
                 <svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
               </button>
             </div>
@@ -1212,7 +1288,7 @@ function loadCaseInDetailTab(caseIdentifier) {
       proceedingsStream.innerHTML = `
         <div style="text-align: center; color: var(--fg-muted); padding: 24px;">
           <p>No past hearing proceedings recorded yet.</p>
-          <button type="button" class="act primary-sm" onclick="if (typeof openForwardHearingModalByCaseNo === 'function') openForwardHearingModalByCaseNo('${safeDetailHtml(caseNo)}');">
+          <button type="button" class="act primary-sm" onclick="if (typeof openForwardDateModal === 'function') { openForwardDateModal('${safeDetailHtml(caseNo)}'); } else if (typeof openForwardHearingModalByCaseNo === 'function') { openForwardHearingModalByCaseNo('${safeDetailHtml(caseNo)}'); }">
             Log First Proceeding
           </button>
         </div>
@@ -1616,8 +1692,12 @@ function initDetailTab() {
   const recordProcBtn = container.querySelector("#detailRecordProceedingBtn");
   if (recordProcBtn) {
     recordProcBtn.addEventListener("click", () => {
-      if (currentDetailCase && typeof openForwardHearingModalByCaseNo === "function") {
-        openForwardHearingModalByCaseNo(currentDetailCase.caseNo || currentDetailCase.criminalCaseNumber || currentDetailCase.case_number);
+      if (!currentDetailCase) return;
+      const targetNo = currentDetailCase.caseNo || currentDetailCase.criminalCaseNumber || currentDetailCase.case_number;
+      if (typeof openForwardDateModal === "function") {
+        openForwardDateModal(targetNo);
+      } else if (typeof openForwardHearingModalByCaseNo === "function") {
+        openForwardHearingModalByCaseNo(targetNo);
       }
     });
   }

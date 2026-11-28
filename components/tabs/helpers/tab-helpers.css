@@ -9,7 +9,7 @@
 :is(#helpers, [data-helpers-scope]),
 :is(#helpers, [data-helpers-scope]) .helpers-tab-container {
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -20,8 +20,8 @@
 /* ─── 1. Header Banner ─────────────────────────────────────────── */
 :is(#helpers, [data-helpers-scope]) .board-head.helpers-master-head,
 :is(#helpers, [data-helpers-scope]) .helpers-master-head {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl, 14px);
   padding: 16px 20px;
   display: flex;
@@ -50,7 +50,7 @@
   height: 40px;
   border-radius: var(--radius-md, 8px);
   background: var(--brand-soft, rgba(227, 179, 65, 0.12));
-  color: var(--accent, #d97706);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,20 +58,20 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .crest svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-title {
   font-size: 20px;
   font-weight: 800;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   letter-spacing: -0.02em;
 }
 
 :is(#helpers, [data-helpers-scope]) .sub {
   font-size: 13px;
-  color: var(--fg-muted, #64748b);
+  color: var(--fg-muted);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -83,7 +83,7 @@
   padding: 2px 8px;
   border-radius: var(--radius-full, 9999px);
   background: var(--brand-soft, rgba(227, 179, 65, 0.12));
-  color: var(--accent, #d97706);
+  color: var(--accent);
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -98,8 +98,8 @@
   font-size: 13px;
   font-weight: 700;
   border-radius: var(--radius-md, 8px);
-  background: var(--action-bg, var(--brand, #1e293b));
-  color: var(--action-fg, #ffffff);
+  background: var(--action-bg, var(--brand));
+  color: var(--action-fg);
   border: 1px solid var(--btn-glow-border, rgba(227, 179, 65, 0.4));
   box-shadow: var(--btn-glow-shadow, 0 0 16px rgba(212, 160, 23, 0.25));
   cursor: pointer;
@@ -114,8 +114,8 @@
 
 /* ─── 2. Search Toolbar ────────────────────────────────────────── */
 :is(#helpers, [data-helpers-scope]) .contacts-toolbar {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
   padding: 12px 16px;
   display: flex;
@@ -133,25 +133,35 @@
   gap: 10px;
   padding: 8px 12px;
   min-height: 44px;
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
-  background: var(--bg-surface-raised, #ffffff);
+  background: var(--bg-surface-raised);
   box-sizing: border-box;
   transition: border-color var(--transition-fast, 150ms ease), box-shadow var(--transition-fast, 150ms ease);
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-search-box:focus-within {
-  border-color: var(--border-focus, #d97706);
-  box-shadow: var(--shadow-focus, 0 0 0 2px rgba(217, 119, 6, 0.2));
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-search-input {
   width: 100%;
   border: none;
   background: transparent;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-size: 13.5px;
   outline: none;
+  box-shadow: none;
+}
+
+:is(#helpers, [data-helpers-scope]) .contacts-search-input:focus,
+:is(#helpers, [data-helpers-scope]) .contacts-search-input:focus-visible,
+:is(#helpers, [data-helpers-scope]) .contacts-dropdown-search-input:focus,
+:is(#helpers, [data-helpers-scope]) .contacts-dropdown-search-input:focus-visible {
+  border: none;
+  outline: none;
+  box-shadow: none;
 }
 
 /* ─── 3. Contacts Cards Grid & Contact Cards ──────────────────── */
@@ -210,7 +220,7 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .contact-menu-trigger-btn svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -245,28 +255,28 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="blue"] {
-  background: #eff6ff; color: #2563eb; border-color: #bfdbfe;
+  background: var(--feedback-info-soft); color: var(--info-vivid); border-color: var(--info-border);
 }
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="purple"] {
-  background: #f5f3ff; color: #7c3aed; border-color: #ddd6fe;
+  background: var(--violet-soft); color: var(--violet); border-color: rgba(124, 58, 237, 0.25);
 }
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="emerald"] {
-  background: #ecfdf5; color: #059669; border-color: #a7f3d0;
+  background: var(--feedback-success-soft); color: var(--feedback-success); border-color: rgba(21, 128, 61, 0.25);
 }
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="rose"] {
-  background: #fff1f2; color: #e11d48; border-color: #fecdd3;
+  background: var(--feedback-danger-soft); color: var(--danger-rose); border-color: var(--danger-border-soft);
 }
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="amber"] {
-  background: #fffbeb; color: #d97706; border-color: #fde68a;
+  background: var(--feedback-warning-soft); color: var(--amber-vivid); border-color: var(--amber-soft-border);
 }
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="teal"] {
-  background: #f0fdfa; color: #0d9488; border-color: #99f6e4;
+  background: rgba(13, 148, 136, 0.1); color: var(--teal); border-color: rgba(13, 148, 136, 0.25);
 }
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="violet"] {
-  background: #faf5ff; color: #9333ea; border-color: #e9d5ff;
+  background: var(--violet-soft); color: var(--purple); border-color: rgba(147, 51, 234, 0.25);
 }
 :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="cyan"] {
-  background: #ecfeff; color: #0891b2; border-color: #a5f3fc;
+  background: rgba(8, 145, 178, 0.1); color: var(--cyan); border-color: rgba(8, 145, 178, 0.25);
 }
 
 :is(#helpers, [data-helpers-scope]) .contact-name {
@@ -308,7 +318,7 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .contact-court svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -362,7 +372,7 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .contact-action-btn svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -423,7 +433,7 @@
 :is(#helpers, [data-helpers-scope]) .contacts-empty-icon svg {
   width: 24px;
   height: 24px;
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
 }
 
@@ -461,7 +471,7 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-empty-action-btn svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -493,7 +503,7 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .modal-icon-badge svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
 }
 
@@ -611,7 +621,7 @@
 :is(#helpers, [data-helpers-scope]) .helper-btn-secondary svg,
 :is(#helpers, [data-helpers-scope]) .helper-btn-primary svg,
 :is(#helpers, [data-helpers-scope]) .helper-btn-danger svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -644,7 +654,7 @@
 :is(#helpers, [data-helpers-scope]) .helper-btn-danger {
   border: 1px solid transparent;
   background: var(--feedback-danger);
-  color: #ffffff;
+  color: var(--accent-ink);
   font-weight: var(--font-bold, 700);
 }
 
@@ -654,12 +664,12 @@
 
 /* ─── 4. Responsive Mobile Rules & Custom Dropdowns ────────────── */
 :is(#helpers, [data-helpers-scope]) .contacts-filter-select-hidden {
-  display: none !important;
-  position: absolute !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  display: none;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-toolbar-filters {
@@ -681,10 +691,10 @@
   gap: 8px;
   padding: 8px 12px;
   min-height: 44px;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -697,7 +707,7 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-dropdown-trigger:hover {
-  border-color: var(--border-default, #cbd5e1);
+  border-color: var(--border-default);
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-dropdown-label {
@@ -714,8 +724,8 @@
   width: 100%;
   min-width: 260px;
   max-width: calc(100vw - 32px);
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
   box-shadow: var(--shadow-xl, 0 10px 25px rgba(0, 0, 0, 0.15));
   z-index: 100;
@@ -732,7 +742,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-dropdown-search-input {
@@ -741,7 +751,7 @@
   outline: none;
   font-size: 13px;
   width: 100%;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-dropdown-list {
@@ -755,7 +765,7 @@
 :is(#helpers, [data-helpers-scope]) .contacts-dropdown-item {
   padding: 8px 14px;
   font-size: 13px;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -766,7 +776,7 @@
 :is(#helpers, [data-helpers-scope]) .contacts-dropdown-item:hover,
 :is(#helpers, [data-helpers-scope]) .contacts-dropdown-item.is-selected {
   background: var(--brand-soft, rgba(217, 119, 6, 0.1));
-  color: var(--accent, #d97706);
+  color: var(--accent);
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-secondary-btn {
@@ -776,10 +786,10 @@
   gap: 6px;
   padding: 8px 12px;
   min-height: 44px;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -787,13 +797,13 @@
 }
 
 :is(#helpers, [data-helpers-scope]) .contacts-secondary-btn:hover {
-  background: var(--bg-surface-raised, #f8fafc);
-  border-color: var(--border-default, #cbd5e1);
+  background: var(--bg-surface-raised);
+  border-color: var(--border-default);
 }
 
 @media (max-width: 768px) {
   :is(#helpers, [data-helpers-scope]) {
-    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0 !important;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
     box-sizing: border-box;
     max-width: 100%;
     overflow-x: hidden;
@@ -809,8 +819,8 @@
   :is(#helpers, [data-helpers-scope]) .board-head.helpers-master-head {
     flex-direction: column;
     align-items: stretch;
-    min-height: 0 !important;
-    height: auto !important;
+    min-height: 0;
+    height: auto;
   }
 
   :is(#helpers, [data-helpers-scope]) .contacts-count-pill {
@@ -824,13 +834,13 @@
   }
 
   :is(#helpers, [data-helpers-scope]) .contacts-search-box {
-    min-width: 0 !important;
-    width: 100% !important;
+    min-width: 0;
+    width: 100%;
     box-sizing: border-box;
   }
 
   :is(#helpers, [data-helpers-scope]) .contacts-toolbar-filters {
-    width: 100% !important;
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -839,13 +849,13 @@
 
   :is(#helpers, [data-helpers-scope]) .contacts-custom-dropdown {
     flex: 1 1 100%;
-    width: 100% !important;
+    width: 100%;
     box-sizing: border-box;
   }
 
   :is(#helpers, [data-helpers-scope]) .contacts-dropdown-trigger {
-    width: 100% !important;
-    min-height: 44px !important;
+    width: 100%;
+    min-height: 44px;
     justify-content: space-between;
     box-sizing: border-box;
   }
@@ -853,7 +863,7 @@
   :is(#helpers, [data-helpers-scope]) .contacts-add-btn,
   :is(#helpers, [data-helpers-scope]) .contacts-secondary-btn,
   :is(#helpers, [data-helpers-scope]) button {
-    min-height: 44px !important;
+    min-height: 44px;
   }
 
   :is(#helpers, [data-helpers-scope]) .contacts-secondary-btn {
@@ -869,39 +879,39 @@
   :is(#helpers, [data-helpers-scope]) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
   :is(#helpers, [data-helpers-scope]) select,
   :is(#helpers, [data-helpers-scope]) textarea {
-    font-size: 16px !important;
-    min-height: 44px !important;
+    font-size: 16px;
+    min-height: 44px;
   }
 }
 
 /* ─── 4. Dark Mode Modernization (Midnight Mode) ───────────────── */
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .board-head.helpers-master-head,
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .helpers-master-head {
-  background: var(--bg-surface, #1e293b);
-  border-color: var(--border-default, #334155);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contacts-title {
-  color: var(--fg-primary, #f8fafc);
+  color: var(--fg-primary);
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .sub {
-  color: var(--fg-secondary, #94a3b8);
+  color: var(--fg-secondary);
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .crest {
   background: var(--brand-soft, rgba(227, 179, 65, 0.14));
-  color: var(--accent, #e3b341);
+  color: var(--accent);
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contacts-count-pill {
   background: var(--brand-soft, rgba(227, 179, 65, 0.14));
-  color: var(--accent, #e3b341);
+  color: var(--accent);
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contacts-toolbar {
-  background: var(--bg-surface, #1e293b);
-  border-color: var(--border-default, #334155);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contacts-search-box {
@@ -955,28 +965,28 @@
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="blue"] {
-  background: rgba(96, 165, 250, 0.14); color: #60a5fa; border-color: rgba(96, 165, 250, 0.3);
+  background: rgba(96, 165, 250, 0.14); color: var(--info-dark); border-color: rgba(96, 165, 250, 0.3);
 }
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="purple"] {
-  background: rgba(167, 139, 250, 0.14); color: #a78bfa; border-color: rgba(167, 139, 250, 0.3);
+  background: rgba(167, 139, 250, 0.14); color: var(--violet-dark); border-color: rgba(167, 139, 250, 0.3);
 }
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="emerald"] {
-  background: rgba(74, 222, 128, 0.14); color: #4ade80; border-color: rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.14); color: var(--success-dark); border-color: rgba(74, 222, 128, 0.3);
 }
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="rose"] {
-  background: rgba(251, 113, 133, 0.14); color: #fb7185; border-color: rgba(251, 113, 133, 0.3);
+  background: rgba(251, 113, 133, 0.14); color: var(--danger-dark); border-color: rgba(251, 113, 133, 0.3);
 }
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="amber"] {
-  background: rgba(251, 191, 36, 0.14); color: #fbbf24; border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.14); color: var(--amber-bright); border-color: rgba(251, 191, 36, 0.3);
 }
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="teal"] {
-  background: rgba(45, 212, 191, 0.14); color: #2dd4bf; border-color: rgba(45, 212, 191, 0.3);
+  background: rgba(45, 212, 191, 0.14); color: var(--teal-dark); border-color: rgba(45, 212, 191, 0.3);
 }
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="violet"] {
-  background: rgba(192, 132, 252, 0.14); color: #c084fc; border-color: rgba(192, 132, 252, 0.3);
+  background: rgba(192, 132, 252, 0.14); color: var(--violet-dark); border-color: rgba(192, 132, 252, 0.3);
 }
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .contact-avatar[data-avatar-color="cyan"] {
-  background: rgba(34, 211, 238, 0.14); color: #22d3ee; border-color: rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.14); color: var(--cyan-dark); border-color: rgba(34, 211, 238, 0.3);
 }
 
 [data-theme="dark"] :is(#helpers, [data-helpers-scope]) .helper-btn-danger {

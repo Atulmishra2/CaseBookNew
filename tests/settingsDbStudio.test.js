@@ -187,16 +187,16 @@ describe('Settings Tab - GOD Mode Database Studio & Dummy Seeder Suite', () => {
 
   it('eradicates scrollbars across all GOD Mode components while supporting swipe/touch', () => {
     // Collection pills navigation scrollbar hidden
-    expect(cssContent).toMatch(/\.db-studio-collections-nav\s*\{[^}]*scrollbar-width:\s*none\s*!important/);
-    expect(cssContent).toMatch(/\.db-studio-collections-nav::-webkit-scrollbar\s*\{[^}]*display:\s*none\s*!important/);
+    expect(cssContent).toMatch(/\.db-studio-collections-nav\s*\{[^}]*scrollbar-width:\s*none/);
+    expect(cssContent).toMatch(/\.db-studio-collections-nav::-webkit-scrollbar\s*\{[^}]*display:\s*none/);
 
     // Data table wrapper scrollbar hidden
-    expect(cssContent).toMatch(/\.db-studio-table-wrap\s*\{[^}]*scrollbar-width:\s*none\s*!important/);
-    expect(cssContent).toMatch(/\.db-studio-table-wrap::-webkit-scrollbar\s*\{[^}]*display:\s*none\s*!important/);
+    expect(cssContent).toMatch(/\.db-studio-table-wrap\s*\{[^}]*scrollbar-width:\s*none/);
+    expect(cssContent).toMatch(/\.db-studio-table-wrap::-webkit-scrollbar\s*\{[^}]*display:\s*none/);
 
     // Global GOD Mode container scrollbar hidden
-    expect(cssContent).toMatch(/#settingsSubtabDbStudio,\s*#settingsSubtabDbStudio\s*\*\s*\{[^}]*scrollbar-width:\s*none\s*!important/);
-    expect(cssContent).toMatch(/#settingsSubtabDbStudio::-webkit-scrollbar,\s*#settingsSubtabDbStudio\s*\*::-webkit-scrollbar\s*\{[^}]*display:\s*none\s*!important/);
+    expect(cssContent).toMatch(/#settingsSubtabDbStudio,\s*#settingsSubtabDbStudio\s*\*\s*\{[^}]*scrollbar-width:\s*none/);
+    expect(cssContent).toMatch(/#settingsSubtabDbStudio::-webkit-scrollbar,\s*#settingsSubtabDbStudio\s*\*::-webkit-scrollbar\s*\{[^}]*display:\s*none/);
   });
 
   it('implements swipe navigation gestures and visual transition animations for GOD Mode', () => {

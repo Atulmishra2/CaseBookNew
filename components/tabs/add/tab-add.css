@@ -22,7 +22,7 @@
 }
 
 :is(#add, [data-add-scope]) svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -283,7 +283,7 @@
 }
 
 :is(#add, [data-add-scope]) .hidden-case-form {
-  display: none !important;
+  display: none;
 }
 
 @keyframes intakeFadeIn {
@@ -461,9 +461,9 @@
 
 :is(#add, [data-add-scope]) .court-input-wrapper select,
 :is(#add, [data-add-scope]) .court-input-wrapper .custom-dropdown {
-  flex: 1 1 0% !important;
-  min-width: 0 !important;
-  width: auto !important;
+  flex: 1 1 0%;
+  min-width: 0;
+  width: auto;
 }
 
 :is(#add, [data-add-scope]) .mini-court-btn {
@@ -766,7 +766,7 @@ html.dark :is(#add, [data-add-scope]) .remarks-coparties-box {
   }
 
   :is(#add, [data-add-scope]) .tab-card-wrapper {
-    padding: var(--space-3) var(--space-3) calc(88px + env(safe-area-inset-bottom, 16px)) var(--space-3) !important;
+    padding: var(--space-3) var(--space-3) calc(88px + env(safe-area-inset-bottom, 16px)) var(--space-3);
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -816,8 +816,8 @@ html.dark :is(#add, [data-add-scope]) .remarks-coparties-box {
   :is(#add, [data-add-scope]) input[type="url"],
   :is(#add, [data-add-scope]) select,
   :is(#add, [data-add-scope]) textarea {
-    font-size: 16px !important;
-    min-height: 44px !important;
+    font-size: 16px;
+    min-height: 44px;
   }
 
   :is(#add, [data-add-scope]) .intake-actions-bar {
@@ -828,7 +828,7 @@ html.dark :is(#add, [data-add-scope]) .remarks-coparties-box {
   :is(#add, [data-add-scope]) .intake-secondary-btn,
   :is(#add, [data-add-scope]) .intake-reset-btn,
   :is(#add, [data-add-scope]) .mini-court-btn {
-    min-height: 44px !important;
+    min-height: 44px;
   }
 
   :is(#add, [data-add-scope]) .form-submit-btn,

@@ -9,7 +9,7 @@
 :is(#hearing, [data-hearing-scope]),
 #hearing {
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   width: 100%;
   box-sizing: border-box;
 }
@@ -25,8 +25,8 @@
 /* ─── 1. Main Forward-Hearing Card & Header ────────────────────────── */
 :is(#hearing, [data-hearing-scope]) .card.fd-main-card,
 #hearing .card.fd-main-card {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl, 14px);
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
   overflow: hidden;
@@ -36,13 +36,13 @@
 :is(#hearing, [data-hearing-scope]) .card-header.fd-card-header-modern,
 #hearing .card-header.fd-card-header-modern {
   padding: 18px 24px;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  background: var(--bg-surface-raised, var(--bg-surface, #ffffff));
+  background: var(--bg-surface-raised, var(--bg-surface));
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-header-left,
@@ -57,8 +57,8 @@
   width: 42px;
   height: 42px;
   border-radius: var(--radius-lg, 10px);
-  background: var(--brand-soft, var(--warning-soft, rgba(217, 119, 6, 0.1)));
-  color: var(--accent, #d97706);
+  background: var(--brand-soft, var(--feedback-warning-soft, rgba(217, 119, 6, 0.1)));
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,7 +70,7 @@
 #hearing .fd-title {
   font-size: 18px;
   font-weight: 800;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   margin: 0 0 2px 0;
   letter-spacing: -0.01em;
 }
@@ -78,7 +78,7 @@
 :is(#hearing, [data-hearing-scope]) .card-header-subtitle,
 #hearing .card-header-subtitle {
   font-size: 12.5px;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
   display: block;
 }
 
@@ -91,9 +91,9 @@
   font-size: 12.5px;
   font-weight: 600;
   border-radius: var(--radius-lg, 10px);
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  color: var(--fg-primary, #0f172a);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-primary);
   cursor: pointer;
   transition: all var(--transition-fast, 150ms ease);
 }
@@ -101,7 +101,7 @@
 :is(#hearing, [data-hearing-scope]) .fd-btn-batch:hover,
 #hearing .fd-btn-batch:hover {
   background: var(--bg-subtle, var(--bg-surface-hover, rgba(0, 0, 0, 0.03)));
-  border-color: var(--border-default, #cbd5e1);
+  border-color: var(--border-default);
 }
 
 :is(#hearing, [data-hearing-scope]) .card-body.fd-card-body-modern,
@@ -128,10 +128,10 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-size: 14px;
   cursor: pointer;
   transition: all var(--transition-fast, 150ms ease);
@@ -142,7 +142,7 @@
 :is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger:focus,
 #hearing .custom-dropdown-trigger.fd-omni-search-trigger:hover,
 #hearing .custom-dropdown-trigger.fd-omni-search-trigger:focus {
-  border-color: var(--accent, #d97706);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--brand-soft, rgba(217, 119, 6, 0.15));
 }
 
@@ -156,7 +156,7 @@
 :is(#hearing, [data-hearing-scope]) .fd-omni-search-icon,
 #hearing .fd-omni-search-icon {
   font-size: 16px;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
 }
 
 :is(#hearing, [data-hearing-scope]) .custom-dropdown-menu.fd-omni-menu,
@@ -165,8 +165,8 @@
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: var(--bg-surface-raised, var(--bg-surface, #ffffff));
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised, var(--bg-surface));
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
   box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
   z-index: 50;
@@ -178,8 +178,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
   margin-bottom: 8px;
   box-sizing: border-box;
@@ -192,7 +192,7 @@
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  color: var(--fg-tertiary, var(--fg-muted, #94a3b8));
+  color: var(--fg-tertiary, var(--fg-muted));
   display: flex;
   align-items: center;
 }
@@ -203,10 +203,10 @@
 #hearing #hearingDropdownSearch {
   width: 100%;
   min-height: 38px;
-  padding: 8px 14px 8px 44px !important;
+  padding: 8px 14px 8px 44px;
   border: none;
   background: transparent;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-size: 13.5px;
   outline: none;
   box-sizing: border-box;
@@ -220,8 +220,8 @@
 
 :is(#hearing, [data-hearing-scope]) .case-details-card.fd-passport-card,
 #hearing .case-details-card.fd-passport-card {
-  background: var(--bg-surface-raised, var(--bg-surface, #ffffff));
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised, var(--bg-surface));
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
   padding: 14px 18px;
   display: flex;
@@ -248,7 +248,7 @@
 #hearing .case-detail-value.highlight {
   font-weight: 700;
   font-size: 14.5px;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-meta-strip-inner,
@@ -258,7 +258,7 @@
   gap: 12px;
   flex-wrap: wrap;
   font-size: 12.5px;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-meta-item,
@@ -270,7 +270,7 @@
 
 :is(#hearing, [data-hearing-scope]) .case-detail-value,
 #hearing .case-detail-value {
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-weight: 500;
 }
 
@@ -287,7 +287,7 @@
 #hearing .fd-col-header h4 {
   font-size: 14px;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   margin: 0 0 14px 0;
   display: flex;
   align-items: center;
@@ -310,9 +310,9 @@
   font-size: 12px;
   font-weight: 600;
   border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
   cursor: pointer;
   transition: all var(--transition-fast, 150ms ease);
   text-align: center;
@@ -321,15 +321,15 @@
 :is(#hearing, [data-hearing-scope]) .preset-btn:hover,
 #hearing .preset-btn:hover {
   background: var(--brand-soft, rgba(217, 119, 6, 0.08));
-  border-color: var(--accent, #d97706);
-  color: var(--accent, #d97706);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ─── 5. Calendar Widget Card ─────────────────────────────────────── */
 :is(#hearing, [data-hearing-scope]) .calendar-widget.fd-calendar-wrap,
 #hearing .calendar-widget.fd-calendar-wrap {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
   padding: 16px;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
@@ -360,9 +360,9 @@
 #hearing .dropdown-trigger.fd-cal-dd-trigger {
   padding: 6px 10px;
   border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -376,8 +376,8 @@
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
-  background: var(--bg-surface-raised, var(--bg-surface, #ffffff));
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised, var(--bg-surface));
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
   box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
   z-index: 40;
@@ -391,13 +391,13 @@
   padding: 6px 12px;
   font-size: 12.5px;
   cursor: pointer;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#hearing, [data-hearing-scope]) .dropdown-item.fd-cal-dd-item:hover,
 #hearing .dropdown-item.fd-cal-dd-item:hover {
   background: var(--brand-soft, rgba(217, 119, 6, 0.1));
-  color: var(--accent, #d97706);
+  color: var(--accent);
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-nav.fd-cal-header-right,
@@ -413,9 +413,9 @@
 #hearing .cal-today-btn {
   padding: 6px 10px;
   border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -430,7 +430,7 @@
 #hearing .cal-btn:hover,
 #hearing .cal-today-btn:hover {
   background: var(--bg-subtle, var(--bg-surface-hover, rgba(0, 0, 0, 0.04)));
-  border-color: var(--border-default, #cbd5e1);
+  border-color: var(--border-default);
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-grid.fd-cal-weekdays,
@@ -445,13 +445,13 @@
 #hearing .cal-day-name {
   font-size: 11px;
   font-weight: 700;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
   padding: 4px 0;
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-day-name.cal-day-sunday,
 #hearing .cal-day-name.cal-day-sunday {
-  color: var(--danger, #ef4444);
+  color: var(--danger);
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-days-grid.fd-cal-days,
@@ -473,7 +473,7 @@
   font-weight: 500;
   border-radius: var(--radius-md, 8px);
   cursor: pointer;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   transition: all var(--transition-fast, 150ms ease);
 }
 
@@ -484,14 +484,14 @@
 
 :is(#hearing, [data-hearing-scope]) .fd-cal-day.selected,
 #hearing .fd-cal-day.selected {
-  background: var(--accent, #d97706) !important;
-  color: var(--accent-ink, #ffffff) !important;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-cal-day.sunday,
 #hearing .fd-cal-day.sunday {
-  color: var(--danger, #ef4444);
+  color: var(--danger);
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-footer,
@@ -501,16 +501,16 @@
   justify-content: space-between;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  border-top: 1px solid var(--border-subtle);
   font-size: 12px;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
 }
 
 :is(#hearing, [data-hearing-scope]) .clear-btn,
 #hearing .clear-btn {
   background: transparent;
   border: none;
-  color: var(--accent, #d97706);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -519,8 +519,8 @@
 /* ─── 6. Section 3 — Unified Stage & Proceedings Card ─────────────── */
 :is(#hearing, [data-hearing-scope]) .fd-proceedings-unified-card,
 #hearing .fd-proceedings-unified-card {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
   padding: 18px;
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
@@ -540,9 +540,9 @@
 #hearing .quick-stage-chip {
   padding: 5px 10px;
   border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -552,25 +552,25 @@
 :is(#hearing, [data-hearing-scope]) .quick-stage-chip:hover,
 #hearing .quick-stage-chip:hover {
   background: var(--brand-soft, rgba(217, 119, 6, 0.08));
-  border-color: var(--accent, #d97706);
-  color: var(--accent, #d97706);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* iOS Settings-style Grouped Radio List for Stage */
 :is(#hearing, [data-hearing-scope]) #hearingStageRadioGrid.radio-grid,
 #hearing #hearingStageRadioGrid.radio-grid {
-  display: flex !important;
-  flex-direction: column !important;
-  border-radius: 14px !important;
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   overflow: hidden;
 }
 
 :is(#hearing, [data-hearing-scope]) #hearingStageRadioGrid .radio-item,
 #hearing #hearingStageRadioGrid .radio-item {
-  min-height: 52px !important;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  min-height: 52px;
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   padding: 0 16px;
@@ -593,8 +593,8 @@
 :is(#hearing, [data-hearing-scope]) #hearingStageRadioGrid .radio-item input[type="radio"],
 #hearing #hearingStageRadioGrid .radio-item input[type="radio"] {
   order: 2;
-  margin-left: auto !important;
-  accent-color: var(--accent, #d97706);
+  margin-left: auto;
+  accent-color: var(--accent);
   width: 18px;
   height: 18px;
 }
@@ -604,7 +604,7 @@
   order: 1;
   font-size: 14px;
   font-weight: 500;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 /* ─── 7. Court Order Snippets & Notes ──────────────────────────────── */
@@ -628,7 +628,7 @@
 #hearing .order-snippets-label {
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -647,7 +647,7 @@
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -656,7 +656,7 @@
 :is(#hearing, [data-hearing-scope]) .snippet-tab-btn.active,
 #hearing .snippet-tab-btn.active {
   background: var(--brand-soft, rgba(217, 119, 6, 0.12));
-  color: var(--accent, #d97706);
+  color: var(--accent);
 }
 
 :is(#hearing, [data-hearing-scope]) .order-snippets-list,
@@ -670,9 +670,9 @@
 #hearing .order-snippet-chip {
   padding: 5px 9px;
   border-radius: 6px;
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface-raised, var(--bg-surface, #ffffff));
-  color: var(--fg-primary, #0f172a);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-raised, var(--bg-surface));
+  color: var(--fg-primary);
   font-size: 11.5px;
   cursor: pointer;
   transition: all var(--transition-fast, 150ms ease);
@@ -680,18 +680,18 @@
 
 :is(#hearing, [data-hearing-scope]) .order-snippet-chip:hover,
 #hearing .order-snippet-chip:hover {
-  border-color: var(--accent, #d97706);
-  color: var(--accent, #d97706);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 :is(#hearing, [data-hearing-scope]) .notes-textarea.fd-auto-expand-textarea,
 #hearing .notes-textarea.fd-auto-expand-textarea {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
-  background: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
   font-size: 13.5px;
   font-family: inherit;
   resize: vertical;
@@ -701,7 +701,7 @@
 
 :is(#hearing, [data-hearing-scope]) .notes-textarea:focus,
 #hearing .notes-textarea:focus {
-  border-color: var(--accent, #d97706);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--brand-soft, rgba(217, 119, 6, 0.15));
 }
 
@@ -714,7 +714,7 @@
   gap: 12px;
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  border-top: 1px solid var(--border-subtle);
 }
 
 :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
@@ -728,8 +728,8 @@
   font-size: 14px;
   font-weight: 700;
   border-radius: var(--radius-lg, 10px);
-  background: var(--brand, var(--brand-primary, #1e293b));
-  color: var(--accent-ink, #ffffff);
+  background: var(--brand, var(--brand));
+  color: var(--accent-ink);
   border: 1px solid var(--btn-glow-border, var(--border-subtle));
   box-shadow: var(--btn-glow-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
   cursor: pointer;
@@ -740,8 +740,8 @@ html.dark :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
 [data-theme="dark"] :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
 html.dark #hearing #hearingSubmitBtn,
 [data-theme="dark"] #hearing #hearingSubmitBtn {
-  background: var(--accent, #d97706);
-  color: var(--accent-ink, #ffffff);
+  background: var(--accent);
+  color: var(--accent-ink);
   border: 1px solid var(--btn-glow-border, var(--gold-400));
 }
 
@@ -762,22 +762,22 @@ html.dark #hearing #hearingSubmitBtn,
 @media (max-width: 640px) {
   :is(#hearing, [data-hearing-scope]) .fd-container,
   #hearing .fd-container {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px));
   }
 
   :is(#hearing, [data-hearing-scope]) .card-body.fd-card-body-modern,
   #hearing .card-body.fd-card-body-modern {
-    padding: 14px 10px !important;
+    padding: 14px 10px;
   }
 
   :is(#hearing, [data-hearing-scope]) .card-header.fd-card-header-modern,
   #hearing .card-header.fd-card-header-modern {
-    padding: 14px 12px !important;
+    padding: 14px 12px;
   }
 
   :is(#hearing, [data-hearing-scope]) .fd-dual-grid,
   #hearing .fd-dual-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     width: 100%;
   }
@@ -790,8 +790,8 @@ html.dark #hearing #hearingSubmitBtn,
   #hearing .cal-left-column,
   #hearing .fd-column-proceedings,
   #hearing .cal-right-column {
-    min-width: 0 !important;
-    width: 100% !important;
+    min-width: 0;
+    width: 100%;
     box-sizing: border-box;
   }
 
@@ -832,44 +832,44 @@ html.dark #hearing #hearingSubmitBtn,
   #hearing #hearingStageDropdownSearch,
   #hearing .notes-textarea,
   #hearing #hearingWhatsAppPhoneInput {
-    font-size: 16px !important;
+    font-size: 16px;
   }
 
   :is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger,
   :is(#hearing, [data-hearing-scope]) #hearingStageDropdownTrigger,
   #hearing .custom-dropdown-trigger.fd-omni-search-trigger,
   #hearing #hearingStageDropdownTrigger {
-    min-height: 44px !important;
+    min-height: 44px;
   }
 
   :is(#hearing, [data-hearing-scope]) .preset-btn,
   #hearing .preset-btn {
-    min-height: 44px !important;
-    font-size: 13px !important;
-    padding: 8px 6px !important;
+    min-height: 44px;
+    font-size: 13px;
+    padding: 8px 6px;
   }
 
   :is(#hearing, [data-hearing-scope]) .quick-stage-chip,
   #hearing .quick-stage-chip {
-    min-height: 40px !important;
-    padding: 8px 12px !important;
-    font-size: 12.5px !important;
-    display: inline-flex !important;
-    align-items: center !important;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
   }
 
   :is(#hearing, [data-hearing-scope]) .order-snippet-chip,
   #hearing .order-snippet-chip {
-    min-height: 36px !important;
-    padding: 6px 10px !important;
-    font-size: 12px !important;
-    display: inline-flex !important;
-    align-items: center !important;
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
   }
 
   :is(#hearing, [data-hearing-scope]) .fd-meta-divider,
   #hearing .fd-meta-divider {
-    display: none !important;
+    display: none;
   }
 
   :is(#hearing, [data-hearing-scope]) .fd-meta-item,
@@ -885,8 +885,8 @@ html.dark #hearing #hearingSubmitBtn,
   #hearing .btn-whatsapp-action,
   #hearing .btn-report-reset,
   #hearing .btn-report-dismiss {
-    min-height: 46px !important;
-    padding: 10px 16px !important;
+    min-height: 46px;
+    padding: 10px 16px;
   }
 
   :is(#hearing, [data-hearing-scope]) .cal-header,
@@ -942,8 +942,8 @@ html.dark #hearing #hearingSubmitBtn,
 
   :is(#hearing, [data-hearing-scope]) .fd-cal-day,
   #hearing .fd-cal-day {
-    min-height: 44px !important;
-    min-width: 0 !important;
+    min-height: 44px;
+    min-width: 0;
     width: 100%;
     padding: 0;
   }
@@ -1014,7 +1014,7 @@ html.dark #hearing #hearingSubmitBtn,
 
   :is(#hearing, [data-hearing-scope]) .fd-cal-day,
   #hearing .fd-cal-day {
-    min-height: 44px !important;
+    min-height: 44px;
   }
 
   :is(#hearing, [data-hearing-scope]) .radio-item,

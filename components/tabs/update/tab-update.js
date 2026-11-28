@@ -980,7 +980,7 @@ function loadCaseForUpdate(caseNoToFind, caseTypeToFind, caseIdToFind) {
   if (!exactMatch && ((!caseNoToFind && matches.length > 1) || hasMultipleCollisions)) {
     const listToDisplay = hasMultipleCollisions ? exactMatches : matches;
     if (statusEl) {
-      let html = '<div class="update-search-candidates"><div class="candidate-header"><span>🔍 Found ' + listToDisplay.length + ' matches for "<em>' + escapeHtml(query) + '</em>":</span><small class="update-field-hint">Click a case below to load its details</small></div><div class="candidate-list">';
+      let html = '<div class="update-search-candidates"><div class="candidate-header"><span><iconify-icon icon="lucide:search"></iconify-icon> Found ' + listToDisplay.length + ' matches for "<em>' + escapeHtml(query) + '</em>":</span><small class="update-field-hint">Click a case below to load its details</small></div><div class="candidate-list">';
       listToDisplay.slice(0, 10).forEach(m => {
         const cNo = m.caseNo || m.criminalCaseNumber || '—';
         const cName = m.caseName || (m.plaintiff ? (m.plaintiff + ' vs ' + m.defendant) : (m.victimName ? (m.victimName + ' vs ' + m.accusedName) : '—'));
@@ -989,7 +989,7 @@ function loadCaseForUpdate(caseNoToFind, caseTypeToFind, caseIdToFind) {
         const cHearing = m.nextHearing && m.nextHearing !== '—' ? m.nextHearing : 'Undated';
         const cClient = m.clientName || m.criminalClientName || '—';
         const mId = m.id || '';
-        html += '<div class="candidate-item" onclick="loadCaseForUpdate(\'' + escapeHtml(cNo) + '\', \'' + escapeHtml(m.caseType || '') + '\', \'' + escapeHtml(mId) + '\')"><div class="candidate-item-info"><div class="candidate-item-title"><strong>' + escapeHtml(cNo) + '</strong><span class="case-badge ' + (m.caseType || 'civil').toLowerCase() + '">' + cType + '</span><span>' + escapeHtml(cName) + '</span></div><div class="candidate-item-meta"><span>🏛️ ' + escapeHtml(cCourt) + '</span><span>📅 Next: ' + escapeHtml(cHearing) + '</span><span>👤 Client: ' + escapeHtml(cClient) + '</span></div></div><button type="button" class="candidate-select-btn" onclick="event.stopPropagation(); loadCaseForUpdate(\'' + escapeHtml(cNo) + '\', \'' + escapeHtml(m.caseType || '') + '\', \'' + escapeHtml(mId) + '\');">Select &amp; Edit ➔</button></div>';
+        html += '<div class="candidate-item" onclick="loadCaseForUpdate(\'' + escapeHtml(cNo) + '\', \'' + escapeHtml(m.caseType || '') + '\', \'' + escapeHtml(mId) + '\')"><div class="candidate-item-info"><div class="candidate-item-title"><strong>' + escapeHtml(cNo) + '</strong><span class="case-badge ' + (m.caseType || 'civil').toLowerCase() + '">' + cType + '</span><span>' + escapeHtml(cName) + '</span></div><div class="candidate-item-meta"><span><iconify-icon icon="lucide:landmark"></iconify-icon> ' + escapeHtml(cCourt) + '</span><span><iconify-icon icon="lucide:calendar"></iconify-icon> Next: ' + escapeHtml(cHearing) + '</span><span><iconify-icon icon="lucide:user"></iconify-icon> Client: ' + escapeHtml(cClient) + '</span></div></div><button type="button" class="candidate-select-btn" onclick="event.stopPropagation(); loadCaseForUpdate(\'' + escapeHtml(cNo) + '\', \'' + escapeHtml(m.caseType || '') + '\', \'' + escapeHtml(mId) + '\');">Select &amp; Edit <iconify-icon icon="lucide:arrow-right"></iconify-icon></button></div>';
       });
       html += '</div></div>';
       statusEl.innerHTML = html;

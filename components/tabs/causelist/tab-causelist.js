@@ -597,7 +597,7 @@ if (typeof getCasePreviousHearingDisplay !== "undefined")
  * Resolves filing date or criminal police station & crime info.
  */
 function getCaseFilingOrForumInfo(c) {
-  if (!c) return { label: "Filing Date", value: "—", icon: "fa-regular fa-calendar-days", iconSvg: '<svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>' };
+  if (!c) return { label: "Filing Date", value: "—", icon: "lucide-calendar", iconSvg: '<svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>' };
   const cType = (c.caseType || c.case_type || "civil").toLowerCase();
 
   if (cType === "criminal" || cType === "state") {
@@ -613,7 +613,7 @@ function getCaseFilingOrForumInfo(c) {
     return {
       label: "Police Station / FIR",
       value: parts.length > 0 ? parts.join(" · ") : "—",
-      icon: "fa-solid fa-shield-halved",
+      icon: "lucide-shield",
       iconSvg: '<svg class="lucide lucide-shield" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
     };
   }
@@ -629,7 +629,7 @@ function getCaseFilingOrForumInfo(c) {
   return {
     label: "Filing Date",
     value: val,
-    icon: "fa-regular fa-calendar-days",
+    icon: "lucide-calendar",
     iconSvg: '<svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>',
   };
 }

@@ -80,6 +80,29 @@
   --info-dark:         #60A5FA;
   --info-dark-soft:    rgba(96, 165, 250, 0.14);
 
+  /* ── Extended Category & Brand Accents ── */
+  --violet:            #7C3AED;
+  --purple:            #9333EA;
+  --violet-dark:       #A78BFA;
+  --violet-soft:       rgba(124, 58, 237, 0.12);
+  --whatsapp:          #25D366;
+  --whatsapp-dark:     #128C7E;
+  --danger-vivid:      #EF4444;
+  --danger-hover:      #DC2626;
+  --danger-rose:       #E11D48;
+  --danger-border-soft: #FECACA;
+  --danger-border:     #FCA5A5;
+  --amber-bright:      #FBBF24;
+  --amber-vivid:       #D97706;
+  --amber-soft-border: #FDE68A;
+  --info-vivid:        #2563EB;
+  --info-border:       #93C5FD;
+  --teal:              #0D9488;
+  --teal-dark:         #2DD4BF;
+  --cyan:              #0891B2;
+  --cyan-dark:         #22D3EE;
+  --surface-midnight:  #0F1729;
+
   /* ─────────────────────────────────────────────
      SEMANTIC · LIGHT (DEFAULT)
      ───────────────────────────────────────────── */
@@ -98,6 +121,9 @@
   --fg-primary:     #0F172A;
   --fg-secondary:   #475569;
   --fg-tertiary:    #64748B;
+  --fg-muted:       var(--fg-tertiary);
+  --p-slate-600:    var(--fg-secondary);
+  --cl-gold-light:  var(--accent);
   --fg-brand:       var(--slate-800);
   --fg-accent:      var(--gold-600);
 
@@ -270,7 +296,7 @@ body.dark,
   /* surfaces */
   --bg-page:        var(--night-400);
   --bg-surface:     var(--night-200);
-  --bg-surface-raised: var(--night-50);
+  --bg-surface-raised: #232635;
   --bg-surface-hover:  rgba(255, 255, 255, 0.05);
   --bg-subtle:      var(--night-300);
   --bg-band:        var(--night-300);
@@ -279,15 +305,15 @@ body.dark,
 
   /* foreground */
   --fg-primary:     #F5F4F0;
-  --fg-secondary:   var(--paper-500);
-  --fg-tertiary:    #6B6762;
+  --fg-secondary:   #A6AEBF;
+  --fg-tertiary:    #828BA0;
   --fg-brand:       var(--slate-400);
   --fg-accent:      var(--gold-400);
 
   /* borders - SOFT & SUBTLE IN DARK */
-  --border-default: var(--night-50);
-  --border-subtle:  var(--night-100);
-  --border-strong:  #3D4050;
+  --border-default: #35394B;
+  --border-subtle:  #262938;
+  --border-strong:  #4A4F66;
   --border-focus:   var(--gold-400);
 
   /* brand */
@@ -334,7 +360,7 @@ body.dark,
   --shadow-md:    0 4px 14px -6px rgba(0, 0, 0, 0.55);
   --shadow-lg:    0 16px 40px -20px rgba(0, 0, 0, 0.70);
   --shadow-xl:    0 32px 80px -40px rgba(0, 0, 0, 0.85);
-  --shadow-focus: 0 0 0 3px rgba(227, 179, 65, 0.28);
+  --shadow-focus: 0 0 0 3px rgba(227, 179, 65, 0.24);
 }
 
 /* ═══════════════════════════════════════════════════════════

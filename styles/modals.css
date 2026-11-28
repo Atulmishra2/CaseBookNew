@@ -2507,6 +2507,13 @@ body.body-modal-open {
   transform: scale(1.1);
 }
 
+.cdp-nav-btn:focus-visible,
+.cdp-today-btn:focus-visible {
+  outline: 2px solid var(--border-focus) !important;
+  outline-offset: 2px;
+  box-shadow: var(--shadow-focus) !important;
+}
+
 .cdp-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -2790,44 +2797,44 @@ body.body-modal-open {
 
 /* Dark Mode Calibration */
 [data-theme="dark"] #archiveCaseModal .archive-modal-card {
-  background: var(--bg-surface, #1e293b);
-  border-color: var(--border-subtle, #334155);
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
 }
 
 [data-theme="dark"] #archiveCaseModal .archive-modal-header,
 [data-theme="dark"] #archiveCaseModal .archive-modal-footer {
-  background: var(--bg-surface-raised, #0f172a);
-  border-color: var(--border-subtle, #334155);
+  background: var(--bg-surface-raised);
+  border-color: var(--border-subtle);
 }
 
 [data-theme="dark"] #archiveCaseModal .archive-modal-body {
-  background: var(--bg-surface, #1e293b);
+  background: var(--bg-surface);
 }
 
 [data-theme="dark"] #archiveCaseModal .archive-reason-card {
-  background: var(--bg-surface-raised, #0f172a);
-  border-color: var(--border-default, #475569);
+  background: var(--bg-surface-raised);
+  border-color: var(--border-default);
 }
 
 [data-theme="dark"] #archiveCaseModal .archive-reason-card.is-selected {
-  border-color: var(--brand-gold, #E3B341);
-  background: rgba(227, 179, 65, 0.12);
-  box-shadow: 0 0 0 3px rgba(227, 179, 65, 0.14);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-focus);
 }
 
 [data-theme="dark"] #archiveCaseModal .archive-reason-card.is-selected .archive-radio-indicator {
-  border-color: var(--brand-gold, #E3B341);
-  background: var(--brand-gold, #E3B341);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 [data-theme="dark"] #archiveCaseModal .archive-reason-card.is-selected .archive-radio-indicator::after {
-  background: #1C1917;
+  background: var(--action-fg);
 }
 
 [data-theme="dark"] #archiveCaseModal .archive-note-textarea {
-  background: var(--bg-surface-raised, #0f172a);
-  border-color: var(--border-default, #475569);
-  color: var(--fg-primary, #f8fafc);
+  background: var(--bg-surface-raised);
+  border-color: var(--border-default);
+  color: var(--fg-primary);
 }
 
 /* Mobile Responsive (< 640px) */

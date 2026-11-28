@@ -29,7 +29,7 @@ describe('Forward Hearing tab responsive contract', () => {
 
   it('keeps the date, stage, disposal, and submit controls touch-friendly', () => {
     expect(hearingCss).toMatch(
-      /@media \(max-width: 480px\)[\s\S]*?#hearing \.fd-cal-day[\s\S]*?min-height: 44px !important/
+      /@media \(max-width: 480px\)[\s\S]*?#hearing \.fd-cal-day[\s\S]*?min-height: 44px/
     );
     expect(hearingCss).toMatch(
       /@media \(max-width: 480px\)[\s\S]*?#hearing \.radio-item[\s\S]*?min-height: 44px/
@@ -41,13 +41,13 @@ describe('Forward Hearing tab responsive contract', () => {
 
   it('styles hearing stages as an iOS settings-style grouped list', () => {
     expect(hearingCss).toMatch(
-      /#hearing #hearingStageRadioGrid\.radio-grid[\s\S]*?display: flex !important[\s\S]*?flex-direction: column !important[\s\S]*?border-radius: 14px !important/
+      /#hearing #hearingStageRadioGrid\.radio-grid[\s\S]*?display: flex[\s\S]*?flex-direction: column[\s\S]*?border-radius: 14px/
     );
     expect(hearingCss).toMatch(
-      /#hearing #hearingStageRadioGrid \.radio-item[\s\S]*?min-height: 52px !important[\s\S]*?border-bottom: 1px solid/
+      /#hearing #hearingStageRadioGrid \.radio-item[\s\S]*?min-height: 52px[\s\S]*?border-bottom: 1px solid/
     );
     expect(hearingCss).toMatch(
-      /#hearing #hearingStageRadioGrid \.radio-item input\[type="radio"\][\s\S]*?order: 2[\s\S]*?margin-left: auto !important/
+      /#hearing #hearingStageRadioGrid \.radio-item input\[type="radio"\][\s\S]*?order: 2[\s\S]*?margin-left: auto/
     );
   });
 });

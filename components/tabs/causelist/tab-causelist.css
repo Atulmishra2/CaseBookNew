@@ -9,7 +9,7 @@
 :is(#causelist, [data-causelist-scope]),
 .causelist-board-shell {
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   width: 100%;
   padding: 0;
   box-sizing: border-box;
@@ -19,8 +19,8 @@
 :is(#causelist, [data-causelist-scope]) .board.causelist-board-shell,
 :is(#causelist, [data-causelist-scope]).causelist-board-shell,
 .board.causelist-board-shell {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl, 14px);
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
   overflow: hidden;
@@ -30,8 +30,8 @@
 
 :is(#causelist, [data-causelist-scope]) .board-head {
   padding: 20px 24px;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface-raised, var(--bg-surface, #ffffff));
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface-raised, var(--bg-surface));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -55,8 +55,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-md, 8px);
-  background: var(--brand-soft, var(--warning-soft, rgba(217, 119, 6, 0.1)));
-  color: var(--accent, #d97706);
+  background: var(--brand-soft, var(--feedback-warning-soft, rgba(217, 119, 6, 0.1)));
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,13 +66,13 @@
 :is(#causelist, [data-causelist-scope]) .h1-text {
   font-size: 22px;
   font-weight: 800;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   letter-spacing: -0.02em;
 }
 
 :is(#causelist, [data-causelist-scope]) .sub {
   font-size: 13px;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
   display: flex;
   align-items: center;
   gap: 6px;
@@ -84,8 +84,8 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: var(--radius-full, 9999px);
-  background: var(--brand-soft, var(--warning-soft, rgba(217, 119, 6, 0.1)));
-  color: var(--accent, #d97706);
+  background: var(--brand-soft, var(--feedback-warning-soft, rgba(217, 119, 6, 0.1)));
+  color: var(--accent);
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -100,7 +100,7 @@
   font-weight: 600;
   border-radius: var(--radius-lg, 10px);
   background: rgba(37, 211, 102, 0.10);
-  color: #128C7E;
+  color: var(--whatsapp-dark);
   border: 1.5px solid rgba(37, 211, 102, 0.65);
   box-shadow: 0 0 0 1px rgba(37, 211, 102, 0.25), 0 0 12px -2px rgba(37, 211, 102, 0.35);
   cursor: pointer;
@@ -109,8 +109,8 @@
 
 :is(#causelist, [data-causelist-scope]) .wa-btn:hover {
   background: rgba(37, 211, 102, 0.18);
-  border-color: #25D366;
-  color: #075E54;
+  border-color: var(--whatsapp);
+  color: var(--whatsapp-dark);
   box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.35), 0 0 16px rgba(37, 211, 102, 0.45);
 }
 
@@ -121,15 +121,15 @@
 
 :is(#causelist, [data-causelist-scope]) .wa-btn:focus-visible {
   outline: none;
-  border-color: #25D366;
+  border-color: var(--whatsapp);
   box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.45), 0 0 14px rgba(37, 211, 102, 0.4);
 }
 
 /* ─── 2. Toolbar & Filters ─────────────────────────────────────────── */
 :is(#causelist, [data-causelist-scope]) .toolbar {
   padding: 14px 24px;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -143,22 +143,22 @@
   padding: 6px 12px;
   min-height: 40px;
   border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   cursor: pointer;
   position: relative;
   box-sizing: border-box;
 }
 
 :is(#causelist, [data-causelist-scope]) .ctl.ctl-date:focus-within {
-  border-color: var(--primary, #0284c7);
+  border-color: var(--info-vivid);
   box-shadow: 0 0 0 2px var(--primary-subtle, rgba(2, 132, 199, 0.15));
 }
 
 :is(#causelist, [data-causelist-scope]) .ctl.ctl-date .ctl-date-display {
   font-size: 13px;
   font-weight: 600;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   pointer-events: none;
   white-space: nowrap;
   user-select: none;
@@ -188,7 +188,7 @@
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .ctl.ctl-date .ctl-date-display {
-  color: var(--fg-primary, #f8fafc);
+  color: var(--fg-primary);
 }
 
 /* Cause List Court Custom Dropdown */
@@ -373,7 +373,7 @@
 :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdown .custom-dropdown-item.selected,
 .causelist-court-custom-dropdown .custom-dropdown-item.selected {
   background: var(--brand);
-  color: var(--accent-ink, #ffffff);
+  color: var(--accent-ink);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdown .custom-dropdown-item.selected,
@@ -386,7 +386,7 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 
 :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdown .custom-dropdown-item.selected *,
 .causelist-court-custom-dropdown .custom-dropdown-item.selected * {
-  color: inherit !important;
+  color: inherit;
 }
 
 :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdown .custom-dropdown-item .custom-dropdown-check,
@@ -414,8 +414,8 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 /* SEGMENTED BUTTON GROUP (QUICK DATE PRESETS) */
 :is(#causelist, #calendar) .chips {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) !important;
-  width: 100% !important;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
   gap: 6px;
 }
 
@@ -423,10 +423,10 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 .causelist-board-shell .chips {
   display: inline-grid;
   grid-template-columns: repeat(4, 1fr);
-  background-color: var(--bg-subtle, #f1f5f9);
+  background-color: var(--bg-subtle);
   padding: 3px;
   border-radius: var(--radius-lg, 10px);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  border: 1px solid var(--border-subtle);
   gap: 3px;
   box-sizing: border-box;
 }
@@ -435,10 +435,10 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   :is(#causelist, #calendar) .chips,
   :is(#causelist, [data-causelist-scope]) .chips,
   .causelist-board-shell .chips {
-    display: inline-grid !important;
-    grid-template-columns: repeat(4, minmax(84px, 1fr)) !important;
-    width: auto !important;
-    max-width: 440px !important;
+    display: inline-grid;
+    grid-template-columns: repeat(4, minmax(84px, 1fr));
+    width: auto;
+    max-width: 440px;
     margin-left: auto;
   }
 }
@@ -450,7 +450,7 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   border-radius: var(--radius-md, 7px);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -461,15 +461,15 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 
 :is(#causelist, [data-causelist-scope]) .chip:hover:not(.active),
 .causelist-board-shell .chip:hover:not(.active) {
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   background-color: var(--bg-subtle, rgba(0, 0, 0, 0.04));
 }
 
 :is(#causelist, [data-causelist-scope]) .chip.active,
 .causelist-board-shell .chip.active {
-  background-color: var(--bg-surface, #ffffff);
-  border-color: var(--border-subtle, #e2e8f0);
-  color: var(--accent, #d97706);
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--accent);
   font-weight: 700;
   box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.06));
 }
@@ -489,34 +489,34 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   padding: 64px 24px;
   text-align: center;
   gap: var(--space-2, 8px);
-  background: var(--bg-surface, #ffffff);
+  background: var(--bg-surface);
 }
 
 :is(#causelist, [data-causelist-scope]) .causelist-empty .empty-icon-wrap {
   width: 54px;
   height: 54px;
   border-radius: var(--radius-full, 9999px);
-  background-color: var(--success-soft, var(--feedback-success-soft, rgba(16, 185, 129, 0.12)));
-  color: var(--success, var(--feedback-success, #059669));
+  background-color: var(--feedback-success-soft, rgba(16, 185, 129, 0.12));
+  color: var(--feedback-success, var(--success));
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: var(--icon-xl, 26px);
-  border: 1px solid var(--success-soft, rgba(16, 185, 129, 0.2));
+  border: 1px solid color-mix(in srgb, var(--feedback-success) 22%, transparent);
   margin-bottom: 6px;
 }
 
 :is(#causelist, [data-causelist-scope]) .causelist-empty .empty-title {
   font-size: 15px;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   margin: 0;
   letter-spacing: -0.01em;
 }
 
 :is(#causelist, [data-causelist-scope]) .causelist-empty .empty-sub {
   font-size: 13px;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   margin: 0;
   max-width: 440px;
   line-height: var(--leading-normal, 1.5);
@@ -530,9 +530,9 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   padding: 9px 18px;
   min-height: 40px;
   border-radius: var(--radius-md, 8px);
-  background-color: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #cbd5e1);
-  color: var(--fg-primary, #0f172a);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--fg-primary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -541,15 +541,15 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 }
 
 :is(#causelist, [data-causelist-scope]) .causelist-empty .empty-action-btn:hover {
-  background-color: var(--bg-subtle, #f8fafc);
-  border-color: var(--border-strong, #94a3b8);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
   transform: translateY(-1px);
   box-shadow: var(--shadow-sm, 0 2px 4px rgba(0, 0, 0, 0.06));
 }
 
 :is(#causelist, [data-causelist-scope]) .case {
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface, #ffffff);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   transition: background var(--transition-fast, 150ms ease);
 }
 
@@ -564,13 +564,13 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   align-items: center;
   gap: 16px;
   padding: 10px 24px;
-  background-color: var(--bg-subtle, #f8fafc);
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   user-select: none;
 }
 
@@ -599,7 +599,7 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 :is(#causelist, [data-causelist-scope]) .c-title {
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   line-height: 1.4;
   word-break: break-word;
 }
@@ -617,32 +617,32 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 }
 
 :is(#causelist, [data-causelist-scope]) .engagement-status-pill svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
 
 :is(#causelist, [data-causelist-scope]) .engagement-status-pill.is-bail {
   background: var(--feedback-warning-soft, rgba(245, 158, 11, 0.12));
-  color: var(--feedback-warning, #d97706);
+  color: var(--feedback-warning);
   border: 1px solid rgba(245, 158, 11, 0.28);
 }
 
 :is(#causelist, [data-causelist-scope]) .engagement-status-pill.is-unappeared {
   background: var(--feedback-info-soft, rgba(37, 99, 235, 0.12));
-  color: var(--feedback-info, #2563eb);
+  color: var(--feedback-info);
   border: 1px solid rgba(37, 99, 235, 0.28);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .engagement-status-pill.is-bail {
   background: rgba(251, 146, 60, 0.14);
-  color: #fb923c;
+  color: var(--warning-dark);
   border-color: rgba(251, 146, 60, 0.35);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .engagement-status-pill.is-unappeared {
   background: rgba(96, 165, 250, 0.14);
-  color: #60a5fa;
+  color: var(--info-dark);
   border-color: rgba(96, 165, 250, 0.35);
 }
 
@@ -668,7 +668,7 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 }
 
 :is(#causelist, [data-causelist-scope]) .rep-pill svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -676,27 +676,27 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 /* Plaintiff / Petitioner / Applicant */
 :is(#causelist, [data-causelist-scope]) .rep-pill.pl {
   background-color: var(--feedback-info-soft, rgba(37, 99, 235, 0.08));
-  color: var(--feedback-info, #2563eb);
+  color: var(--feedback-info);
   border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
 /* Defendant / Accused / Respondent */
 :is(#causelist, [data-causelist-scope]) .rep-pill.df {
   background-color: rgba(139, 92, 246, 0.09);
-  color: #7c3aed;
+  color: var(--violet);
   border: 1px solid rgba(139, 92, 246, 0.22);
 }
 
 /* Dark theme overrides for rep-pill */
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .rep-pill.pl {
   background-color: rgba(96, 165, 250, 0.12);
-  color: #93c5fd;
+  color: var(--info-border);
   border-color: rgba(96, 165, 250, 0.28);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .rep-pill.df {
   background-color: rgba(167, 139, 250, 0.14);
-  color: #c4b5fd;
+  color: var(--violet-dark);
   border-color: rgba(167, 139, 250, 0.3);
 }
 
@@ -705,12 +705,12 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   align-items: center;
   gap: 7px;
   font-size: 12.5px;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   line-height: 1.35;
 }
 
 :is(#causelist, [data-causelist-scope]) .c-court svg {
-  color: var(--fg-tertiary, #94a3b8);
+  color: var(--fg-tertiary);
   flex-shrink: 0;
 }
 
@@ -718,7 +718,7 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   font-family: var(--font-mono, monospace);
   font-size: 12px;
   font-weight: 600;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   letter-spacing: -0.01em;
 }
 
@@ -737,31 +737,31 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 
 :is(#causelist, [data-causelist-scope]) .tag.civil {
   background-color: var(--feedback-info-soft, rgba(37, 99, 235, 0.1));
-  color: var(--feedback-info, #2563eb);
+  color: var(--feedback-info);
   border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
 :is(#causelist, [data-causelist-scope]) .tag.criminal {
   background-color: var(--feedback-danger-soft, rgba(239, 68, 68, 0.1));
-  color: var(--feedback-danger, #ef4444);
+  color: var(--feedback-danger);
   border: 1px solid rgba(239, 68, 68, 0.2);
 }
 
 :is(#causelist, [data-causelist-scope]) .tag.revenue {
   background-color: var(--feedback-warning-soft, rgba(217, 119, 6, 0.1));
-  color: var(--feedback-warning, #d97706);
+  color: var(--feedback-warning);
   border: 1px solid rgba(217, 119, 6, 0.2);
 }
 
 :is(#causelist, [data-causelist-scope]) .tag.family {
   background-color: var(--brand-soft, rgba(217, 119, 6, 0.1));
-  color: var(--accent, #d97706);
+  color: var(--accent);
   border: 1px solid var(--border-subtle, rgba(217, 119, 6, 0.2));
 }
 
 :is(#causelist, [data-causelist-scope]) .tag.corporate {
   background-color: var(--brand-soft, rgba(217, 119, 6, 0.1));
-  color: var(--accent, #d97706);
+  color: var(--accent);
   border: 1px solid var(--border-subtle, rgba(217, 119, 6, 0.2));
 }
 
@@ -769,376 +769,83 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--fg-tertiary, #94a3b8);
+  color: var(--fg-tertiary);
   transition: transform var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease);
 }
 
 :is(#causelist, [data-causelist-scope]) .case.open {
-  background-color: var(--bg-surface, #ffffff);
-  box-shadow: inset 3px 0 0 var(--accent, #d97706);
+  background-color: var(--bg-surface);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 :is(#causelist, [data-causelist-scope]) .case.open .chev {
   transform: rotate(180deg);
-  color: var(--accent, #d97706);
+  color: var(--accent);
 }
 
 :is(#causelist, [data-causelist-scope]) .case-body {
   display: none;
   padding: 18px 24px 22px 24px;
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-subtle, #f8fafc);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
 }
 
 :is(#causelist, [data-causelist-scope]) .case.open .case-body {
   display: block;
 }
 
-/* ─── 4c. Meta Ledger 3-Column Layout ──────────────────────────────── */
-:is(#causelist, [data-causelist-scope]) .meta-ledger-3col {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.35fr;
-  gap: 20px;
-  align-items: stretch;
-}
+/* [Meta Ledger & .ledger-actions-row inherited from styles/components.css] */
 
-:is(#causelist, [data-causelist-scope]) .ledger-col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-:is(#causelist, [data-causelist-scope]) .ledger-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-:is(#causelist, [data-causelist-scope]) .ledger-lbl {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--fg-secondary, #64748b);
-  width: 106px;
-  min-width: 106px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-:is(#causelist, [data-causelist-scope]) .ledger-lbl svg {
-  color: var(--fg-tertiary, #94a3b8);
-  flex-shrink: 0;
-}
-
-:is(#causelist, [data-causelist-scope]) .ledger-val {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--fg-primary, #0f172a);
-  word-break: break-word;
-}
-
-:is(#causelist, [data-causelist-scope]) .ledger-val.client-phone-num {
-  font-family: var(--font-mono, monospace);
-  font-size: 12.5px;
-}
-
-/* Remarks & Order Note Card */
-:is(#causelist, [data-causelist-scope]) .ledger-remarks-col {
-  background-color: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  border-left: 3px solid var(--accent, #d97706);
-  border-radius: var(--radius-md, 8px);
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  height: 100%;
-  box-sizing: border-box;
-  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.03));
-}
-
-:is(#causelist, [data-causelist-scope]) .remarks-header {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent, #d97706);
-}
-
-:is(#causelist, [data-causelist-scope]) .remarks-header svg {
-  color: var(--accent, #d97706);
-}
-
-:is(#causelist, [data-causelist-scope]) .remarks-body {
-  flex: 1;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--fg-primary, #0f172a);
-  font-style: italic;
-  display: flex;
-  align-items: center;
-}
-
-/* Integrated Bottom Action Bar with Primary Glow */
-:is(#causelist, [data-causelist-scope]) .ledger-actions-row {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 14px;
-  margin-top: 14px;
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
-  flex-wrap: wrap;
-}
-
-:is(#causelist, [data-causelist-scope]) .act {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 14px;
-  min-height: 36px;
-  border-radius: var(--radius-md, 8px);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--border-default, #cbd5e1);
-  background-color: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
-  text-decoration: none;
-  cursor: pointer;
-  box-sizing: border-box;
-  transition: background-color var(--transition-fast, 150ms ease),
-              border-color var(--transition-fast, 150ms ease),
-              box-shadow var(--transition-fast, 150ms ease),
-              transform var(--duration-tap, 120ms) var(--ease-spring, ease-out);
-  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.04));
-  user-select: none;
-}
-
-:is(#causelist, [data-causelist-scope]) .act:hover {
-  background-color: var(--bg-surface-raised, #f8fafc);
-  border-color: var(--border-strong, #94a3b8);
-  transform: translate3d(0, -1px, 0);
-  box-shadow: var(--shadow-sm, 0 2px 5px rgba(15, 23, 42, 0.07));
-}
-
-:is(#causelist, [data-causelist-scope]) .act:active {
-  transform: translate3d(0, 0, 0) scale(0.96);
-  box-shadow: none;
-}
-
-:is(#causelist, [data-causelist-scope]) .act:focus-visible {
-  outline: 2px solid var(--accent, #d97706);
-  outline-offset: 2px;
-}
-
-:is(#causelist, [data-causelist-scope]) .act.disabled,
-:is(#causelist, [data-causelist-scope]) .act:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  pointer-events: none;
-  transform: none;
-}
-
-:is(#causelist, [data-causelist-scope]) .act svg {
-  color: inherit !important;
-  stroke: currentColor;
-  flex-shrink: 0;
-}
-
-:is(#causelist, [data-causelist-scope]) .act.primary {
-  background-color: var(--action-bg, var(--brand)) !important;
-  color: var(--action-fg, var(--accent-ink, #ffffff)) !important;
-  border: 1px solid var(--btn-glow-border, rgba(180, 83, 9, 0.35)) !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(180, 83, 9, 0.16) !important;
-}
-
-:is(#causelist, [data-causelist-scope]) .act.primary:hover {
-  background-color: var(--action-bg-hover, var(--brand-hover)) !important;
-  border-color: var(--action-bg-hover, var(--brand-hover)) !important;
-  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.24) !important;
-}
-
-:is(#causelist, [data-causelist-scope]) .act-dossier {
-  color: var(--fg-primary);
-}
-
-:is(#causelist, [data-causelist-scope]) .act-call {
-  color: var(--feedback-info, var(--info, #2563eb)) !important;
-  background-color: var(--feedback-info-soft, var(--info-soft, rgba(37, 99, 235, 0.09))) !important;
-  border-color: color-mix(in srgb, var(--feedback-info, var(--info, #2563eb)) 28%, transparent) !important;
-}
-
-:is(#causelist, [data-causelist-scope]) .act-call:hover {
-  background-color: color-mix(in srgb, var(--feedback-info, var(--info, #2563eb)) 15%, transparent) !important;
-  border-color: color-mix(in srgb, var(--feedback-info, var(--info, #2563eb)) 55%, transparent) !important;
-}
-
-:is(#causelist, [data-causelist-scope]) .act-whatsapp {
-  color: var(--feedback-success, var(--success, #059669)) !important;
-  background-color: var(--feedback-success-soft, var(--success-soft, rgba(16, 185, 129, 0.09))) !important;
-  border-color: color-mix(in srgb, var(--feedback-success, var(--success, #059669)) 28%, transparent) !important;
-}
-
-:is(#causelist, [data-causelist-scope]) .act-whatsapp:hover {
-  background-color: color-mix(in srgb, var(--feedback-success, var(--success, #059669)) 15%, transparent) !important;
-  border-color: color-mix(in srgb, var(--feedback-success, var(--success, #059669)) 55%, transparent) !important;
-}
-
-:is(#causelist, [data-causelist-scope]) .act-passover {
-  color: var(--feedback-warning, var(--warning, #d97706)) !important;
-  background-color: var(--feedback-warning-soft, var(--warning-soft, rgba(217, 119, 6, 0.09))) !important;
-  border-color: color-mix(in srgb, var(--feedback-warning, var(--warning, #d97706)) 28%, transparent) !important;
-}
-
-:is(#causelist, [data-causelist-scope]) .act-passover:hover {
-  background-color: color-mix(in srgb, var(--feedback-warning, var(--warning, #d97706)) 15%, transparent) !important;
-  border-color: color-mix(in srgb, var(--feedback-warning, var(--warning, #d97706)) 55%, transparent) !important;
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover),
-html.dark :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover),
-body.dark :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover),
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover) {
-  background-color: var(--bg-surface, #1e293b);
-  border-color: var(--border-default, #475569);
-  color: var(--fg-primary, #f8fafc);
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover):hover,
-html.dark :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover):hover,
-body.dark :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover):hover,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp):not(.act-passover):hover {
-  background-color: var(--bg-surface-raised, #334155);
-  border-color: var(--border-strong, #64748b);
-  color: var(--fg-primary, #f8fafc);
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.act-call,
-html.dark :is(#causelist, [data-causelist-scope]) .act.act-call,
-body.dark :is(#causelist, [data-causelist-scope]) .act.act-call,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.act-call {
-  color: #60a5fa !important;
-  background-color: rgba(96, 165, 250, 0.14) !important;
-  border-color: rgba(96, 165, 250, 0.3) !important;
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.act-call:hover,
-html.dark :is(#causelist, [data-causelist-scope]) .act.act-call:hover,
-body.dark :is(#causelist, [data-causelist-scope]) .act.act-call:hover,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.act-call:hover {
-  background-color: rgba(96, 165, 250, 0.22) !important;
-  border-color: #60a5fa !important;
-}
+/* [.act inherited from styles/components.css] */
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .wa-btn,
 html.dark :is(#causelist, [data-causelist-scope]) .wa-btn,
 body.dark :is(#causelist, [data-causelist-scope]) .wa-btn,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .wa-btn {
-  background: rgba(37, 211, 102, 0.14) !important;
-  color: #25D366 !important;
-  border-color: rgba(37, 211, 102, 0.7) !important;
-  box-shadow: 0 0 0 1px rgba(37, 211, 102, 0.35), 0 0 14px -1px rgba(37, 211, 102, 0.4) !important;
+  background: rgba(37, 211, 102, 0.14);
+  color: var(--whatsapp);
+  border-color: rgba(37, 211, 102, 0.7);
+  box-shadow: 0 0 0 1px rgba(37, 211, 102, 0.35), 0 0 14px -1px rgba(37, 211, 102, 0.4);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .wa-btn:hover,
 html.dark :is(#causelist, [data-causelist-scope]) .wa-btn:hover,
 body.dark :is(#causelist, [data-causelist-scope]) .wa-btn:hover,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .wa-btn:hover {
-  background: rgba(37, 211, 102, 0.24) !important;
-  border-color: #25D366 !important;
-  color: #4ade80 !important;
-  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.5), 0 0 18px rgba(37, 211, 102, 0.55) !important;
+  background: rgba(37, 211, 102, 0.24);
+  border-color: var(--whatsapp);
+  color: var(--success-dark);
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.5), 0 0 18px rgba(37, 211, 102, 0.55);
 }
 
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.act-whatsapp,
-html.dark :is(#causelist, [data-causelist-scope]) .act.act-whatsapp,
-body.dark :is(#causelist, [data-causelist-scope]) .act.act-whatsapp,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.act-whatsapp {
-  color: #4ade80 !important;
-  background-color: rgba(74, 222, 128, 0.14) !important;
-  border-color: rgba(74, 222, 128, 0.3) !important;
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.act-whatsapp:hover,
-html.dark :is(#causelist, [data-causelist-scope]) .act.act-whatsapp:hover,
-body.dark :is(#causelist, [data-causelist-scope]) .act.act-whatsapp:hover,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.act-whatsapp:hover {
-  background-color: rgba(74, 222, 128, 0.22) !important;
-  border-color: #4ade80 !important;
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.act-passover,
-html.dark :is(#causelist, [data-causelist-scope]) .act.act-passover,
-body.dark :is(#causelist, [data-causelist-scope]) .act.act-passover,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.act-passover {
-  color: #fb923c !important;
-  background-color: rgba(251, 146, 60, 0.14) !important;
-  border-color: rgba(251, 146, 60, 0.3) !important;
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.act-passover:hover,
-html.dark :is(#causelist, [data-causelist-scope]) .act.act-passover:hover,
-body.dark :is(#causelist, [data-causelist-scope]) .act.act-passover:hover,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.act-passover:hover {
-  background-color: rgba(251, 146, 60, 0.22) !important;
-  border-color: #fb923c !important;
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.primary,
-html.dark :is(#causelist, [data-causelist-scope]) .act.primary,
-body.dark :is(#causelist, [data-causelist-scope]) .act.primary,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.primary {
-  background-color: var(--action-bg, #E3B341) !important;
-  color: var(--action-fg, #1C1917) !important;
-  border-color: var(--btn-glow-border, #EDC752) !important;
-  box-shadow: var(--btn-glow-shadow, 0 0 20px -2px rgba(227, 179, 65, 0.55)) !important;
-}
-
-[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .act.primary:hover,
-html.dark :is(#causelist, [data-causelist-scope]) .act.primary:hover,
-body.dark :is(#causelist, [data-causelist-scope]) .act.primary:hover,
-.theme-midnight :is(#causelist, [data-causelist-scope]) .act.primary:hover {
-  background-color: var(--action-bg-hover, #D99B26) !important;
-  border-color: var(--action-bg-hover, #D99B26) !important;
-  color: var(--action-fg, #1C1917) !important;
-}
+/* [.act inherited from styles/components.css] */
 
 /* Category Pills Dark Mode Tint & Token Parity */
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .tag.civil,
 html.dark :is(#causelist, [data-causelist-scope]) .tag.civil,
 body.dark :is(#causelist, [data-causelist-scope]) .tag.civil,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .tag.civil {
-  background-color: rgba(96, 165, 250, 0.14) !important;
-  color: #60a5fa !important;
-  border-color: rgba(96, 165, 250, 0.3) !important;
+  background-color: rgba(96, 165, 250, 0.14);
+  color: var(--info-dark);
+  border-color: rgba(96, 165, 250, 0.3);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .tag.criminal,
 html.dark :is(#causelist, [data-causelist-scope]) .tag.criminal,
 body.dark :is(#causelist, [data-causelist-scope]) .tag.criminal,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .tag.criminal {
-  background-color: rgba(248, 113, 113, 0.14) !important;
-  color: #f87171 !important;
-  border-color: rgba(248, 113, 113, 0.3) !important;
+  background-color: rgba(248, 113, 113, 0.14);
+  color: var(--danger-dark);
+  border-color: rgba(248, 113, 113, 0.3);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .tag.revenue,
 html.dark :is(#causelist, [data-causelist-scope]) .tag.revenue,
 body.dark :is(#causelist, [data-causelist-scope]) .tag.revenue,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .tag.revenue {
-  background-color: rgba(251, 146, 60, 0.14) !important;
-  color: #fb923c !important;
-  border-color: rgba(251, 146, 60, 0.3) !important;
+  background-color: rgba(251, 146, 60, 0.14);
+  color: var(--warning-dark);
+  border-color: rgba(251, 146, 60, 0.3);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .tag.family,
@@ -1149,9 +856,9 @@ body.dark :is(#causelist, [data-causelist-scope]) .tag.family,
 html.dark :is(#causelist, [data-causelist-scope]) .tag.corporate,
 body.dark :is(#causelist, [data-causelist-scope]) .tag.corporate,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .tag.corporate {
-  background-color: rgba(227, 179, 65, 0.14) !important;
-  color: #e3b341 !important;
-  border-color: rgba(227, 179, 65, 0.3) !important;
+  background-color: rgba(227, 179, 65, 0.14);
+  color: var(--gold-400);
+  border-color: rgba(227, 179, 65, 0.3);
 }
 
 /* Universal Docket Drawer Dark Mode Parity */
@@ -1159,40 +866,40 @@ body.dark :is(#causelist, [data-causelist-scope]) .tag.corporate,
 html.dark :is(#causelist, [data-causelist-scope]) .case-body,
 body.dark :is(#causelist, [data-causelist-scope]) .case-body,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .case-body {
-  background: var(--bg-subtle, #0f172a);
-  border-top-color: var(--border-subtle, #334155);
+  background: var(--bg-subtle);
+  border-top-color: var(--border-subtle);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .ledger-remarks-col,
 html.dark :is(#causelist, [data-causelist-scope]) .ledger-remarks-col,
 body.dark :is(#causelist, [data-causelist-scope]) .ledger-remarks-col,
 .theme-midnight :is(#causelist, [data-causelist-scope]) .ledger-remarks-col {
-  background-color: var(--bg-surface, #1e293b);
-  border-color: var(--border-subtle, #334155);
-  border-left-color: var(--gold-primary, #e3b341);
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  border-left-color: var(--gold-400);
 }
 
 /* ─── 5. Board Footer ──────────────────────────────────────────────── */
 :is(#causelist, [data-causelist-scope]) .foot {
   padding: 12px 24px;
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--bg-surface-raised, var(--bg-surface, #ffffff));
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface-raised, var(--bg-surface));
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
-  color: var(--fg-secondary, var(--fg-muted, #64748b));
+  color: var(--fg-secondary, var(--fg-muted));
 }
 
 /* ─── 6. Mobile Responsive Rules ───────────────────────────────────── */
 @media (max-width: 768px) {
   :is(#causelist, [data-causelist-scope]) .causelist-table-head {
-    display: none !important;
+    display: none;
   }
 
   :is(#causelist, [data-causelist-scope]) .board-head {
     padding: 12px 16px;
-    flex-direction: row !important;
+    flex-direction: row;
   }
 
   :is(#causelist, [data-causelist-scope]) .h1-text {
@@ -1206,7 +913,7 @@ body.dark :is(#causelist, [data-causelist-scope]) .ledger-remarks-col,
   }
 
   :is(#causelist, [data-causelist-scope]) .wa-btn span {
-    display: none !important;
+    display: none;
   }
 
   :is(#causelist, [data-causelist-scope]) .toolbar {
@@ -1278,9 +985,9 @@ body.dark :is(#causelist, [data-causelist-scope]) .ledger-remarks-col,
   }
 
   :is(#causelist, [data-causelist-scope]) .chips {
-    width: 100% !important;
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
   }
 

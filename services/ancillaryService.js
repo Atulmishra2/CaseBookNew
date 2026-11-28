@@ -17,12 +17,14 @@ async function addCourtToSupabase(courtInput) {
   const courtRecord = {
     court_name: trimmed,
     short_code: (isObj && courtInput.short_code) || (auditedMatch ? auditedMatch.short_code : ''),
+    criminal_short_code: (isObj && courtInput.criminal_short_code) || (auditedMatch ? (auditedMatch.criminal_short_code || '') : ''),
     civil_title: (isObj && courtInput.civil_title) || (auditedMatch ? auditedMatch.civil_title : trimmed),
     criminal_title: (isObj && courtInput.criminal_title) || (auditedMatch ? auditedMatch.criminal_title : trimmed),
     cadre: (isObj && courtInput.cadre) || (auditedMatch ? auditedMatch.cadre : 'General'),
     status: (isObj && courtInput.status) || (auditedMatch ? auditedMatch.status : 'ACTIVE'),
     remarks: (isObj && courtInput.remarks) || (auditedMatch ? auditedMatch.remarks : ''),
-    court_type: 'District Court'
+    court_type: (isObj && courtInput.court_type) || 'District Court',
+    sort_order: (isObj && typeof courtInput.sort_order === 'number') ? courtInput.sort_order : (auditedMatch && typeof auditedMatch.sort_order === 'number' ? auditedMatch.sort_order : 0)
   };
 
   if (supabaseClient) {

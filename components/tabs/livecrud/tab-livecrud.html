@@ -190,7 +190,47 @@
                     </select>
                     <span class="entries-label">entries per page</span>
                 </div>
-                <div class="showing-info" id="liveCrudTableCountBadge">Showing 0 of 0 rows</div>
+                <div class="lc-table-top-right">
+                    <div class="showing-info" id="liveCrudTableCountBadge">Showing 0 of 0 rows</div>
+                    <div class="lc-table-menu-wrap">
+                        <button
+                            type="button"
+                            class="btn-table-menu"
+                            id="liveCrudTableMenuBtn"
+                            onclick="toggleLiveCrudTableMenu(event)"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-controls="liveCrudTableMenu"
+                            title="Table Display Options"
+                            aria-label="Table Display Options"
+                        >
+                            <svg class="lucide lucide-ellipsis-vertical" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                        </button>
+                        <div
+                            class="lc-table-menu"
+                            id="liveCrudTableMenu"
+                            role="menu"
+                            aria-labelledby="liveCrudTableMenuBtn"
+                            onclick="event.stopPropagation()"
+                        >
+                            <div class="lc-table-menu-hdr">Table Options</div>
+                            <label class="lc-table-toggle-row" for="liveCrudScrollableToggle">
+                                <span class="lc-table-toggle-label">
+                                    <svg class="lucide lucide-move-horizontal" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" x2="22" y1="12" y2="12"/></svg>
+                                    <span>Make Scrollable</span>
+                                </span>
+                                <span class="lc-toggle-switch">
+                                    <input
+                                        type="checkbox"
+                                        id="liveCrudScrollableToggle"
+                                        onchange="toggleLiveCrudScrollableMode(this.checked)"
+                                    />
+                                    <span class="lc-toggle-slider" aria-hidden="true"></span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="table-scroll">

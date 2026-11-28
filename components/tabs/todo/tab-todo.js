@@ -1891,10 +1891,10 @@ function openTaskDetailsModal(taskId) {
   const priorityClass = task.priority || "medium";
   const priorityLabel =
     task.priority === "high"
-      ? "🔴 High (Urgent)"
+      ? '<iconify-icon icon="lucide:alert-circle"></iconify-icon> High (Urgent)'
       : task.priority === "normal"
-        ? "🔵 Normal"
-        : "🟡 Medium";
+        ? '<iconify-icon icon="lucide:circle"></iconify-icon> Normal'
+        : '<iconify-icon icon="lucide:alert-triangle"></iconify-icon> Medium';
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -1965,7 +1965,7 @@ function openTaskDetailsModal(taskId) {
               <div class="timeline-content">
                 <h4>${step.name}</h4>
                 <p>${step.date ? 'Completed on: ' + formatDateDMY(step.date) : (isNextStep ? 'Current pending action' : 'Sub-step')}
-                   ${!step.completed && !isNextStep ? ' <span class="step-locked-hint">🔒 locked</span>' : ''}
+                   ${!step.completed && !isNextStep ? ' <span class="step-locked-hint"><iconify-icon icon="lucide:lock"></iconify-icon> locked</span>' : ''}
                 </p>
               </div>
             </div>
@@ -1974,7 +1974,7 @@ function openTaskDetailsModal(taskId) {
             .join("")}
         </div>
         <div class="timeline-tips-note">
-          💡 Click any active or finished step to update progress
+          <iconify-icon icon="lucide:lightbulb"></iconify-icon> Click any active or finished step to update progress
         </div>
       </div>
     `;
@@ -1993,8 +1993,8 @@ function openTaskDetailsModal(taskId) {
 
   // Case link rendering
   const caseNumberContent = isGeneralTask
-    ? `<span class="detail-val-general">📌 General Task</span>`
-    : `<a href="javascript:void(0);" class="todo-case-link" onclick="closeTaskDetailsModal(); if (typeof searchCaseInRegister === 'function') { searchCaseInRegister('${task.caseNo}'); } else { showTab('all'); const inp = document.getElementById('allCasesSearchInput') || document.getElementById('globalSearch'); if (inp) { inp.value='${task.caseNo}'; inp.dispatchEvent(new Event('input', {bubbles:true})); } }" title="View Case Dossier">${task.caseNo} ↗</a>`;
+    ? `<span class="detail-val-general"><iconify-icon icon="lucide:pin"></iconify-icon> General Task</span>`
+    : `<a href="javascript:void(0);" class="todo-case-link" onclick="closeTaskDetailsModal(); if (typeof searchCaseInRegister === 'function') { searchCaseInRegister('${task.caseNo}'); } else { showTab('all'); const inp = document.getElementById('allCasesSearchInput') || document.getElementById('globalSearch'); if (inp) { inp.value='${task.caseNo}'; inp.dispatchEvent(new Event('input', {bubbles:true})); } }" title="View Case Dossier">${task.caseNo} <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>`;
 
   content.innerHTML = `
     <div class="task-modal-detail-wrapper">
@@ -2022,13 +2022,13 @@ function openTaskDetailsModal(taskId) {
 
         <div class="detail-item">
           <label>Target Deadline</label>
-          <span class="detail-deadline-val">📅 ${formatDateDMY(task.deadlineDate)} <small class="detail-diff-text">(${deadlineDiffText})</small></span>
+          <span class="detail-deadline-val"><iconify-icon icon="lucide:calendar"></iconify-icon> ${formatDateDMY(task.deadlineDate)} <small class="detail-diff-text">(${deadlineDiffText})</small></span>
         </div>
 
         ${!isGeneralTask && (task.caseName || task.court) ? `
           <div class="detail-item detail-item-full">
             <label>Parties &amp; Court</label>
-            <span class="detail-muted-info">${task.caseName || '—'}${task.court ? ' • 🏛️ ' + task.court : ''}</span>
+            <span class="detail-muted-info">${task.caseName || '—'}${task.court ? ' • <iconify-icon icon="lucide:landmark"></iconify-icon> ' + task.court : ''}</span>
           </div>
         ` : ''}
 
@@ -2375,7 +2375,7 @@ function openTaskReminderModal(taskId) {
         })
       : task.reminderDateTime;
     if (statusInfo)
-      statusInfo.innerHTML = `🟢 Current active reminder set for: <strong>${remFmt}</strong>`;
+      statusInfo.innerHTML = `<iconify-icon icon="lucide:bell-ring"></iconify-icon> Current active reminder set for: <strong>${remFmt}</strong>`;
     if (removeBtn) removeBtn.style.display = "inline-flex";
   } else {
     // Default to deadline morning 9:00 AM or tomorrow morning
@@ -2395,7 +2395,7 @@ function openTaskReminderModal(taskId) {
         dtInput.value = `${y}-${m}-${d}T09:00`;
       }
     }
-    if (statusInfo) statusInfo.innerHTML = "⚪ No active reminder currently set for this task.";
+    if (statusInfo) statusInfo.innerHTML = '<iconify-icon icon="lucide:bell-off"></iconify-icon> No active reminder currently set for this task.';
     if (removeBtn) removeBtn.style.display = "none";
   }
 

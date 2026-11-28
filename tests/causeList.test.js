@@ -97,8 +97,8 @@ describe('components/tabs/causelist/tab-causelist.js - Cause List Tab Initializa
     const css = fs.readFileSync(cssPath, 'utf-8');
     expect(css).toContain('SEGMENTED BUTTON GROUP (QUICK DATE PRESETS)');
     expect(css).toContain(':is(#causelist, #calendar) .chips');
-    expect(css).toContain('grid-template-columns: repeat(4, 1fr) !important;');
-    expect(css).toContain('width: 100% !important;');
+    expect(css).toContain('grid-template-columns: repeat(4, 1fr);');
+    expect(css).toContain('width: 100%;');
   });
 
   it('verifies mobile responsive layout: Row 1 icon-only WA button, Row 2 50% controls, Row 3 100% equal grid', () => {
@@ -107,15 +107,15 @@ describe('components/tabs/causelist/tab-causelist.js - Cause List Tab Initializa
 
     // Row 1: Header single row with icon-only WhatsApp button
     expect(css).toContain('.board-head');
-    expect(css).toContain('flex-direction: row !important;');
+    expect(css).toContain('flex-direction: row;');
     expect(css).toContain('.wa-btn span');
-    expect(css).toContain('display: none !important;');
+    expect(css).toContain('display: none;');
 
     // Row 2: 50% width Datepicker and Court dropdown
     expect(css).toContain('calc(50% - 4px)');
 
     // Row 3: 100% full width equal grid for date chips
-    expect(css).toContain('grid-template-columns: repeat(4, 1fr) !important;');
+    expect(css).toContain('grid-template-columns: repeat(4, 1fr);');
   });
 });
 

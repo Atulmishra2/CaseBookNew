@@ -8,7 +8,7 @@
 
 :is(#about, [data-about-scope]) {
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
@@ -26,9 +26,9 @@
 
 /* ─── 1. Hero Card ─────────────────────────────────────────────── */
 :is(#about, [data-about-scope]) .about-hero {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  border-top: 3px solid var(--accent, #a16207);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius-xl, 14px);
   padding: 22px 24px;
   display: flex;
@@ -50,7 +50,7 @@
   border-radius: var(--radius-lg, 10px);
   background: var(--brand-soft, rgba(227, 179, 65, 0.12));
   border: 1px solid var(--accent-soft, rgba(227, 179, 65, 0.25));
-  color: var(--accent, #a16207);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,7 +73,7 @@
 :is(#about, [data-about-scope]) .about-hero h2 {
   font-size: clamp(18px, 2.2vw, 22px);
   font-weight: 800;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   margin: 0;
   letter-spacing: -0.02em;
 }
@@ -85,7 +85,7 @@
   border-radius: var(--radius-full, 9999px);
   background: var(--brand-soft, rgba(227, 179, 65, 0.12));
   border: 1px solid var(--accent-soft, rgba(227, 179, 65, 0.25));
-  color: var(--accent, #a16207);
+  color: var(--accent);
   font-size: 11.5px;
   font-weight: 700;
   white-space: nowrap;
@@ -93,7 +93,7 @@
 
 :is(#about, [data-about-scope]) .about-tagline {
   font-size: 13.5px;
-  color: var(--fg-secondary, #475569);
+  color: var(--fg-secondary);
   margin: 0;
 }
 
@@ -102,7 +102,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  border-top: 1px solid var(--border-subtle);
 }
 
 :is(#about, [data-about-scope]) .about-status-chip {
@@ -111,22 +111,22 @@
   gap: 6px;
   padding: 5px 10px;
   border-radius: var(--radius-md, 8px);
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  color: var(--fg-secondary, #475569);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-secondary);
   font-size: 12px;
   font-weight: 600;
 }
 
 :is(#about, [data-about-scope]) .about-status-chip svg {
-  color: var(--accent, #a16207);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
 /* ─── 2. Documentation Banner & Actions ────────────────────────── */
 :is(#about, [data-about-scope]) .about-doc-banner {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl, 14px);
   padding: 22px 24px;
   margin-bottom: 20px;
@@ -144,8 +144,8 @@
   width: 46px;
   height: 46px;
   border-radius: var(--radius-md, 8px);
-  background: var(--feedback-info-soft, #eff6ff);
-  color: var(--feedback-info, #1d4ed8);
+  background: var(--feedback-info-soft);
+  color: var(--feedback-info);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,7 +164,7 @@
   padding: 3px 10px;
   border-radius: var(--radius-full, 9999px);
   background: var(--brand-soft, rgba(227, 179, 65, 0.12));
-  color: var(--accent, #a16207);
+  color: var(--accent);
   font-size: 11.5px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -173,14 +173,14 @@
 :is(#about, [data-about-scope]) .about-doc-content h3 {
   font-size: 18px;
   font-weight: 800;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   margin: 0 0 6px 0;
   letter-spacing: -0.01em;
 }
 
 :is(#about, [data-about-scope]) .about-doc-content p {
   font-size: 13.5px;
-  color: var(--fg-secondary, #475569);
+  color: var(--fg-secondary);
   line-height: 1.55;
   margin: 0 0 12px 0;
 }
@@ -197,15 +197,15 @@
   gap: 5px;
   padding: 4px 9px;
   border-radius: var(--radius-sm, 6px);
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  color: var(--fg-secondary, #475569);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-secondary);
   font-size: 11.5px;
   font-weight: 600;
 }
 
 :is(#about, [data-about-scope]) .doc-tag svg {
-  color: var(--feedback-success, #15803d);
+  color: var(--feedback-success);
   flex-shrink: 0;
 }
 
@@ -224,9 +224,9 @@
   padding: 12px 14px;
   min-height: 52px;
   border-radius: var(--radius-lg, 10px);
-  border: 1px solid var(--border-default, #cbd5e1);
-  background: var(--bg-surface-raised, #f8fafc);
-  color: var(--fg-primary, #0f172a);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-raised);
+  color: var(--fg-primary);
   text-decoration: none;
   text-align: left;
   cursor: pointer;
@@ -243,26 +243,26 @@
 }
 
 :is(#about, [data-about-scope]) .doc-action-btn:hover {
-  border-color: var(--accent, #a16207);
-  background: var(--bg-surface-hover, #f1f5f9);
+  border-color: var(--accent);
+  background: var(--bg-surface-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md, 0 4px 14px -6px rgba(28, 25, 23, 0.14));
 }
 
 :is(#about, [data-about-scope]) .doc-action-btn.doc-btn-primary {
-  background: var(--action-bg, #a16207);
-  border-color: var(--btn-glow-border, #e3b341);
-  color: var(--action-fg, #ffffff);
+  background: var(--action-bg);
+  border-color: var(--btn-glow-border);
+  color: var(--action-fg);
   box-shadow: var(--btn-glow-shadow, 0 0 16px -2px rgba(212, 160, 23, 0.45));
 }
 
 :is(#about, [data-about-scope]) .doc-action-btn.doc-btn-primary:hover {
-  background: var(--action-bg-hover, #854d0e);
-  border-color: var(--btn-glow-border, #e3b341);
+  background: var(--action-bg-hover);
+  border-color: var(--btn-glow-border);
 }
 
 :is(#about, [data-about-scope]) .doc-action-btn.doc-btn-primary small {
-  color: var(--action-fg, #ffffff);
+  color: var(--action-fg);
   opacity: 0.88;
 }
 
@@ -276,7 +276,7 @@
 :is(#about, [data-about-scope]) .doc-action-btn small {
   display: block;
   font-size: 11px;
-  color: var(--fg-tertiary, #64748b);
+  color: var(--fg-tertiary);
   margin-top: 2px;
 }
 
@@ -288,7 +288,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  border-top: 1px solid var(--border-subtle);
   margin-bottom: 10px;
 }
 
@@ -297,12 +297,12 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--fg-secondary, #475569);
+  color: var(--fg-secondary);
 }
 
 :is(#about, [data-about-scope]) .about-chapters-header small {
   font-size: 12px;
-  color: var(--fg-tertiary, #64748b);
+  color: var(--fg-tertiary);
 }
 
 :is(#about, [data-about-scope]) .about-doc-chapters-grid {
@@ -317,12 +317,12 @@
   gap: 8px;
   padding: 9px 12px;
   min-height: 40px;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md, 8px);
   font-size: 12px;
   font-weight: 600;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   text-decoration: none;
   transition: transform var(--transition-fast, 150ms ease),
     border-color var(--transition-fast, 150ms ease),
@@ -331,31 +331,31 @@
 }
 
 :is(#about, [data-about-scope]) .doc-chapter-pill svg {
-  color: var(--accent, #a16207);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
 :is(#about, [data-about-scope]) .doc-chapter-pill:hover {
-  border-color: var(--accent, #a16207);
+  border-color: var(--accent);
   background: var(--brand-soft, rgba(227, 179, 65, 0.12));
-  color: var(--accent, #a16207);
+  color: var(--accent);
   transform: translateY(-1px);
 }
 
 /* ─── 3. Collapsible Inline Manual Viewer ──────────────────────── */
 :is(#about, [data-about-scope]) .about-doc-inline-preview {
   margin-bottom: 20px;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #cbd5e1);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-xl, 14px);
   overflow: hidden;
   box-shadow: var(--shadow-md, 0 4px 14px -6px rgba(28, 25, 23, 0.14));
 }
 
 :is(#about, [data-about-scope]) .about-doc-preview-header {
-  background: var(--slate-900, #1d2033);
-  color: #ffffff;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--slate-900);
+  color: var(--accent-ink);
+  border-bottom: 1px solid var(--border-subtle);
   padding: 10px 18px;
   display: flex;
   align-items: center;
@@ -370,11 +370,11 @@
   gap: 10px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--accent-ink);
 }
 
 :is(#about, [data-about-scope]) .about-doc-preview-title svg {
-  color: var(--gold-400, #e3b341);
+  color: var(--gold-400);
   flex-shrink: 0;
 }
 
@@ -390,7 +390,7 @@
   align-items: center;
   gap: 6px;
   background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: var(--accent-ink);
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
@@ -408,7 +408,7 @@
 
 :is(#about, [data-about-scope]) .preview-tool-btn.close-btn {
   background: rgba(248, 113, 113, 0.2);
-  color: #fecaca;
+  color: var(--danger-border-soft);
   border-color: rgba(248, 113, 113, 0.4);
 }
 
@@ -421,7 +421,7 @@
   height: 680px;
   border: none;
   display: block;
-  background: var(--bg-page, #f5f6fa);
+  background: var(--bg-page);
 }
 
 /* ─── 4. Project Info & Architecture Grid ──────────────────────── */
@@ -432,8 +432,8 @@
 }
 
 :is(#about, [data-about-scope]) .about-card {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl, 14px);
   padding: 20px;
   box-shadow: var(--shadow-sm, 0 1px 2px rgba(28, 25, 23, 0.06));
@@ -445,7 +445,7 @@
   gap: 10px;
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 :is(#about, [data-about-scope]) .about-card-icon {
@@ -453,7 +453,7 @@
   height: 32px;
   border-radius: var(--radius-md, 8px);
   background: var(--brand-soft, rgba(227, 179, 65, 0.12));
-  color: var(--accent, #a16207);
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -464,13 +464,13 @@
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#about, [data-about-scope]) .about-card p,
 :is(#about, [data-about-scope]) .about-card li {
   font-size: 13px;
-  color: var(--fg-secondary, #475569);
+  color: var(--fg-secondary);
   line-height: 1.6;
   margin: 0;
 }
@@ -488,9 +488,9 @@
   font-size: 12px;
   padding: 1px 5px;
   border-radius: 4px;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  color: var(--fg-primary, #0f172a);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-primary);
 }
 
 :is(#about, [data-about-scope]) .about-meta {
@@ -502,24 +502,24 @@
 }
 
 :is(#about, [data-about-scope]) .about-meta dt {
-  color: var(--fg-tertiary, #64748b);
+  color: var(--fg-tertiary);
   font-weight: 700;
 }
 
 :is(#about, [data-about-scope]) .about-meta dd {
   margin: 0;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-weight: 500;
 }
 
 /* ─── 5. Dark Mode Enhancements ────────────────────────────────── */
 [data-theme="dark"] :is(#about, [data-about-scope]) .about-doc-preview-header {
-  background: var(--night-300, #171923);
-  border-bottom-color: var(--border-default, #2e3140);
+  background: var(--night-300);
+  border-bottom-color: var(--border-default);
 }
 
 [data-theme="dark"] :is(#about, [data-about-scope]) .about-card {
-  border-color: var(--border-default, #2e3140);
+  border-color: var(--border-default);
 }
 
 /* ─── 6. Responsive Breakpoints ────────────────────────────────── */
@@ -532,7 +532,7 @@
 
 @media (max-width: 768px) {
   :is(#about, [data-about-scope]) {
-    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0 !important;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
     box-sizing: border-box;
     max-width: 100%;
     overflow-x: hidden;
@@ -560,7 +560,7 @@
   :is(#about, [data-about-scope]) .doc-action-btn,
   :is(#about, [data-about-scope]) .doc-chapter-pill,
   :is(#about, [data-about-scope]) button {
-    min-height: 44px !important;
+    min-height: 44px;
   }
 
   :is(#about, [data-about-scope]) .about-doc-iframe {

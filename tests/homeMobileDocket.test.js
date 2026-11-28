@@ -252,6 +252,6 @@ describe("Today's Court Appearance Docket - Mobile Layout & Daily Cause List Mod
 
   it('8. Ensures mobile cards (.docket-card-view, .home-today-card) are hidden by default on desktop via CSS', () => {
     const cssContent = fs.readFileSync(path.resolve(__dirname, '../components/tabs/home/tab-home.css'), 'utf8');
-    expect(cssContent).toMatch(/\.docket-card-view[\s\S]*?display:\s*none\s*!important/);
+    expect(cssContent).toMatch(/\.docket-card-view[\s\S]*?display:\s*none/);
   });
 });

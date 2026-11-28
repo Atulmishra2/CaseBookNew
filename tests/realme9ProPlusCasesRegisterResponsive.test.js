@@ -33,16 +33,16 @@ contractsDescribe('Realme 9 Pro+ - Cases Register Table CSS Responsive Contracts
   it('protects document from horizontal overflow by enforcing scroll container on #all .table-scroll', () => {
     // .table-scroll in tab-all.css has auto scrollbars
     expect(tabAllCss).toMatch(
-      /\.table-scroll[\s\S]*?overflow-x:\s*auto !important;/
+      /\.table-scroll[\s\S]*?overflow-x:\s*auto;/
     );
     expect(tabAllCss).toMatch(
-      /\.table-scroll[\s\S]*?overflow-y:\s*auto !important;/
+      /\.table-scroll[\s\S]*?overflow-y:\s*auto;/
     );
 
     // .table-scroll in tables.css has auto overflow-x and hidden overflow
     if (tablesCss) {
       expect(tablesCss).toMatch(
-        /\.table-scroll[\s\S]*?overflow-x:\s*auto !important;/
+        /\.table-scroll[\s\S]*?overflow-x:\s*auto;/
       );
     }
   });
@@ -55,57 +55,57 @@ contractsDescribe('Realme 9 Pro+ - Cases Register Table CSS Responsive Contracts
 
   it('provides high-contrast dark theme scrollbar and header styling for mobile table', () => {
     expect(tabAllCss).toMatch(
-      /table#allCasesTable thead th\s*\{[^}]*?background:\s*#0f1729 !important;/s
+      /table#allCasesTable thead th\s*\{[^}]*?background:\s*#0f1729;/s
     );
     expect(tabAllCss).toMatch(
-      /\.table-scroll::-webkit-scrollbar\s*\{[^}]*?height:\s*10px !important;/s
+      /\.table-scroll::-webkit-scrollbar\s*\{[^}]*?height:\s*10px;/s
     );
   });
 
   it('adapts stats cards row into a scrollable horizontal carousel on 393px mobile screen', () => {
     // Under max-width: 768px, stats row uses flex-wrap: nowrap to prevent vertical screen hogging
     expect(tabAllCss).toMatch(
-      /@media \(max-width:\s*768px\)[\s\S]*?\.stats-row\s*\{[^}]*?display:\s*flex !important;[^}]*?flex-wrap:\s*nowrap !important;/s
+      /@media \(max-width:\s*768px\)[\s\S]*?\.stats-row\s*\{[^}]*?display:\s*flex;[^}]*?flex-wrap:\s*nowrap;/s
     );
   });
 
   it('enforces single-column cards feed and anti-overflow wrapping for mobile screens (<= 768px and <= 420px)', () => {
     // Under <= 768px, cards-feed-grid uses 1fr single column
     expect(tabAllCss).toMatch(
-      /@media \(max-width:\s*768px\)[\s\S]*?\.cards-feed-grid\s*\{[^}]*?grid-template-columns:\s*1fr !important;/s
+      /@media \(max-width:\s*768px\)[\s\S]*?\.cards-feed-grid\s*\{[^}]*?grid-template-columns:\s*1fr;/s
     );
     // Under <= 420px (Realme 9 Pro+ 393px), card bottom row stacks with full-width 4-column button grid
     expect(tabAllCss).toMatch(
-      /@media \(max-width:\s*420px\)[\s\S]*?\.unified-case-card \.card-bottom-row\s*\{[^}]*?flex-direction:\s*column !important;/s
+      /@media \(max-width:\s*420px\)[\s\S]*?\.unified-case-card \.card-bottom-row\s*\{[^}]*?flex-direction:\s*column;/s
     );
     expect(tabAllCss).toMatch(
-      /@media \(max-width:\s*420px\)[\s\S]*?\.unified-case-card \.card-actions\s*\{[^}]*?grid-template-columns:\s*repeat\(4,\s*1fr\) !important;/s
+      /@media \(max-width:\s*420px\)[\s\S]*?\.unified-case-card \.card-actions\s*\{[^}]*?grid-template-columns:\s*repeat\(4,\s*1fr\);/s
     );
   });
 
   it('eliminates visible scrollbars on stats-row, filter-tabs, and mobile table-scroll while maintaining swipe contracts', () => {
     // 1. Stats row on mobile has scrollbar-width: none and hidden webkit scrollbar
     expect(tabAllCss).toMatch(
-      /@media \(max-width:\s*768px\)[\s\S]*?\.stats-row\s*\{[^}]*?scrollbar-width:\s*none !important;/s
+      /@media \(max-width:\s*768px\)[\s\S]*?\.stats-row\s*\{[^}]*?scrollbar-width:\s*none;/s
     );
     expect(tabAllCss).toMatch(
-      /\.stats-row::-webkit-scrollbar\s*\{[^}]*?display:\s*none !important;/s
+      /\.stats-row::-webkit-scrollbar\s*\{[^}]*?display:\s*none;/s
     );
 
     // 2. Category filter tabs has scrollbar-width: none and hidden webkit scrollbar
     expect(tabAllCss).toMatch(
-      /\.filter-tabs\s*\{[^}]*?scrollbar-width:\s*none !important;/s
+      /\.filter-tabs\s*\{[^}]*?scrollbar-width:\s*none;/s
     );
     expect(tabAllCss).toMatch(
-      /\.filter-tabs::-webkit-scrollbar\s*\{[^}]*?display:\s*none !important;/s
+      /\.filter-tabs::-webkit-scrollbar\s*\{[^}]*?display:\s*none;/s
     );
 
     // 3. Table scroll on mobile has scrollbar-width: none and hidden webkit scrollbar
     expect(tabAllCss).toMatch(
-      /@media \(max-width:\s*768px\)[\s\S]*?\.table-scroll[\s\S]*?scrollbar-width:\s*none !important;/s
+      /@media \(max-width:\s*768px\)[\s\S]*?\.table-scroll[\s\S]*?scrollbar-width:\s*none;/s
     );
     expect(tabAllCss).toMatch(
-      /@media \(max-width:\s*768px\)[\s\S]*?\.table-scroll::-webkit-scrollbar\s*\{[^}]*?display:\s*none !important;/s
+      /@media \(max-width:\s*768px\)[\s\S]*?\.table-scroll::-webkit-scrollbar\s*\{[^}]*?display:\s*none;/s
     );
   });
 });

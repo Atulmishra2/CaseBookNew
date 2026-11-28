@@ -191,7 +191,47 @@ window.__casebook_tabs['livecrud'] = `<div class="livecrud-tab-container" data-l
                     </select>
                     <span class="entries-label">entries per page</span>
                 </div>
-                <div class="showing-info" id="liveCrudTableCountBadge">Showing 0 of 0 rows</div>
+                <div class="lc-table-top-right">
+                    <div class="showing-info" id="liveCrudTableCountBadge">Showing 0 of 0 rows</div>
+                    <div class="lc-table-menu-wrap">
+                        <button
+                            type="button"
+                            class="btn-table-menu"
+                            id="liveCrudTableMenuBtn"
+                            onclick="toggleLiveCrudTableMenu(event)"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-controls="liveCrudTableMenu"
+                            title="Table Display Options"
+                            aria-label="Table Display Options"
+                        >
+                            <svg class="lucide lucide-ellipsis-vertical" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                        </button>
+                        <div
+                            class="lc-table-menu"
+                            id="liveCrudTableMenu"
+                            role="menu"
+                            aria-labelledby="liveCrudTableMenuBtn"
+                            onclick="event.stopPropagation()"
+                        >
+                            <div class="lc-table-menu-hdr">Table Options</div>
+                            <label class="lc-table-toggle-row" for="liveCrudScrollableToggle">
+                                <span class="lc-table-toggle-label">
+                                    <svg class="lucide lucide-move-horizontal" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" x2="22" y1="12" y2="12"/></svg>
+                                    <span>Make Scrollable</span>
+                                </span>
+                                <span class="lc-toggle-switch">
+                                    <input
+                                        type="checkbox"
+                                        id="liveCrudScrollableToggle"
+                                        onchange="toggleLiveCrudScrollableMode(this.checked)"
+                                    />
+                                    <span class="lc-toggle-slider" aria-hidden="true"></span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="table-scroll">
@@ -467,6 +507,7 @@ function initLiveCrudTab() {
     liveCrudCurrentTable = select.value;
   }
   populateLiveCrudTableDropdown();
+  initLiveCrudTableOptions();
   setLiveCrudViewMode(currentLiveCrudViewMode);
   fetchLiveCrudRows();
 }
@@ -1152,8 +1193,8 @@ function renderLiveCrudCards(rows) {
     // Pill badge on the right (Stage / Case Type / Amount)
     let badgeText = '';
     let badgeClass = 'pill-stage';
-    if (row.hearing_process || row.stage) {
-      badgeText = String(row.hearing_process || row.stage);
+    if (row.hearing_process || row.process || row.stage) {
+      badgeText = String(row.hearing_process || row.process || row.stage);
     } else if (row.case_type) {
       badgeText = String(row.case_type);
       badgeClass = 'pill-type';
@@ -1165,8 +1206,29 @@ function renderLiveCrudCards(rows) {
 
     const rowId = String(row.id ?? '');
     const cardId = `lc_card_${idx}`;
+    const excludedDrawerCols = ['id', 'created_at', 'updated_at'];
+    const drawerFields = Object.keys(row).filter(k => !excludedDrawerCols.includes(String(k).toLowerCase()));
+    const drawerHtml = drawerFields.map(k => {
+      const rawVal = row[k];
+      const valStr = (rawVal === null || rawVal === undefined || String(rawVal).trim() === '') ? '—' : String(rawVal);
+      return `
+        <div class="lc-drawer-field">
+          <span class="lc-drawer-label">${escapeHtml(prettifyLiveCrudLabel(k))}</span>
+          <span class="lc-drawer-val">${escapeHtml(valStr)}</span>
+        </div>
+      `;
+    }).join('');
+
+    const inlineSubMeta = [
+      row.hearing_date ? `Date: ${row.hearing_date}` : '',
+      row.action_taken ? String(row.action_taken) : '',
+      row.remarks ? String(row.remarks) : ''
+    ].filter(Boolean).join(' • ');
 
     const actionButtonsHtml = (extraClass = '') => `
+      <button type="button" class="lc-action-icon-btn lc-expand-btn ${extraClass}" onclick="toggleLiveCrudCardDrawer('${cardId}')" title="Show all fields" aria-label="Show all fields for row #${idx + 1}">
+        <svg class="lucide lucide-chevron-down lc-chevron-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
       <button type="button" class="lc-action-icon-btn lc-edit-btn ${extraClass}" onclick="openLiveCrudModal('edit', ${rowId ? `'${escapeHtml(rowId)}'` : 'null'})" title="Edit row #${idx + 1}" aria-label="Edit row #${idx + 1}">
         <svg class="lucide lucide-pencil" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
       </button>
@@ -1177,36 +1239,42 @@ function renderLiveCrudCards(rows) {
 
     return `
       <div class="lc-row-card lc-stream-card" id="${cardId}" data-row-id="${escapeHtml(rowId)}">
-        <!-- Header Strip: Tinted on Mobile with Quick Actions; Clean in-line start on Desktop -->
-        <div class="lc-card-header-strip">
-          <div class="lc-card-id-wrap">
-            <span class="lc-stream-idx">#${String(idx + 1).padStart(2, '0')}</span>
-            <span class="lc-stream-caseno" title="${escapeHtml(caseNo)}">${escapeHtml(caseNo)}</span>
+        <div class="lc-card-main-row">
+          <!-- Header Strip: Tinted on Mobile with Quick Actions; Clean in-line start on Desktop -->
+          <div class="lc-card-header-strip">
+            <div class="lc-card-id-wrap">
+              <span class="lc-stream-idx">#${String(idx + 1).padStart(2, '0')}</span>
+              <span class="lc-stream-caseno" title="${escapeHtml(caseNo)}">${escapeHtml(caseNo)}</span>
+            </div>
+            <!-- Mobile actions in header -->
+            <div class="lc-card-actions-wrap">
+              ${actionButtonsHtml('lc-mobile-btn')}
+            </div>
           </div>
-          <!-- Mobile actions in header -->
-          <div class="lc-card-actions-wrap">
-            ${actionButtonsHtml('lc-mobile-btn')}
+
+          <!-- Body Wrap: Flowing in-line on Desktop, Structured Body & Footer on Mobile -->
+          <div class="lc-card-body-wrap">
+            ${partiesName ? `<div class="lc-stream-casename" title="${escapeHtml(partiesName)}">${escapeHtml(partiesName)}</div>` : ''}
+            <div class="lc-card-meta-wrap">
+              ${(partiesName && courtName) ? `<span class="lc-stream-divider">|</span>` : ''}
+              ${courtName ? `<span class="lc-stream-court" title="${escapeHtml(courtName)}">${escapeHtml(courtName)}</span>` : ''}
+              ${badgeText ? `
+                <span class="lc-stream-pill ${badgeClass}">
+                  ${badgeClass === 'pill-stage' ? '<svg class="lucide lucide-layers" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.9a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>' : ''}
+                  <span>${escapeHtml(badgeText)}</span>
+                </span>
+              ` : ''}
+              ${inlineSubMeta ? `<span class="lc-stream-submeta" title="${escapeHtml(inlineSubMeta)}">${escapeHtml(inlineSubMeta)}</span>` : ''}
+            </div>
+          </div>
+
+          <!-- Desktop actions at the far right -->
+          <div class="lc-desktop-actions-wrap">
+            ${actionButtonsHtml('lc-desktop-btn')}
           </div>
         </div>
-
-        <!-- Body Wrap: Flowing in-line on Desktop, Structured Body & Footer on Mobile -->
-        <div class="lc-card-body-wrap">
-          ${partiesName ? `<div class="lc-stream-casename" title="${escapeHtml(partiesName)}">${escapeHtml(partiesName)}</div>` : ''}
-          <div class="lc-card-meta-wrap">
-            ${(partiesName && courtName) ? `<span class="lc-stream-divider">|</span>` : ''}
-            ${courtName ? `<span class="lc-stream-court" title="${escapeHtml(courtName)}">${escapeHtml(courtName)}</span>` : ''}
-            ${badgeText ? `
-              <span class="lc-stream-pill ${badgeClass}">
-                ${badgeClass === 'pill-stage' ? '<svg class="lucide lucide-layers" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.9a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>' : ''}
-                <span>${escapeHtml(badgeText)}</span>
-              </span>
-            ` : ''}
-          </div>
-        </div>
-
-        <!-- Desktop actions at the far right -->
-        <div class="lc-desktop-actions-wrap">
-          ${actionButtonsHtml('lc-desktop-btn')}
+        <div class="lc-card-drawer" id="${cardId}_drawer" style="display: none;">
+          ${drawerHtml}
         </div>
       </div>
     `;
@@ -1357,13 +1425,12 @@ function renderLiveCrudTable(rows) {
   const endIdx = pageSize === Infinity ? totalFiltered : Math.min(startIdx + pageSize, totalFiltered);
   const pageRows = rows.slice(startIdx, endIdx);
 
-  // Determine top readable columns for clean table display (strictly exclude UUID, timestamps, and plaintiff; keep same column count)
+  // Show all readable columns for complete table display (exclude internal UUID & timestamps)
   const sample = rows[0];
   const allKeys = Object.keys(sample);
-  const excludedCols = ['id', 'created_at', 'updated_at', 'plaintiff'];
+  const excludedCols = ['id', 'created_at', 'updated_at'];
   const preferredCols = allKeys
-    .filter(k => !excludedCols.includes(String(k).toLowerCase()))
-    .slice(0, 6);
+    .filter(k => !excludedCols.includes(String(k).toLowerCase()));
   const displayCols = preferredCols;
 
   // Render <thead> matching Cases Register .data-table with sortable headers
@@ -1393,8 +1460,8 @@ function renderLiveCrudTable(rows) {
         <td>${startIdx + idx + 1}</td>
         ${displayCols.map(col => {
           const val = row[col];
-          const strVal = val === null || val === undefined ? '—' : String(val);
-          return `<td title="${escapeHtml(strVal)}">${escapeHtml(strVal.slice(0, 80))}</td>`;
+          const strVal = val === null || val === undefined || String(val).trim() === '' ? '—' : String(val);
+          return `<td title="${escapeHtml(strVal)}">${escapeHtml(strVal)}</td>`;
         }).join('')}
         <td class="actions-cell">
           <div class="row-actions">
@@ -2020,15 +2087,127 @@ function closeAllLiveCrudCustomDropdowns() {
   });
 }
 
+const LIVE_CRUD_SCROLLABLE_KEY = 'casebook_livecrud_scrollable';
+
+function toggleLiveCrudTableMenu(e) {
+  if (e) e.stopPropagation();
+  closeAllLiveCrudCustomDropdowns();
+  const menu = document.getElementById('liveCrudTableMenu');
+  const btn = document.getElementById('liveCrudTableMenuBtn');
+  if (!menu) return;
+  const willOpen = !menu.classList.contains('open');
+  menu.classList.toggle('open', willOpen);
+  if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+}
+
+function closeLiveCrudTableMenu() {
+  const menu = document.getElementById('liveCrudTableMenu');
+  const btn = document.getElementById('liveCrudTableMenuBtn');
+  if (menu) menu.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function toggleLiveCrudScrollableMode(enabled, persist = true) {
+  const isEnabled = Boolean(enabled);
+  const tableCard = document.querySelector('#liveCrudTableViewContainer .table-card');
+  const toggle = document.getElementById('liveCrudScrollableToggle');
+  const btn = document.getElementById('liveCrudTableMenuBtn');
+
+  if (tableCard) tableCard.classList.toggle('is-scrollable-mode', isEnabled);
+  if (toggle) toggle.checked = isEnabled;
+  if (btn) btn.classList.toggle('is-active', isEnabled);
+
+  if (persist && typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(LIVE_CRUD_SCROLLABLE_KEY, isEnabled ? '1' : '0');
+    } catch (_) {
+      // Ignore storage quota / privacy mode errors
+    }
+  }
+}
+
+function initLiveCrudTableDragScroll() {
+  const container = document.querySelector('#liveCrudTableViewContainer .table-scroll');
+  if (!container || container._hasDragScrollAttached) return;
+  container._hasDragScrollAttached = true;
+
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+  let hasMoved = false;
+
+  container.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    if (container.scrollWidth <= container.clientWidth) return;
+    if (e.target.closest('button, a, input, select, textarea, label')) return;
+    isDown = true;
+    hasMoved = false;
+    startX = e.pageX - container.getBoundingClientRect().left;
+    scrollLeft = container.scrollLeft;
+    container.classList.add('is-dragging');
+  });
+
+  const stopDrag = () => {
+    if (!isDown) return;
+    isDown = false;
+    container.classList.remove('is-dragging');
+  };
+
+  container.addEventListener('mouseleave', stopDrag);
+  window.addEventListener('mouseup', stopDrag);
+
+  container.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    const x = e.pageX - container.getBoundingClientRect().left;
+    const walk = (x - startX) * 1.3;
+    if (Math.abs(walk) > 4) {
+      hasMoved = true;
+      e.preventDefault();
+    }
+    container.scrollLeft = scrollLeft - walk;
+  });
+
+  container.addEventListener('click', (e) => {
+    if (hasMoved) {
+      e.preventDefault();
+      e.stopPropagation();
+      hasMoved = false;
+    }
+  }, true);
+}
+
+function initLiveCrudTableOptions() {
+  let saved = false;
+  if (typeof localStorage !== 'undefined') {
+    try {
+      saved = localStorage.getItem(LIVE_CRUD_SCROLLABLE_KEY) === '1';
+    } catch (_) {
+      saved = false;
+    }
+  }
+  toggleLiveCrudScrollableMode(saved, false);
+  initLiveCrudTableDragScroll();
+}
+
+if (typeof window !== 'undefined') {
+  window.toggleLiveCrudTableMenu = toggleLiveCrudTableMenu;
+  window.closeLiveCrudTableMenu = closeLiveCrudTableMenu;
+  window.toggleLiveCrudScrollableMode = toggleLiveCrudScrollableMode;
+}
+
 function onLiveCrudDropdownOutsideClick(e) {
   if (!e.target.closest('.lc-custom-dropdown')) {
     closeAllLiveCrudCustomDropdowns();
+  }
+  if (!e.target.closest('.lc-table-menu-wrap')) {
+    closeLiveCrudTableMenu();
   }
 }
 
 function onLiveCrudDropdownKeydown(e) {
   if (e.key === 'Escape') {
     closeAllLiveCrudCustomDropdowns();
+    closeLiveCrudTableMenu();
   }
 }
 

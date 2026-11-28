@@ -704,6 +704,56 @@ function toggleAllCasesScrollableMode(enabled, persist = true) {
   }
 }
 
+function initAllCasesTableDragScroll() {
+  const container = document.querySelector('#casesTableViewContainer .table-scroll');
+  if (!container || container._hasDragScrollAttached) return;
+  container._hasDragScrollAttached = true;
+
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+  let hasMoved = false;
+
+  container.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    if (container.scrollWidth <= container.clientWidth) return;
+    if (e.target.closest('button, a, input, select, textarea, label')) return;
+    isDown = true;
+    hasMoved = false;
+    startX = e.pageX - container.getBoundingClientRect().left;
+    scrollLeft = container.scrollLeft;
+    container.classList.add('is-dragging');
+  });
+
+  const stopDrag = () => {
+    if (!isDown) return;
+    isDown = false;
+    container.classList.remove('is-dragging');
+  };
+
+  container.addEventListener('mouseleave', stopDrag);
+  window.addEventListener('mouseup', stopDrag);
+
+  container.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    const x = e.pageX - container.getBoundingClientRect().left;
+    const walk = (x - startX) * 1.3;
+    if (Math.abs(walk) > 4) {
+      hasMoved = true;
+      e.preventDefault();
+    }
+    container.scrollLeft = scrollLeft - walk;
+  });
+
+  container.addEventListener('click', (e) => {
+    if (hasMoved) {
+      e.preventDefault();
+      e.stopPropagation();
+      hasMoved = false;
+    }
+  }, true);
+}
+
 function initAllCasesTableOptions() {
   let saved = false;
   if (typeof localStorage !== 'undefined') {
@@ -714,6 +764,7 @@ function initAllCasesTableOptions() {
     }
   }
   toggleAllCasesScrollableMode(saved, false);
+  initAllCasesTableDragScroll();
 }
 
 function getAllCasesRecordsForPrint(useActiveFilters) {

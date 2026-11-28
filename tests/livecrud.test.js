@@ -188,12 +188,12 @@ describe('Live CRUD Tab Module Tests', () => {
     const tabAllCss = fs.readFileSync(path.resolve(__dirname, '../components/tabs/all/tab-all.css'), 'utf-8');
 
     // 1. Table header & footer corners in livecrud must be squared (border-radius: 0 !important)
-    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?table\.data-table[\s\S]*?border-radius:\s*0\s*!important/);
+    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?table\.data-table[\s\S]*?border-radius:\s*0/);
 
     // 2. First column sticky style in livecrud must be reset (left: auto, position: static for td, box-shadow: none)
-    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?thead th:first-child[\s\S]*?left:\s*auto\s*!important/);
-    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?tbody td:first-child[\s\S]*?position:\s*static\s*!important/);
-    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?tbody td:first-child[\s\S]*?box-shadow:\s*none\s*!important/);
+    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?thead th:first-child[\s\S]*?left:\s*auto/);
+    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?tbody td:first-child[\s\S]*?position:\s*static/);
+    expect(livecrudCss).toMatch(/#livecrud[\s\S]*?tbody td:first-child[\s\S]*?box-shadow:\s*none/);
 
     // 3. tab-all.css must not leak sticky first column to generic table-card data-tables
     expect(tabAllCss).not.toMatch(/^\s*\.table-card\s+table\.data-table\s+thead\s+th:first-child\s*\{/m);
@@ -204,7 +204,7 @@ describe('Live CRUD Tab Module Tests', () => {
     const livecrudCss = fs.readFileSync(path.resolve(__dirname, '../components/tabs/livecrud/tab-livecrud.css'), 'utf-8');
 
     // 1. Action buttons must have white-space: nowrap to prevent text wrapping
-    expect(livecrudCss).toMatch(/#livecrud\s+\.db-action-btn\s*\{[^}]*?white-space:\s*nowrap\s*!important;/s);
+    expect(livecrudCss).toMatch(/#livecrud\s+\.db-action-btn\s*\{[^}]*?white-space:\s*nowrap;/s);
 
     // 2. Pulse dot styling & keyframe animation must be present
     expect(livecrudCss).toMatch(/\.live-pulse-dot/);

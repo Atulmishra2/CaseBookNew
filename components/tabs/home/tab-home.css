@@ -106,7 +106,7 @@
   justify-content: center;
   gap: var(--space-1-5);
   background-color: var(--action-bg);
-  color: var(--action-fg) !important;
+  color: var(--action-fg);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
@@ -496,7 +496,7 @@
 
 /* Docket Table Header: In iOS Settings 2-row layout, column header is hidden */
 :is(#home, [data-home-scope]) .docket-table-head {
-  display: none !important;
+  display: none;
 }
 
 :is(#home, [data-home-scope]) .docket-list-body {
@@ -505,17 +505,17 @@
   max-height: 420px;
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   overscroll-behavior-y: contain;
   scroll-behavior: smooth;
   background-color: var(--bg-surface);
 }
 
 :is(#home, [data-home-scope]) .docket-list-body::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Individual Docket Row (iOS Inset Grouped Row) */
@@ -536,7 +536,7 @@
    Line 2: Court                             actionbtn icons
 */
 :is(#home, [data-home-scope]) .docket-table-view {
-  display: grid !important;
+  display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
     "casename casename"
@@ -559,7 +559,7 @@
 /* Hide mobile card view completely on desktop */
 :is(#home, [data-home-scope]) .docket-card-view,
 :is(#home, [data-home-scope]) .home-today-card {
-  display: none !important;
+  display: none;
 }
 
 /* Hide elements not requested in minimalist view */
@@ -568,7 +568,7 @@
 :is(#home, [data-home-scope]) .docket-table-view .stage-badge,
 :is(#home, [data-home-scope]) .docket-table-view .case-type-badge,
 :is(#home, [data-home-scope]) .docket-table-view .client-meta {
-  display: none !important;
+  display: none;
 }
 
 :is(#home, [data-home-scope]) .docket-table-view .row-parties {
@@ -654,9 +654,9 @@
 }
 
 :is(#home, [data-home-scope]) .docket-act-btn.forward:hover {
-  background-color: var(--action-bg, #E3B341);
-  color: var(--action-fg, #1C1917) !important;
-  border-color: var(--gold-300, #EDC752);
+  background-color: var(--action-bg);
+  color: var(--action-fg);
+  border-color: var(--gold-300);
   box-shadow: var(--btn-glow-shadow);
 }
 
@@ -668,7 +668,7 @@
 
 :is(#home, [data-home-scope]) .docket-act-btn.whatsapp:hover {
   background-color: var(--feedback-success);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 
 /* ───────────────────────────────────────────────────────────────────
@@ -925,9 +925,9 @@
   justify-content: center;
   padding: 5px 15px;
   border-radius: var(--radius-full, 9999px);
-  background-color: var(--action-bg, #E3B341);
-  border: 1px solid var(--gold-300, #EDC752);
-  color: var(--action-fg, #1C1917) !important;
+  background-color: var(--action-bg);
+  border: 1px solid var(--gold-300);
+  color: var(--action-fg);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -938,7 +938,7 @@
 }
 
 :is(#home, [data-home-scope]) .docket-btn-forward:hover {
-  background-color: var(--action-bg-hover, #C99A2E);
+  background-color: var(--action-bg-hover);
   transform: translateY(-1px);
 }
 
@@ -966,7 +966,7 @@
 }
 
 .home-today-modal-overlay.hidden {
-  display: none !important;
+  display: none;
 }
 
 .home-today-modal-card {
@@ -1360,9 +1360,9 @@
 
 /* Scrollbars for Lists: Hidden scrollbar on Docket List, Slim on Tasks List */
 :is(#home, [data-home-scope]) .docket-list-body::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 :is(#home, [data-home-scope]) .tasks-list-body::-webkit-scrollbar {
@@ -1394,7 +1394,7 @@
 @media (max-width: 680px) {
   :is(#home, [data-home-scope]) .home-dashboard-shell {
     padding: 0;
-    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px));
     gap: var(--space-3);
   }
   :is(#home, [data-home-scope]) .home-hero-strip {
@@ -1411,47 +1411,47 @@
   :is(#home, [data-home-scope]) .btn-new-case,
   :is(#home, [data-home-scope]) .btn-hero-secondary {
     flex: 1;
-    min-height: 44px !important;
-    padding: 10px 12px !important;
-    font-size: 13px !important;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
   }
   :is(#home, [data-home-scope]) .home-metrics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
   :is(#home, [data-home-scope]) .metric-card {
-    padding: 12px 10px !important;
+    padding: 12px 10px;
     min-height: 100px;
   }
   :is(#home, [data-home-scope]) .metric-label {
-    font-size: 10.5px !important;
+    font-size: 10.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   :is(#home, [data-home-scope]) .metric-val {
-    font-size: 24px !important;
+    font-size: 24px;
   }
   :is(#home, [data-home-scope]) .metric-badge {
-    font-size: 10px !important;
-    padding: 2px 6px !important;
+    font-size: 10px;
+    padding: 2px 6px;
     white-space: nowrap;
   }
   :is(#home, [data-home-scope]) .metric-subtext {
-    font-size: 10.5px !important;
+    font-size: 10.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   :is(#home, [data-home-scope]) .docket-table-head {
-    display: none !important;
+    display: none;
   }
   :is(#home, [data-home-scope]) .docket-table-view {
-    display: none !important;
+    display: none;
   }
   :is(#home, [data-home-scope]) .docket-card-view,
   :is(#home, [data-home-scope]) .home-today-card {
-    display: flex !important;
+    display: flex;
   }
   :is(#home, [data-home-scope]) .docket-list-body {
     background-color: var(--bg-surface);
@@ -1473,23 +1473,23 @@
   }
   :is(#home, [data-home-scope]) .docket-btn-details,
   :is(#home, [data-home-scope]) .docket-btn-forward {
-    min-height: 44px !important;
-    padding: 8px 16px !important;
-    font-size: 13px !important;
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 13px;
   }
   :is(#home, [data-home-scope]) .docket-card-menu-btn {
-    min-width: 44px !important;
-    min-height: 44px !important;
+    min-width: 44px;
+    min-height: 44px;
   }
   :is(#home, [data-home-scope]) .docket-menu-item {
-    min-height: 44px !important;
-    font-size: 13px !important;
-    padding: 8px 12px !important;
+    min-height: 44px;
+    font-size: 13px;
+    padding: 8px 12px;
   }
   :is(#home, [data-home-scope]) .panel-btn-action,
   :is(#home, [data-home-scope]) .btn-add-task-quick,
   :is(#home, [data-home-scope]) .btn-empty-action {
-    min-height: 44px !important;
-    padding: 8px 14px !important;
+    min-height: 44px;
+    padding: 8px 14px;
   }
 }

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaseBook — Dark Theme Color Remap Audit &amp; Fix Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --slate-50: #F5F6FA;
+      --slate-100: #E9EBF3;
+      --slate-200: #D2D6E4;
+      --slate-700: #3B3F58;
+      --slate-800: #2C3047;
+      --slate-900: #1D2033;
+
+      --gold-300: #EDC752;
+      --gold-400: #E3B341;
+      --gold-600: #A16207;
+      --gold-700: #854D0E;
+
+      --bg-page: var(--slate-50);
+      --bg-surface: #FFFFFF;
+      --bg-surface-raised: #F8FAFC;
+      --bg-subtle: #F1F5F9;
+
+      --fg-primary: #0F172A;
+      --fg-secondary: #475569;
+      --fg-tertiary: #64748B;
+
+      --border-default: #CBD5E1;
+      --border-subtle: #E2E8F0;
+      --border-strong: #94A3B8;
+
+      --action-bg: var(--gold-600);
+      --action-fg: #FFFFFF;
+      --accent: var(--gold-600);
+      --accent-soft: rgba(227, 179, 65, 0.14);
+
+      --feedback-success: #15803D;
+      --feedback-success-soft: #F0FDF4;
+      --feedback-warning: #C2410C;
+      --feedback-warning-soft: #FFF7ED;
+      --feedback-danger: #B91C1C;
+      --feedback-danger-soft: #FEF2F2;
+      --feedback-info: #1D4ED8;
+      --feedback-info-soft: #EFF6FF;
+
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
+      --shadow-md: 0 4px 14px -6px rgba(28, 25, 23, 0.14);
+      --shadow-focus: 0 0 0 3px rgba(161, 98, 7, 0.22);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Inter', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #12131A;
+      --bg-surface: #1C1E29;
+      --bg-surface-raised: #232635;
+      --bg-subtle: #171923;
+
+      --fg-primary: #F5F4F0;
+      --fg-secondary: #A6AEBF;
+      --fg-tertiary: #828BA0;
+
+      --border-subtle: #262938;
+      --border-default: #35394B;
+      --border-strong: #4A4F66;
+
+      --action-bg: #E3B341;
+      --action-fg: #1C1917;
+      --accent: #E3B341;
+      --accent-soft: rgba(227, 179, 65, 0.12);
+
+      --feedback-success: #4ADE80;
+      --feedback-success-soft: rgba(74, 222, 128, 0.14);
+      --feedback-warning: #FB923C;
+      --feedback-warning-soft: rgba(251, 146, 60, 0.14);
+      --feedback-danger: #F87171;
+      --feedback-danger-soft: rgba(248, 113, 113, 0.14);
+      --feedback-info: #60A5FA;
+      --feedback-info-soft: rgba(96, 165, 250, 0.14);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px -6px rgba(0, 0, 0, 0.55);
+      --shadow-focus: 0 0 0 3px rgba(227, 179, 65, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--fg-primary);
+      line-height: 1.55;
+      padding: 28px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+
+    /* Header */
+    .report-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(227, 179, 65, 0.28);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .report-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .report-sub { font-size: 0.875rem; color: var(--fg-secondary); margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600;
+      background: var(--feedback-warning-soft); color: var(--feedback-warning);
+      border: 1px solid rgba(251, 146, 60, 0.28);
+    }
+    .theme-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 40px; padding: 0 14px; border-radius: 10px;
+      background: var(--bg-surface-raised); color: var(--fg-primary);
+      border: 1px solid var(--border-default);
+      font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: border-color 150ms ease, background 150ms ease;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .kpi-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 18px 20px;
+    }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-tertiary); font-weight: 700; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin: 6px 0 4px; color: var(--fg-primary); }
+    .kpi-note { font-size: 0.8rem; color: var(--fg-secondary); }
+
+    /* Section Card */
+    .section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .section-head svg { color: var(--accent); flex-shrink: 0; }
+    .section-title { font-size: 1.08rem; font-weight: 700; }
+    .section-desc { font-size: 0.88rem; color: var(--fg-secondary); margin-bottom: 18px; }
+
+    /* Findings */
+    .findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .finding-card {
+      background: var(--bg-surface-raised);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    }
+    .badge-danger { background: var(--feedback-danger-soft); color: var(--feedback-danger); }
+    .badge-warn { background: var(--feedback-warning-soft); color: var(--feedback-warning); }
+    .badge-info { background: var(--feedback-info-soft); color: var(--feedback-info); }
+    .badge-ok { background: var(--feedback-success-soft); color: var(--feedback-success); }
+    .finding-title { font-size: 0.95rem; font-weight: 700; }
+    .finding-body { font-size: 0.84rem; color: var(--fg-secondary); }
+    code {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      background: var(--bg-subtle); color: var(--accent);
+      padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border-subtle);
+    }
+
+    /* Live Before vs After Preview */
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 10px; }
+    .preview-box {
+      background: #1C1E29; border: 1px solid #262938;
+      border-radius: 12px; padding: 18px; color: #F5F4F0;
+    }
+    .preview-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .sim-search-old {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 44px;
+      background: #2E3140; border: 1px solid #E3B341; border-radius: 8px;
+      box-shadow: 0 0 0 3px rgba(227, 179, 65, 0.28);
+    }
+    .sim-search-old input {
+      width: 100%; border: none; background: transparent; color: #F5F4F0; font-size: 13.5px;
+      outline: 2px solid #E3B341; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(227, 179, 65, 0.28);
+    }
+    .sim-search-old input::placeholder { color: #6B6762; }
+    .sim-search-new {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 44px;
+      background: #232635; border: 1px solid #E3B341; border-radius: 8px;
+      box-shadow: 0 0 0 3px rgba(227, 179, 65, 0.24);
+    }
+    .sim-search-new input {
+      width: 100%; border: none; background: transparent; color: #F5F4F0; font-size: 13.5px;
+      outline: none; box-shadow: none;
+    }
+    .sim-search-new input::placeholder { color: #828BA0; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+    th { background: var(--bg-subtle); color: var(--fg-secondary); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .swatch {
+      display: inline-block; width: 16px; height: 16px; border-radius: 4px;
+      vertical-align: middle; margin-right: 7px; border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* Checklist */
+    .plan-list { display: flex; flex-direction: column; gap: 10px; }
+    .plan-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 16px; border-radius: var(--radius-md);
+      background: var(--bg-surface-raised); border: 1px solid var(--border-subtle);
+    }
+    .plan-step {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.75rem; font-weight: 800; display: grid; place-items: center;
+      margin-top: 1px;
+    }
+    .plan-item-title { font-size: 0.9rem; font-weight: 700; }
+    .plan-item-desc { font-size: 0.83rem; color: var(--fg-secondary); margin-top: 2px; }
+
+    .open-q {
+      background: var(--accent-soft);
+      border: 1px solid rgba(227, 179, 65, 0.32);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .open-q h3 { font-size: 0.92rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .open-q ul { padding-left: 18px; font-size: 0.85rem; color: var(--fg-primary); display: flex; flex-direction: column; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="report-header">
+      <div class="brand-row">
+        <div class="brand-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </div>
+        <div>
+          <h1 class="report-title">CaseBook — Dark Theme Color Remap &amp; Focus-Ring Fix Plan</h1>
+          <p class="report-sub">Advocate Charcoal &amp; Gold Token Audit • Search Input Double-Ring Root Cause • Safe Remap Strategy</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill-status">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Awaiting Plan Approval
+        </span>
+        <button class="theme-btn" id="toggleThemeBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Toggle Light / Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Root Causes Found</div>
+        <div class="kpi-value">4</div>
+        <div class="kpi-note">Focus collision, surface/border clash, contrast, fallbacks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CSS Files in Scope</div>
+        <div class="kpi-value">10</div>
+        <div class="kpi-note">tokens.css, modals.css + 8 tab stylesheets</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Target Contrast</div>
+        <div class="kpi-value">>= 4.5:1</div>
+        <div class="kpi-note">WCAG AA for dark tertiary &amp; placeholder text</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Light &amp; Desktop Risk</div>
+        <div class="kpi-value">0.00%</div>
+        <div class="kpi-note">Light tokens &amp; desktop layouts remain untouched</div>
+      </div>
+    </section>
+
+    <!-- Root Cause Findings -->
+    <section class="section">
+      <div class="section-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <h2 class="section-title">1. Audit Findings (Why Dark Mode Looks Off)</h2>
+      </div>
+      <div class="findings-grid">
+        <article class="finding-card">
+          <span class="badge badge-danger">Critical • Screenshot Bug</span>
+          <h3 class="finding-title">Double Focus Ring on Search Inputs</h3>
+          <p class="finding-body">
+            <code>styles/reset.css</code> applies <code>:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; box-shadow: var(--shadow-focus); }</code> globally.
+            In <code>tab-helpers.css</code> (<code>.contacts-search-input</code>) and 6 sibling tabs, the inner <code>&lt;input&gt;</code> only sets <code>outline: none</code> without resetting <code>:focus-visible</code>, creating an inner gold rectangle inside the outer <code>:focus-within</code> box.
+          </p>
+        </article>
+        <article class="finding-card">
+          <span class="badge badge-warn">High • Token Collision</span>
+          <h3 class="finding-title">Raised Surface == Default Border</h3>
+          <p class="finding-body">
+            In <code>styles/tokens.css</code> dark mode, <code>--bg-surface-raised</code> (<code>var(--night-50)</code> = <code>#2E3140</code>) and <code>--border-default</code> (<code>var(--night-50)</code> = <code>#2E3140</code>) have the <strong>exact same hex</strong>, flattening inputs and cards.
+          </p>
+        </article>
+        <article class="finding-card">
+          <span class="badge badge-warn">High • Contrast &amp; Tone Clash</span>
+          <h3 class="finding-title">Low-Contrast Warm Tertiary Text</h3>
+          <p class="finding-body">
+            <code>--fg-tertiary: #6B6762</code> is a warm brown-gray on cool midnight surfaces (<code>#1C1E29</code> / <code>#2E3140</code>), yielding ~2.4–2.9:1 contrast (fails WCAG AA) and making placeholders look muddy.
+          </p>
+        </article>
+        <article class="finding-card">
+          <span class="badge badge-info">Medium • Hygiene</span>
+          <h3 class="finding-title">Hardcoded Dark Fallbacks</h3>
+          <p class="finding-body">
+            <code>styles/modals.css</code> (<code>#archiveCaseModal</code>) contains hardcoded <code>#1e293b</code>, <code>#0f172a</code>, <code>#334155</code>, <code>#475569</code> fallbacks, and several tabs use hardcoded <code>rgba(217, 119, 6, ...)</code> instead of <code>var(--shadow-focus)</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visual Comparison -->
+    <section class="section">
+      <div class="section-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>
+        <h2 class="section-title">2. Visual Comparison: Current vs. Remapped Search Input</h2>
+      </div>
+      <p class="section-desc">Live simulation in dark mode (<code>#1C1E29</code> toolbar surface) comparing the current double-ring + washed-out surface against the proposed remap.</p>
+      <div class="preview-grid">
+        <div class="preview-box">
+          <div class="preview-label" style="color: #F87171;">Before (Current Bug)</div>
+          <div class="sim-search-old">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#828BA0" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" value="" placeholder="Search by name, role, court, or mobile number..." readonly />
+          </div>
+        </div>
+        <div class="preview-box">
+          <div class="preview-label" style="color: #4ADE80;">After (Remapped + Single Focus Ring)</div>
+          <div class="sim-search-new">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E3B341" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" value="" placeholder="Search by name, role, court, or mobile number..." readonly />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Token Remap Table -->
+    <section class="section">
+      <div class="section-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <h2 class="section-title">3. Proposed Dark Theme Token Remap (<code>styles/tokens.css</code>)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Semantic Token</th>
+              <th>Current Dark Value</th>
+              <th>Proposed Remap</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--bg-page</code></td>
+              <td><span class="swatch" style="background:#12131A"></span><code>#12131A</code></td>
+              <td><span class="swatch" style="background:#12131A"></span><code>#12131A</code> (Unchanged)</td>
+              <td>AMOLED Midnight base per DESIGN.md</td>
+            </tr>
+            <tr>
+              <td><code>--bg-surface</code></td>
+              <td><span class="swatch" style="background:#1C1E29"></span><code>#1C1E29</code></td>
+              <td><span class="swatch" style="background:#1C1E29"></span><code>#1C1E29</code> (Unchanged)</td>
+              <td>Primary card/toolbar surface</td>
+            </tr>
+            <tr>
+              <td><code>--bg-surface-raised</code></td>
+              <td><span class="swatch" style="background:#2E3140"></span><code>#2E3140</code></td>
+              <td><span class="swatch" style="background:#232635"></span><code>#232635</code></td>
+              <td>Stops collision with <code>--border-default</code>; cleaner input well</td>
+            </tr>
+            <tr>
+              <td><code>--border-subtle</code></td>
+              <td><span class="swatch" style="background:#262838"></span><code>#262838</code></td>
+              <td><span class="swatch" style="background:#262938"></span><code>#262938</code></td>
+              <td>Soft inner divider</td>
+            </tr>
+            <tr>
+              <td><code>--border-default</code></td>
+              <td><span class="swatch" style="background:#2E3140"></span><code>#2E3140</code></td>
+              <td><span class="swatch" style="background:#35394B"></span><code>#35394B</code></td>
+              <td>Crisp separation above <code>#232635</code> raised inputs</td>
+            </tr>
+            <tr>
+              <td><code>--border-strong</code></td>
+              <td><span class="swatch" style="background:#3D4050"></span><code>#3D4050</code></td>
+              <td><span class="swatch" style="background:#4A4F66"></span><code>#4A4F66</code></td>
+              <td>Clear hover/active border step</td>
+            </tr>
+            <tr>
+              <td><code>--fg-secondary</code></td>
+              <td><span class="swatch" style="background:#A8A29E"></span><code>#A8A29E</code></td>
+              <td><span class="swatch" style="background:#A6AEBF"></span><code>#A6AEBF</code></td>
+              <td>Harmonized cool slate neutral for secondary text</td>
+            </tr>
+            <tr>
+              <td><code>--fg-tertiary</code></td>
+              <td><span class="swatch" style="background:#6B6762"></span><code>#6B6762</code></td>
+              <td><span class="swatch" style="background:#828BA0"></span><code>#828BA0</code></td>
+              <td>Fixes ~2.4:1 contrast failure -> WCAG AA >= 4.5:1</td>
+            </tr>
+            <tr>
+              <td><code>--shadow-focus</code></td>
+              <td><code>0 0 0 3px rgba(227,179,65,0.28)</code></td>
+              <td><code>0 0 0 3px rgba(227,179,65,0.24)</code></td>
+              <td>Refined gold glow without muddy halo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Execution Plan -->
+    <section class="section">
+      <div class="section-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <h2 class="section-title">4. Step-by-Step Fix Plan</h2>
+      </div>
+      <div class="plan-list">
+        <div class="plan-item">
+          <div class="plan-step">1</div>
+          <div>
+            <div class="plan-item-title">Remap Dark Mode Semantic Tokens in <code>styles/tokens.css</code></div>
+            <div class="plan-item-desc">Update <code>--bg-surface-raised</code>, <code>--border-default</code>, <code>--border-strong</code>, <code>--fg-secondary</code>, <code>--fg-tertiary</code>, and <code>--shadow-focus</code> inside <code>[data-theme="dark"]</code> without altering light mode or <code>.act</code> button exclusions.</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-step">2</div>
+          <div>
+            <div class="plan-item-title">Eliminate Double Focus Ring Across 7 Tab Stylesheets</div>
+            <div class="plan-item-desc">Add <code>:focus, :focus-visible { border: none; outline: none; box-shadow: none; }</code> on inner inputs inside <code>:focus-within</code> wrappers in <code>tab-helpers.css</code>, <code>tab-courts.css</code>, <code>tab-delete.css</code>, <code>tab-update.css</code>, <code>tab-livecrud.css</code>, <code>tab-paisa.css</code>, and <code>tab-settings.css</code> (matching <code>tab-all.css</code>).</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-step">3</div>
+          <div>
+            <div class="plan-item-title">Remove Hardcoded Dark Fallbacks &amp; Focus Shadows</div>
+            <div class="plan-item-desc">Replace hardcoded <code>#1e293b</code>/<code>#0f172a</code>/<code>#334155</code>/<code>#475569</code> fallbacks in <code>styles/modals.css</code> and hardcoded <code>rgba(217, 119, 6, ...)</code> focus shadows in <code>tab-all.css</code>, <code>tab-courts.css</code>, <code>tab-delete.css</code>, <code>tab-helpers.css</code>, and <code>tab-update.css</code> with <code>var(--shadow-focus)</code>.</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-step">4</div>
+          <div>
+            <div class="plan-item-title">Verify Tests &amp; Multi-Theme Visual Parity</div>
+            <div class="plan-item-desc">Run <code>npm test</code> (Vitest suite) and verify Dark + Light themes across Desktop (1280px) and Mobile (412x915), including Daily Cause List, Upcoming Hearings, and Calendar Scheduler <code>.act</code> parity.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Questions -->
+    <section class="open-q">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        Open Questions Before Execution
+      </h3>
+      <ul>
+        <li><strong>Foreground Tone:</strong> Should <code>--fg-secondary</code> / <code>--fg-tertiary</code> use cool midnight-slate neutrals (<code>#A6AEBF</code> / <code>#828BA0</code>) or stay warm neutral with higher contrast?</li>
+        <li><strong>Additional Scope:</strong> Are there any other specific tabs, cards, or modals in dark mode you want included in this remap?</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById('toggleThemeBtn').addEventListener('click', () => {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

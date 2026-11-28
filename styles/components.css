@@ -2311,3 +2311,332 @@ body.dark .custom-dropdown-item.is-selected,
 .custom-dropdown-empty[style*="display: none"] {
   display: none !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   UNIVERSAL TABLE ACTION BUTTONS (.act) — DESIGN.md §1 CANONICAL
+   Shared across Daily Cause List, Upcoming Hearings, Calendar Scheduler,
+   and Unified All Cases to ensure 100% visual parity & DRY styling.
+   ═══════════════════════════════════════════════════════════════════ */
+.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.04));
+  user-select: none;
+  transition: background-color var(--transition-fast, 150ms ease),
+              border-color var(--transition-fast, 150ms ease),
+              color var(--transition-fast, 150ms ease),
+              box-shadow var(--transition-fast, 150ms ease),
+              transform var(--duration-tap, 120ms) var(--ease-spring, ease-out);
+}
+
+.act:hover {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--border-strong);
+  transform: translate3d(0, -1px, 0);
+  box-shadow: var(--shadow-sm);
+}
+
+.act:active {
+  transform: translate3d(0, 0, 0) scale(0.96);
+  box-shadow: none;
+}
+
+.act:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.act.disabled,
+.act:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+.act svg,
+.act iconify-icon {
+  color: inherit !important;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.act.primary,
+.act.forward,
+.btn-forward-docket.primary {
+  background-color: var(--action-bg);
+  color: var(--action-fg);
+  border: 1px solid var(--btn-glow-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(180, 83, 9, 0.16);
+}
+
+.act.primary:hover,
+.act.forward:hover,
+.btn-forward-docket.primary:hover {
+  background-color: var(--action-bg-hover);
+  border-color: var(--action-bg-hover);
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.24);
+}
+
+.act-dossier {
+  background-color: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--fg-primary);
+}
+
+.act.act-call {
+  color: var(--feedback-info);
+  background-color: var(--feedback-info-soft);
+  border-color: color-mix(in srgb, var(--feedback-info) 28%, transparent);
+}
+
+.act.act-call:hover {
+  background-color: color-mix(in srgb, var(--feedback-info) 15%, transparent);
+  border-color: color-mix(in srgb, var(--feedback-info) 55%, transparent);
+}
+
+.act.act-whatsapp {
+  color: var(--feedback-success);
+  background-color: var(--feedback-success-soft);
+  border-color: color-mix(in srgb, var(--feedback-success) 28%, transparent);
+}
+
+.act.act-whatsapp:hover {
+  background-color: color-mix(in srgb, var(--feedback-success) 15%, transparent);
+  border-color: color-mix(in srgb, var(--feedback-success) 55%, transparent);
+}
+
+.act.act-passover {
+  color: var(--feedback-warning);
+  background-color: var(--feedback-warning-soft);
+  border-color: color-mix(in srgb, var(--feedback-warning) 28%, transparent);
+}
+
+.act.act-passover:hover {
+  background-color: color-mix(in srgb, var(--feedback-warning) 15%, transparent);
+  border-color: color-mix(in srgb, var(--feedback-warning) 55%, transparent);
+}
+
+[data-theme="dark"] .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover),
+html.dark .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover),
+body.dark .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover),
+.theme-midnight .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover) {
+  background-color: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--fg-primary);
+}
+
+[data-theme="dark"] .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover):hover,
+html.dark .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover):hover,
+body.dark .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover):hover,
+.theme-midnight .act:not(.primary):not(.forward):not(.act-call):not(.act-whatsapp):not(.act-passover):hover {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--border-strong);
+  color: var(--fg-primary);
+}
+
+[data-theme="dark"] .act.primary,
+[data-theme="dark"] .act.forward,
+[data-theme="dark"] .btn-forward-docket.primary,
+html.dark .act.primary,
+html.dark .act.forward,
+html.dark .btn-forward-docket.primary,
+body.dark .act.primary,
+body.dark .act.forward,
+body.dark .btn-forward-docket.primary,
+.theme-midnight .act.primary,
+.theme-midnight .act.forward,
+.theme-midnight .btn-forward-docket.primary {
+  background-color: var(--action-bg);
+  color: var(--action-fg);
+  border-color: var(--btn-glow-border);
+  box-shadow: var(--btn-glow-shadow);
+}
+
+[data-theme="dark"] .act.primary:hover,
+[data-theme="dark"] .act.forward:hover,
+[data-theme="dark"] .btn-forward-docket.primary:hover,
+html.dark .act.primary:hover,
+html.dark .act.forward:hover,
+html.dark .btn-forward-docket.primary:hover,
+body.dark .act.primary:hover,
+body.dark .act.forward:hover,
+body.dark .btn-forward-docket.primary:hover,
+.theme-midnight .act.primary:hover,
+.theme-midnight .act.forward:hover,
+.theme-midnight .btn-forward-docket.primary:hover {
+  background-color: var(--action-bg-hover);
+  border-color: var(--action-bg-hover);
+  color: var(--action-fg);
+}
+
+[data-theme="dark"] .act.act-call,
+html.dark .act.act-call,
+body.dark .act.act-call,
+.theme-midnight .act.act-call {
+  color: var(--info-dark);
+  background-color: var(--info-dark-soft);
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+[data-theme="dark"] .act.act-call:hover,
+html.dark .act.act-call:hover,
+body.dark .act.act-call:hover,
+.theme-midnight .act.act-call:hover {
+  background-color: rgba(96, 165, 250, 0.22);
+  border-color: var(--info-dark);
+}
+
+[data-theme="dark"] .act.act-whatsapp,
+html.dark .act.act-whatsapp,
+body.dark .act.act-whatsapp,
+.theme-midnight .act.act-whatsapp {
+  color: var(--success-dark);
+  background-color: var(--success-dark-soft);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+[data-theme="dark"] .act.act-whatsapp:hover,
+html.dark .act.act-whatsapp:hover,
+body.dark .act.act-whatsapp:hover,
+.theme-midnight .act.act-whatsapp:hover {
+  background-color: rgba(74, 222, 128, 0.22);
+  border-color: var(--success-dark);
+}
+
+[data-theme="dark"] .act.act-passover,
+html.dark .act.act-passover,
+body.dark .act.act-passover,
+.theme-midnight .act.act-passover {
+  color: var(--warning-dark);
+  background-color: var(--warning-dark-soft);
+  border-color: rgba(251, 146, 60, 0.3);
+}
+
+[data-theme="dark"] .act.act-passover:hover,
+html.dark .act.act-passover:hover,
+body.dark .act.act-passover:hover,
+.theme-midnight .act.act-passover:hover {
+  background-color: rgba(251, 146, 60, 0.22);
+  border-color: var(--warning-dark);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SHARED 3-COLUMN JUDICIAL META LEDGER (CAUSELIST / CALENDAR / UPCOMING)
+   ═══════════════════════════════════════════════════════════════════ */
+.meta-ledger-3col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ledger-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ledger-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  width: 106px;
+  min-width: 106px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ledger-lbl svg {
+  color: var(--fg-tertiary);
+  flex-shrink: 0;
+}
+
+.ledger-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  word-break: break-word;
+}
+
+.ledger-val.client-phone-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+}
+
+.ledger-remarks-col {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.03));
+}
+
+.remarks-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.remarks-header svg {
+  color: var(--accent);
+}
+
+.remarks-body {
+  flex: 1;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--fg-primary);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+}
+
+.ledger-actions-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}

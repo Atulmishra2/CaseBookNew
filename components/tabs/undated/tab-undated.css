@@ -28,7 +28,7 @@
 @media (max-width: 640px) {
   :is(#undated, [data-undated-scope]) .undated-dashboard-wrapper {
     padding: 0;
-    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px));
   }
 }
 
@@ -77,7 +77,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  color: var(--color-brand-primary, #b45309);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -86,31 +86,31 @@
 }
 
 :is(#undated, [data-undated-scope]) :is(.undated-crumb-link, .crumb-link) svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
 
 :is(#undated, [data-undated-scope]) :is(.undated-crumb-link, .crumb-link):hover {
   text-decoration: underline;
-  color: var(--color-brand-hover, #92400e);
+  color: var(--accent-hover);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) :is(.undated-crumb-link, .crumb-link) {
-  color: var(--brand-gold, #E3B341);
+  color: var(--gold-400);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) :is(.undated-crumb-link, .crumb-link):hover {
-  color: #EDC752;
+  color: var(--gold-300);
 }
 
 :is(#undated, [data-undated-scope]) :is(.undated-crumb-sep, .crumb-sep) {
-  color: var(--fg-tertiary, #94a3b8);
+  color: var(--fg-tertiary);
   flex-shrink: 0;
 }
 
 :is(#undated, [data-undated-scope]) :is(.undated-crumb-current, .crumb-current) {
-  color: var(--fg-muted, #64748b);
+  color: var(--fg-muted);
   font-weight: 500;
 }
 
@@ -128,7 +128,7 @@
   height: 36px;
   border-radius: var(--radius-md, 8px);
   background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
+  color: var(--danger-vivid);
   border: 1px solid rgba(239, 68, 68, 0.25);
   flex-shrink: 0;
 }
@@ -157,13 +157,13 @@
   font-size: 12px;
   font-weight: 600;
   background: rgba(239, 68, 68, 0.10);
-  color: #dc2626;
+  color: var(--danger-hover);
   border: 1px solid rgba(239, 68, 68, 0.22);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-stat-pill {
   background: rgba(239, 68, 68, 0.16);
-  color: #f87171;
+  color: var(--danger-dark);
   border-color: rgba(239, 68, 68, 0.35);
 }
 
@@ -191,7 +191,7 @@
   font-size: 13px;
   font-weight: 600;
   box-sizing: border-box;
-  color: var(--color-brand-primary, #b45309);
+  color: var(--accent);
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   cursor: pointer;
@@ -202,7 +202,7 @@
 
 :is(#undated, [data-undated-scope]) .undated-refresh-btn svg,
 :is(#undated, [data-undated-scope]) .undated-print-btn svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -210,8 +210,8 @@
 :is(#undated, [data-undated-scope]) .undated-refresh-btn:hover,
 :is(#undated, [data-undated-scope]) .undated-print-btn:hover {
   background: var(--bg-subtle);
-  border-color: var(--color-brand-primary, #b45309);
-  color: var(--color-brand-hover, #92400e);
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
 
 :is(#undated, [data-undated-scope]) .undated-refresh-btn.loading svg {
@@ -220,16 +220,16 @@
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-refresh-btn,
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-print-btn {
-  background: var(--bg-surface, #1e293b);
-  border-color: var(--border-default, #475569);
-  color: var(--brand-gold, #E3B341);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--gold-400);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-refresh-btn:hover,
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-print-btn:hover {
-  background: var(--bg-subtle, #334155);
-  border-color: var(--brand-gold, #E3B341);
-  color: #EDC752;
+  background: var(--bg-subtle);
+  border-color: var(--gold-400);
+  color: var(--gold-300);
 }
 
 :is(#undated, [data-undated-scope]) .undated-back-btn {
@@ -252,7 +252,7 @@
 }
 
 :is(#undated, [data-undated-scope]) .undated-back-btn svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
   transition: transform var(--transition-fast, 150ms ease);
@@ -268,13 +268,13 @@
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-back-btn {
-  background: var(--bg-surface, #1e293b);
-  border-color: var(--border-default, #475569);
-  color: var(--fg-primary, #f8fafc);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--fg-primary);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-back-btn:hover {
-  background: var(--bg-subtle, #334155);
+  background: var(--bg-subtle);
 }
 
 /* Dual View Toggle */
@@ -309,7 +309,7 @@
 }
 
 :is(#undated, [data-undated-scope]) .view-btn svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -325,13 +325,13 @@
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-view-toggle {
-  background: var(--bg-surface, #1e293b);
-  border-color: var(--border-default, #475569);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .view-btn.active {
-  background: var(--bg-subtle, #334155);
-  color: var(--fg-primary, #f8fafc);
+  background: var(--bg-subtle);
+  color: var(--fg-primary);
 }
 
 /* Toolbar */
@@ -458,9 +458,9 @@
 }
 
 :is(#undated, [data-undated-scope]) .custom-dropdown-menu.open {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: scale(1) !important;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
 }
 
 :is(#undated, [data-undated-scope]) .custom-dropdown-search-wrap {
@@ -553,81 +553,81 @@
 }
 
 :is(#undated, [data-undated-scope]) .chip.active {
-  background: var(--brand-gold, #E3B341);
-  color: #1c1917;
-  border-color: var(--brand-gold, #E3B341);
+  background: var(--gold-400);
+  color: var(--paper-900);
+  border-color: var(--gold-400);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 :is(#undated, [data-undated-scope]) #undatedCatAll.active {
-  background: var(--brand-gold, #E3B341);
-  color: #1c1917;
-  border-color: var(--brand-gold, #E3B341);
+  background: var(--gold-400);
+  color: var(--paper-900);
+  border-color: var(--gold-400);
 }
 
 :is(#undated, [data-undated-scope]) #undatedCatCivil.active {
-  background: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
+  background: var(--info-vivid);
+  color: var(--accent-ink);
+  border-color: var(--info-vivid);
 }
 
 :is(#undated, [data-undated-scope]) #undatedCatState.active {
-  background: #dc2626;
-  color: #ffffff;
-  border-color: #dc2626;
+  background: var(--danger-hover);
+  color: var(--accent-ink);
+  border-color: var(--danger-hover);
 }
 
 :is(#undated, [data-undated-scope]) #undatedCatFamily.active {
-  background: #9333ea;
-  color: #ffffff;
-  border-color: #9333ea;
+  background: var(--purple);
+  color: var(--accent-ink);
+  border-color: var(--purple);
 }
 
 :is(#undated, [data-undated-scope]) #undatedCatRevenue.active {
-  background: #d97706;
-  color: #ffffff;
-  border-color: #d97706;
+  background: var(--amber-vivid);
+  color: var(--accent-ink);
+  border-color: var(--amber-vivid);
 }
 
 :is(#undated, [data-undated-scope]) .chip.chip-overdue.active {
   background: rgba(239, 68, 68, 0.16);
-  color: #dc2626;
+  color: var(--danger-hover);
   border-color: rgba(239, 68, 68, 0.40);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) #undatedCatAll.active {
   background: rgba(227, 179, 65, 0.22);
-  color: #fef08a;
-  border-color: #E3B341;
+  color: var(--gold-200);
+  border-color: var(--gold-400);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) #undatedCatCivil.active {
   background: rgba(59, 130, 246, 0.22);
-  color: #93c5fd;
-  border-color: #3b82f6;
+  color: var(--info-border);
+  border-color: var(--info-vivid);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) #undatedCatState.active {
   background: rgba(239, 68, 68, 0.22);
-  color: #fca5a5;
-  border-color: #ef4444;
+  color: var(--danger-border);
+  border-color: var(--danger-vivid);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) #undatedCatFamily.active {
   background: rgba(168, 85, 247, 0.22);
-  color: #d8b4fe;
-  border-color: #a855f7;
+  color: var(--violet-dark);
+  border-color: var(--purple);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) #undatedCatRevenue.active {
   background: rgba(234, 179, 8, 0.22);
-  color: #fde047;
-  border-color: #eab308;
+  color: var(--amber-bright);
+  border-color: var(--gold-500);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .chip.chip-overdue.active {
   background: rgba(239, 68, 68, 0.22);
-  color: #f87171;
+  color: var(--danger-dark);
   border-color: rgba(239, 68, 68, 0.50);
 }
 
@@ -758,16 +758,16 @@
   box-shadow: none;
   font-size: 13px;
   font-weight: 500;
-  color: var(--fg-secondary, #475569);
+  color: var(--fg-secondary);
   line-height: 1.4;
-  white-space: normal !important;
-  word-break: normal !important;
-  overflow-wrap: break-word !important;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
   max-width: 100%;
 }
 
 :is(#undated, [data-undated-scope]) .stage-badge-pill .stage-icon {
-  color: var(--color-brand-primary, #b45309);
+  color: var(--accent);
   stroke: currentColor;
   flex-shrink: 0;
   width: 14px;
@@ -779,11 +779,11 @@
   background: transparent;
   border: none;
   box-shadow: none;
-  color: var(--fg-secondary, #94a3b8);
+  color: var(--fg-secondary);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .stage-badge-pill .stage-icon {
-  color: var(--brand-gold, #E3B341);
+  color: var(--gold-400);
 }
 
 /* Docket Row Hover & Click */
@@ -816,58 +816,58 @@
 
 :is(#undated, [data-undated-scope]) .cat-badge.civil {
   background: rgba(59, 130, 246, 0.12);
-  color: #2563eb;
+  color: var(--info-vivid);
 }
 
 :is(#undated, [data-undated-scope]) .cat-badge.criminal,
 :is(#undated, [data-undated-scope]) .cat-badge.state {
   background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
+  color: var(--danger-hover);
 }
 
 :is(#undated, [data-undated-scope]) .cat-badge.family {
   background: rgba(168, 85, 247, 0.12);
-  color: #9333ea;
+  color: var(--purple);
 }
 
 :is(#undated, [data-undated-scope]) .cat-badge.revenue {
   background: rgba(234, 179, 8, 0.12);
-  color: #ca8a04;
+  color: var(--gold-600);
 }
 
 :is(#undated, [data-undated-scope]) .cat-badge.complaint {
   background: rgba(245, 158, 11, 0.14);
-  color: #b45309;
+  color: var(--accent-hover);
 }
 
 :is(#undated, [data-undated-scope]) .cat-badge.execution {
   background: rgba(14, 165, 233, 0.12);
-  color: #0284c7;
+  color: var(--cyan);
 }
 
 :is(#undated, [data-undated-scope]) .cat-badge.appeal {
   background: rgba(139, 92, 246, 0.12);
-  color: #7c3aed;
+  color: var(--violet);
 }
 
-[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.civil { color: #60a5fa; }
+[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.civil { color: var(--info-dark); }
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.criminal,
-[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.state { color: #f87171; }
-[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.family { color: #c084fc; }
-[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.revenue { color: #facc15; }
+[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.state { color: var(--danger-dark); }
+[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.family { color: var(--violet-dark); }
+[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.revenue { color: var(--amber-bright); }
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.complaint {
   background: rgba(245, 158, 11, 0.22);
-  color: #fbbf24;
+  color: var(--amber-bright);
 }
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.execution {
   background: rgba(14, 165, 233, 0.20);
-  color: #38bdf8;
+  color: var(--info-dark);
 }
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.appeal {
   background: rgba(139, 92, 246, 0.20);
-  color: #a78bfa;
+  color: var(--violet-dark);
 }
-[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.revenue { color: #facc15; }
+[data-theme="dark"] :is(#undated, [data-undated-scope]) .cat-badge.revenue { color: var(--amber-bright); }
 
 :is(#undated, [data-undated-scope]) .case-title-main {
   font-size: 14px;
@@ -906,23 +906,23 @@
 
 :is(#undated, [data-undated-scope]) .urgency-chip.overdue {
   background: var(--feedback-danger-soft, rgba(239, 68, 68, 0.10));
-  color: #dc2626;
+  color: var(--danger-hover);
   border: 1px solid rgba(239, 68, 68, 0.25);
 }
 
 :is(#undated, [data-undated-scope]) .urgency-chip.never {
   background: var(--feedback-warning-soft, rgba(245, 158, 11, 0.10));
-  color: #d97706;
+  color: var(--amber-vivid);
   border: 1px solid rgba(245, 158, 11, 0.25);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .urgency-chip.overdue {
-  color: #f87171;
+  color: var(--danger-dark);
   border-color: rgba(239, 68, 68, 0.35);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .urgency-chip.never {
-  color: #fbbf24;
+  color: var(--amber-bright);
   border-color: rgba(245, 158, 11, 0.35);
 }
 
@@ -952,13 +952,13 @@
   user-select: none;
   text-decoration: none;
   transition: all var(--transition-fast);
-  border: 1px solid var(--border-default, #cbd5e1);
-  background: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
 }
 
 :is(#undated, [data-undated-scope]) .act svg {
-  color: inherit !important;
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -975,7 +975,7 @@
 /* 1. Primary Gold Brand Button: Forward Next Date */
 :is(#undated, [data-undated-scope]) .act.primary {
   background: var(--action-bg, linear-gradient(135deg, #d97706 0%, #b45309 100%));
-  color: #ffffff;
+  color: var(--accent-ink);
   border-color: rgba(0, 0, 0, 0.15);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   font-weight: 700;
@@ -988,14 +988,14 @@
 
 /* Dark Mode Gold Brand Glow */
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .act.primary {
-  background: #E3B341 !important;
-  color: #1C1917 !important;
-  border-color: #EDC752 !important;
+  background: var(--gold-400);
+  color: var(--paper-900);
+  border-color: var(--gold-300);
   box-shadow: var(--btn-glow-shadow, 0 0 12px rgba(227, 179, 65, 0.35));
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .act.primary:hover {
-  background: #edc752 !important;
+  background: var(--gold-300);
   box-shadow: 0 0 16px rgba(227, 179, 65, 0.50);
 }
 
@@ -1007,47 +1007,47 @@
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .act:not(.primary):not(.act-call):not(.act-whatsapp) {
-  background-color: var(--bg-surface, #1e293b);
-  border-color: var(--border-default, #475569);
-  color: var(--fg-primary, #f8fafc);
+  background-color: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--fg-primary);
 }
 
 /* 3. Call Client Button */
 :is(#undated, [data-undated-scope]) .act-call {
   background-color: var(--feedback-info-soft, rgba(59, 130, 246, 0.10));
   border-color: rgba(59, 130, 246, 0.25);
-  color: var(--feedback-info, #2563eb);
+  color: var(--feedback-info);
 }
 
 :is(#undated, [data-undated-scope]) .act-call:hover {
   background-color: rgba(59, 130, 246, 0.18);
   border-color: rgba(59, 130, 246, 0.40);
-  color: #1d4ed8;
+  color: var(--feedback-info);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .act-call {
   background-color: rgba(96, 165, 250, 0.14);
   border-color: rgba(96, 165, 250, 0.30);
-  color: #60a5fa;
+  color: var(--info-dark);
 }
 
 /* 4. WhatsApp Button */
 :is(#undated, [data-undated-scope]) .act-whatsapp {
   background-color: var(--feedback-success-soft, rgba(34, 197, 94, 0.10));
   border-color: rgba(34, 197, 94, 0.25);
-  color: var(--feedback-success, #16a34a);
+  color: var(--feedback-success);
 }
 
 :is(#undated, [data-undated-scope]) .act-whatsapp:hover {
   background-color: rgba(34, 197, 94, 0.18);
   border-color: rgba(34, 197, 94, 0.40);
-  color: #15803d;
+  color: var(--feedback-success);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .act-whatsapp {
   background-color: rgba(74, 222, 128, 0.14);
   border-color: rgba(74, 222, 128, 0.30);
-  color: #4ade80;
+  color: var(--success-dark);
 }
 
 /* Cards View Grid */
@@ -1074,11 +1074,11 @@
 }
 
 :is(#undated, [data-undated-scope]) .undated-card-item.is-overdue {
-  border-left-color: #ef4444;
+  border-left-color: var(--danger-vivid);
 }
 
 :is(#undated, [data-undated-scope]) .undated-card-item.is-never {
-  border-left-color: #f59e0b;
+  border-left-color: var(--amber-vivid);
 }
 
 :is(#undated, [data-undated-scope]) .undated-card-item:hover {
@@ -1088,11 +1088,11 @@
 }
 
 :is(#undated, [data-undated-scope]) .undated-card-item.is-overdue:hover {
-  border-left-color: #ef4444;
+  border-left-color: var(--danger-vivid);
 }
 
 :is(#undated, [data-undated-scope]) .undated-card-item.is-never:hover {
-  border-left-color: #f59e0b;
+  border-left-color: var(--amber-vivid);
 }
 
 :is(#undated, [data-undated-scope]) .undated-card-item:active {
@@ -1139,19 +1139,19 @@
 }
 
 :is(#undated, [data-undated-scope]) .card-meta-line.status-line.overdue {
-  color: #dc2626;
+  color: var(--danger-hover);
 }
 
 :is(#undated, [data-undated-scope]) .card-meta-line.status-line.never {
-  color: #d97706;
+  color: var(--amber-vivid);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .card-meta-line.status-line.overdue {
-  color: #f87171;
+  color: var(--danger-dark);
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .card-meta-line.status-line.never {
-  color: #fbbf24;
+  color: var(--amber-bright);
 }
 
 :is(#undated, [data-undated-scope]) .undated-card-body {
@@ -1198,38 +1198,38 @@
 }
 
 :is(#undated, [data-undated-scope]) .act.primary.undated-card-assign-btn {
-  width: 100% !important;
-  height: 44px !important;
-  font-size: 13.5px !important;
-  font-weight: 700 !important;
-  border-radius: var(--radius-md, 8px) !important;
-  justify-content: center !important;
-  gap: 8px !important;
+  width: 100%;
+  height: 44px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: var(--radius-md, 8px);
+  justify-content: center;
+  gap: 8px;
   letter-spacing: 0.01em;
-  background: rgba(217, 119, 6, 0.10) !important;
-  color: var(--color-brand-primary, #b45309) !important;
-  border: 1px solid rgba(217, 119, 6, 0.26) !important;
-  box-shadow: none !important;
+  background: rgba(217, 119, 6, 0.10);
+  color: var(--accent);
+  border: 1px solid rgba(217, 119, 6, 0.26);
+  box-shadow: none;
 }
 
 :is(#undated, [data-undated-scope]) .act.primary.undated-card-assign-btn:hover {
-  background: rgba(217, 119, 6, 0.16) !important;
-  border-color: rgba(217, 119, 6, 0.42) !important;
-  filter: none !important;
-  box-shadow: none !important;
+  background: rgba(217, 119, 6, 0.16);
+  border-color: rgba(217, 119, 6, 0.42);
+  filter: none;
+  box-shadow: none;
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .act.primary.undated-card-assign-btn {
-  background: rgba(227, 179, 65, 0.14) !important;
-  color: var(--brand-gold, #E3B341) !important;
-  border: 1px solid rgba(227, 179, 65, 0.34) !important;
-  box-shadow: none !important;
+  background: rgba(227, 179, 65, 0.14);
+  color: var(--gold-400);
+  border: 1px solid rgba(227, 179, 65, 0.34);
+  box-shadow: none;
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .act.primary.undated-card-assign-btn:hover {
-  background: rgba(227, 179, 65, 0.22) !important;
-  border-color: rgba(227, 179, 65, 0.50) !important;
-  box-shadow: none !important;
+  background: rgba(227, 179, 65, 0.22);
+  border-color: rgba(227, 179, 65, 0.50);
+  box-shadow: none;
 }
 
 /* Empty State Graphic */
@@ -1248,14 +1248,14 @@
   height: 54px;
   border-radius: var(--radius-full);
   background: rgba(34, 197, 94, 0.12);
-  color: #16a34a;
+  color: var(--feedback-success);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-empty-icon {
-  color: #4ade80;
+  color: var(--success-dark);
 }
 
 :is(#undated, [data-undated-scope]) .undated-empty-title {
@@ -1293,7 +1293,7 @@
   width: 7px;
   height: 7px;
   border-radius: var(--radius-full);
-  background: #10b981;
+  background: var(--feedback-success);
 }
 
 :is(#undated, [data-undated-scope]) .foot-sync .sep {
@@ -1331,7 +1331,7 @@
   /* 1. Hide messy breadcrumb on mobile */
   :is(#undated, [data-undated-scope]) .undated-breadcrumb,
   :is(#undated, [data-undated-scope]) .breadcrumb-bar {
-    display: none !important;
+    display: none;
   }
 
   /* 2. Board Head: Sleek Single-Row Layout */
@@ -1339,12 +1339,12 @@
     position: relative;
     z-index: 30;
     padding: 10px 14px;
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 10px !important;
-    flex-wrap: nowrap !important;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
   }
 
   :is(#undated, [data-undated-scope]) .head-left {
@@ -1357,89 +1357,89 @@
 
   /* 3. Compact Lightweight Judicial Crest Emblem */
   :is(#undated, [data-undated-scope]) .crest.undated-crest {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    border-radius: var(--radius-sm, 6px) !important;
-    background: rgba(239, 68, 68, 0.10) !important;
-    color: #ef4444 !important;
-    border: 1px solid rgba(239, 68, 68, 0.20) !important;
-    flex-shrink: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: var(--radius-sm, 6px);
+    background: rgba(239, 68, 68, 0.10);
+    color: var(--danger-vivid);
+    border: 1px solid rgba(239, 68, 68, 0.20);
+    flex-shrink: 0;
   }
 
   :is(#undated, [data-undated-scope]) .crest.undated-crest svg {
-    width: 15px !important;
-    height: 15px !important;
+    width: 15px;
+    height: 15px;
   }
 
   /* 4. Title: Clean "Undated Cases" (Lightweight & Overlap-Guarded) */
   :is(#undated, [data-undated-scope]) .head-left .h1 {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    margin: 0 !important;
-    min-width: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
   }
 
   :is(#undated, [data-undated-scope]) .head-left .h1-text {
-    font-size: 17.5px !important;
-    font-weight: 600 !important;
-    color: var(--fg-primary) !important;
-    letter-spacing: -0.01em !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    min-width: 0 !important;
-    line-height: 1.2 !important;
+    font-size: 17.5px;
+    font-weight: 600;
+    color: var(--fg-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    line-height: 1.2;
   }
 
   :is(#undated, [data-undated-scope]) .undated-title-suffix {
-    display: none !important;
+    display: none;
   }
 
   /* 5. Subtitle: Lightweight Inline "12 Cases · Action Required" */
   :is(#undated, [data-undated-scope]) .head-left .sub {
-    font-size: 11.5px !important;
-    display: flex !important;
-    align-items: center !important;
-    flex-wrap: wrap !important;
-    gap: 5px !important;
-    margin-top: 1px !important;
+    font-size: 11.5px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 1px;
   }
 
   :is(#undated, [data-undated-scope]) #undatedTotalBadge {
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   :is(#undated, [data-undated-scope]) .undated-stat-pill {
-    padding: 0 !important;
-    font-size: 11.5px !important;
-    font-weight: 600 !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    white-space: nowrap !important;
+    padding: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    white-space: nowrap;
   }
 
   :is(#undated, [data-undated-scope]) .pill-full {
-    display: none !important;
+    display: none;
   }
 
   :is(#undated, [data-undated-scope]) .pill-short {
-    display: inline !important;
+    display: inline;
   }
 
   /* 6. Mobile Overflow Actions Menu (<= 768px only) */
   :is(#undated, [data-undated-scope]) .head-actions {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    flex-shrink: 0 !important;
-    width: auto !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    width: auto;
   }
 
   /* Hide desktop header buttons on mobile; consolidated into overflow menu */
@@ -1447,56 +1447,56 @@
   :is(#undated, [data-undated-scope]) .undated-refresh-btn,
   :is(#undated, [data-undated-scope]) .undated-print-btn,
   :is(#undated, [data-undated-scope]) .undated-view-toggle.view-toggle {
-    display: none !important;
+    display: none;
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-wrap {
-    display: inline-flex !important;
+    display: inline-flex;
     position: relative;
     align-items: center;
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
-    padding: 0 !important;
-    border-radius: var(--radius-full, 9999px) !important;
-    border: none !important;
-    background: transparent !important;
-    color: var(--fg-muted, #64748b) !important;
-    box-shadow: none !important;
-    cursor: pointer !important;
-    box-sizing: border-box !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: var(--radius-full, 9999px);
+    border: none;
+    background: transparent;
+    color: var(--fg-muted);
+    box-shadow: none;
+    cursor: pointer;
+    box-sizing: border-box;
     transition: background-color var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease);
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-btn:hover,
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-btn[aria-expanded="true"] {
-    background: var(--bg-subtle, rgba(148, 163, 184, 0.14)) !important;
-    color: var(--fg-primary, #0f172a) !important;
+    background: var(--bg-subtle, rgba(148, 163, 184, 0.14));
+    color: var(--fg-primary);
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-btn svg {
-    color: inherit !important;
+    color: inherit;
     stroke: currentColor;
     flex-shrink: 0;
   }
 
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu-btn {
-    background: transparent !important;
-    border: none !important;
-    color: var(--fg-muted, #94a3b8) !important;
+    background: transparent;
+    border: none;
+    color: var(--fg-muted);
   }
 
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu-btn:hover,
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu-btn[aria-expanded="true"] {
-    background: var(--bg-subtle, rgba(148, 163, 184, 0.16)) !important;
-    color: var(--fg-primary, #f8fafc) !important;
+    background: var(--bg-subtle, rgba(148, 163, 184, 0.16));
+    color: var(--fg-primary);
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu {
@@ -1505,8 +1505,8 @@
     right: 0;
     min-width: 210px;
     padding: 6px;
-    background: var(--bg-surface, #ffffff);
-    border: 1px solid var(--border-default, #cbd5e1);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
     border-radius: var(--radius-lg, 12px);
     box-shadow: var(--shadow-lg, 0 10px 25px rgba(0, 0, 0, 0.14));
     z-index: 200;
@@ -1520,8 +1520,8 @@
   }
 
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu {
-    background: var(--bg-surface-raised, #1e293b);
-    border-color: var(--border-default, #475569);
+    background: var(--bg-surface-raised);
+    border-color: var(--border-default);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
   }
 
@@ -1535,7 +1535,7 @@
     border: none;
     border-radius: var(--radius-md, 8px);
     background: transparent;
-    color: var(--fg-primary, #0f172a);
+    color: var(--fg-primary);
     font-family: var(--font-sans);
     font-size: 13.5px;
     font-weight: 600;
@@ -1545,41 +1545,41 @@
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-item svg {
-    color: inherit !important;
+    color: inherit;
     stroke: currentColor;
     flex-shrink: 0;
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-item:hover {
-    background: var(--bg-subtle, #f1f5f9);
+    background: var(--bg-subtle);
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-item.active {
     background: var(--feedback-warning-soft, rgba(227, 179, 65, 0.16));
-    color: var(--color-brand-primary, #b45309);
+    color: var(--accent);
   }
 
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu-item {
-    color: var(--fg-primary, #f8fafc);
+    color: var(--fg-primary);
   }
 
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu-item:hover {
-    background: var(--bg-subtle, #334155);
+    background: var(--bg-subtle);
   }
 
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu-item.active {
     background: rgba(227, 179, 65, 0.18);
-    color: var(--brand-gold, #E3B341);
+    color: var(--gold-400);
   }
 
   :is(#undated, [data-undated-scope]) .undated-mobile-menu-divider {
     height: 1px;
-    background: var(--border-subtle, #e2e8f0);
+    background: var(--border-subtle);
     margin: 4px 6px;
   }
 
   [data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-mobile-menu-divider {
-    background: var(--border-default, #334155);
+    background: var(--border-default);
   }
   :is(#undated, [data-undated-scope]) .toolbar.undated-toolbar {
     padding: 10px 12px;
@@ -1591,16 +1591,16 @@
     gap: 8px;
   }
   :is(#undated, [data-undated-scope]) .undated-search-input {
-    min-height: 44px !important;
-    font-size: 16px !important;
+    min-height: 44px;
+    font-size: 16px;
   }
   :is(#undated, [data-undated-scope]) .custom-dropdown-search-input {
-    min-height: 40px !important;
-    font-size: 16px !important;
+    min-height: 40px;
+    font-size: 16px;
   }
   :is(#undated, [data-undated-scope]) .custom-dropdown-trigger {
-    min-height: 44px !important;
-    font-size: 13.5px !important;
+    min-height: 44px;
+    font-size: 13.5px;
   }
   :is(#undated, [data-undated-scope]) .undated-court-custom-dropdown {
     max-width: 100%;
@@ -1629,12 +1629,12 @@
   }
   :is(#undated, [data-undated-scope]) .category-chips .chip {
     flex-shrink: 0;
-    min-height: 40px !important;
-    padding: 6px 12px !important;
-    font-size: 13px !important;
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 13px;
     white-space: nowrap;
-    display: inline-flex !important;
-    align-items: center !important;
+    display: inline-flex;
+    align-items: center;
   }
 
   /* Single Column Mobile Card Feed */

@@ -2212,9 +2212,9 @@ function renderPaisaTab() {
   const spentHintEl = document.getElementById('paisaSpentCategoryHint');
   if (spentHintEl) {
     if (totalTransferred > 0) {
-      spentHintEl.innerHTML = `💼 Office: ₹${formatPaisaAmount(totalSpent)} • 👛 Transfer: ₹${formatPaisaAmount(totalTransferred)}`;
+      spentHintEl.innerHTML = `<iconify-icon icon="lucide:briefcase"></iconify-icon> Office: ₹${formatPaisaAmount(totalSpent)} • <iconify-icon icon="lucide:wallet"></iconify-icon> Transfer: ₹${formatPaisaAmount(totalTransferred)}`;
     } else {
-      spentHintEl.innerHTML = `💼 Court &amp; Office`;
+      spentHintEl.innerHTML = `<iconify-icon icon="lucide:briefcase"></iconify-icon> Court &amp; Office`;
     }
   }
   if (netBalEl) {
@@ -2591,7 +2591,7 @@ function renderPaisaTransactionsFeed(transactions) {
   if (!transactions || transactions.length === 0) {
     container.innerHTML = `
       <div class="paisa-empty-feed">
-        <div>💸</div>
+        <div><iconify-icon icon="lucide:banknote"></iconify-icon></div>
         <div>No transactions recorded for this period</div>
         <div>Start tracking your earnings and court expenses in one tap.</div>
         <div>
@@ -5574,7 +5574,7 @@ function renderPersonalTransactionsFeed() {
   if (list.length === 0) {
     container.innerHTML = `
       <div class="paisa-empty-feed">
-        <div>👛</div>
+        <div><iconify-icon icon="lucide:wallet"></iconify-icon></div>
         <div>No personal transactions found for this filter</div>
         <div>Transfer money from Virtual Account or record personal spendings.</div>
         <div>

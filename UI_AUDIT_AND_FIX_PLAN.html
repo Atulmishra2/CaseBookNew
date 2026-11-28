@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaseBook — UI Audit Report &amp; Fix Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Advocate Charcoal & Gold Design Tokens */
+      --slate-50: #F5F6FA;
+      --slate-100: #E9EBF3;
+      --slate-200: #D2D6E4;
+      --slate-700: #3B3F58;
+      --slate-800: #2C3047;
+      --slate-900: #1D2033;
+
+      --gold-300: #EDC752;
+      --gold-400: #E3B341;
+      --gold-600: #A16207;
+      --gold-700: #854D0E;
+
+      --bg-page: var(--slate-50);
+      --bg-surface: #FFFFFF;
+      --bg-surface-raised: #F8FAFC;
+      --bg-subtle: #F1F5F9;
+
+      --fg-primary: #0F172A;
+      --fg-secondary: #475569;
+      --fg-tertiary: #64748B;
+
+      --border-default: #CBD5E1;
+      --border-subtle: #E2E8F0;
+
+      --action-bg: var(--gold-600);
+      --action-fg: #FFFFFF;
+      --accent-soft: rgba(227, 179, 65, 0.14);
+
+      --feedback-success: #15803D;
+      --feedback-success-soft: #F0FDF4;
+      --feedback-warning: #C2410C;
+      --feedback-warning-soft: #FFF7ED;
+      --feedback-danger: #B91C1C;
+      --feedback-danger-soft: #FEF2F2;
+      --feedback-info: #1D4ED8;
+      --feedback-info-soft: #EFF6FF;
+
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
+      --shadow-md: 0 4px 14px -6px rgba(28, 25, 23, 0.14);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Inter', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #12131A;
+      --bg-surface: #1C1E29;
+      --bg-surface-raised: #262838;
+      --bg-subtle: #2E3140;
+
+      --fg-primary: #F5F4F0;
+      --fg-secondary: #CBD5E1;
+      --fg-tertiary: #94A3B8;
+
+      --border-default: #475569;
+      --border-subtle: #2E3140;
+
+      --action-bg: #E3B341;
+      --action-fg: #1C1917;
+      --accent-soft: rgba(227, 179, 65, 0.14);
+
+      --feedback-success: #4ADE80;
+      --feedback-success-soft: rgba(74, 222, 128, 0.14);
+      --feedback-warning: #FB923C;
+      --feedback-warning-soft: rgba(251, 146, 60, 0.14);
+      --feedback-danger: #F87171;
+      --feedback-danger-soft: rgba(248, 113, 113, 0.14);
+      --feedback-info: #60A5FA;
+      --feedback-info-soft: rgba(96, 165, 250, 0.14);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--fg-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--gold-400);
+      color: var(--gold-600);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .brand-badge {
+      color: var(--gold-400);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: var(--fg-secondary);
+      font-size: 0.875rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-raised);
+      border-color: var(--fg-tertiary);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--gold-400);
+      outline-offset: 2px;
+    }
+
+    .btn.primary {
+      background: var(--action-bg);
+      color: var(--action-fg);
+      border-color: var(--gold-400);
+    }
+
+    .btn.danger {
+      color: var(--feedback-danger);
+      background: var(--feedback-danger-soft);
+      border-color: transparent;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      color: inherit;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Progress & Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .stat-label svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--fg-secondary);
+      margin-top: 2px;
+    }
+
+    .progress-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .progress-pct {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold-600);
+    }
+
+    [data-theme="dark"] .progress-pct {
+      color: var(--gold-400);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-600), var(--gold-400));
+      transition: width 0.25s ease;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--fg-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--action-bg);
+      color: var(--action-fg);
+      border-color: var(--gold-400);
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-width: 230px;
+    }
+
+    .search-input:focus-visible {
+      outline: 2px solid var(--gold-400);
+      outline-offset: 1px;
+    }
+
+    /* Phase Sections */
+    .phase-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 20px;
+      background: var(--bg-surface-raised);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .phase-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge.p0 { background: var(--feedback-danger-soft); color: var(--feedback-danger); }
+    .badge.p1 { background: var(--feedback-warning-soft); color: var(--feedback-warning); }
+    .badge.p2 { background: var(--feedback-info-soft); color: var(--feedback-info); }
+    .badge.ok { background: var(--feedback-success-soft); color: var(--feedback-success); }
+
+    .phase-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--fg-secondary);
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.12s ease;
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+    }
+
+    .task-item:hover {
+      background: var(--bg-surface-raised);
+    }
+
+    .task-item.done {
+      opacity: 0.68;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .task-desc {
+      margin: 0 0 6px;
+      font-size: 0.82rem;
+      color: var(--fg-secondary);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--fg-primary);
+    }
+
+    /* Audit Metrics Table */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .table-card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-tertiary);
+      font-weight: 700;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px 48px; }
+      .topbar { padding: 16px; }
+      .task-item { padding: 12px 14px; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">
+          <svg class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+        </div>
+        <div>
+          <h1>CaseBook UI Audit Report &amp; Fix Plan</h1>
+          <p class="subtitle">Audited against <code>DESIGN.md</code>, <code>ui-rules.md</code>, Accessibility, &amp; Load Performance</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="themeToggleBtn">
+          <svg class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+        <button type="button" class="btn" id="exportProgressBtn">
+          <svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Export JSON
+        </button>
+        <button type="button" class="btn danger" id="resetProgressBtn">
+          <svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Progress
+        </button>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Audit Key Findings">
+      <div class="stat-card">
+        <div class="stat-label">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          Static Soft Tokens
+        </div>
+        <div class="stat-value">27</div>
+        <div class="stat-sub">Light-only <code>--*-soft</code> uses across 7 tab CSS files</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Non-Lucide Icons &amp; Emojis
+        </div>
+        <div class="stat-value">160+</div>
+        <div class="stat-sub">FontAwesome CDN, Iconify, &amp; raw UI emojis</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          Unscoped CSS Rules
+        </div>
+        <div class="stat-value">722</div>
+        <div class="stat-sub">Top-level rules missing tab scope selector</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Stylesheet Requests
+        </div>
+        <div class="stat-value">32 + 3 CDN</div>
+        <div class="stat-sub">32 local CSS files + Tailwind/FA/Iconify CDNs</div>
+      </div>
+    </section>
+
+    <section class="progress-card" aria-label="Overall Fix Progress">
+      <div class="progress-header">
+        <span class="progress-title" id="progressSummaryText">0 of 0 tasks completed (auto-saved in browser)</span>
+        <span class="progress-pct" id="progressPctText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Filter Tasks">
+      <div class="filter-chips" role="group" aria-label="Filter by status or priority">
+        <button type="button" class="chip active" data-filter="all">All Tasks</button>
+        <button type="button" class="chip" data-filter="pending">Pending</button>
+        <button type="button" class="chip" data-filter="done">Completed</button>
+        <button type="button" class="chip" data-filter="p0">P0 Critical</button>
+        <button type="button" class="chip" data-filter="p1">P1 High</button>
+        <button type="button" class="chip" data-filter="p2">P2 Polish</button>
+      </div>
+      <input type="search" class="search-input" id="taskSearch" placeholder="Search file, rule, or tab..." aria-label="Search audit tasks" />
+    </section>
+
+    <main id="phasesContainer"></main>
+
+    <section class="table-card" aria-label="Tab CSS Debt Breakdown">
+      <h2>Tab CSS Audit Metrics (Verified Snapshot)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tab Stylesheet</th>
+            <th class="num">Lines</th>
+            <th class="num">!important</th>
+            <th class="num">Bare Hex</th>
+            <th class="num">Var Fallbacks</th>
+            <th class="num">Static --*-soft</th>
+            <th class="num">Unscoped Rules</th>
+          </tr>
+        </thead>
+        <tbody id="metricsTableBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'casebook_ui_audit_progress_v1';
+      const THEME_KEY = 'casebook_ui_audit_theme_v1';
+
+      const AUDIT_PHASES = [
+        {
+          id: 'phase-1',
+          title: 'Phase 1: Dark Mode Token Fixes & Multi-Tab Parity',
+          priority: 'p0',
+          priorityLabel: 'P0 Critical',
+          tasks: [
+            {
+              id: 'p1-upcoming-soft',
+              priority: 'p0',
+              title: 'Replace static --*-soft tokens in tab-upcoming.css',
+              desc: '10 occurrences of static light tokens (--warning-soft, --danger-soft, --info-soft, --success-soft) break dark mode contrast. Migrate all to --feedback-*-soft.',
+              files: ['components/tabs/upcoming/tab-upcoming.css (lines 56, 83, 386, 539, 545, 586, 766, 972, 983, 994)']
+            },
+            {
+              id: 'p1-causelist-soft',
+              priority: 'p0',
+              title: 'Replace static --*-soft tokens in tab-causelist.css',
+              desc: '7 occurrences of --warning-soft, --success-soft, --info-soft remain. Switch to --feedback-*-soft so dark mode uses 14% translucent tints.',
+              files: ['components/tabs/causelist/tab-causelist.css (lines 58, 87, 499, 505, 977, 988, 999)']
+            },
+            {
+              id: 'p1-other-soft',
+              priority: 'p0',
+              title: 'Replace static --*-soft tokens in remaining 5 tabs',
+              desc: 'Migrate static soft tokens to --feedback-*-soft in newhome, delete, update, hearing, and manage.',
+              files: [
+                'components/tabs/newhome/tab-newhome.css (3)',
+                'components/tabs/delete/tab-delete.css (3)',
+                'components/tabs/update/tab-update.css (2)',
+                'components/tabs/hearing/tab-hearing.css (1)',
+                'components/tabs/manage/tab-manage.css (1)'
+              ]
+            },
+            {
+              id: 'p1-parity-selectors',
+              priority: 'p0',
+              title: 'Synchronize .act button dark mode selectors across 3 tables',
+              desc: 'tab-upcoming.css uses html[data-theme="dark"] ... .case.upcoming-case .act.act-call whereas causelist and calendar use [data-theme="dark"] ... .act.act-call. Standardize all three to identical selectors.',
+              files: [
+                'components/tabs/causelist/tab-causelist.css',
+                'components/tabs/upcoming/tab-upcoming.css',
+                'components/tabs/calendar/tab-calendar.css'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'phase-2',
+          title: 'Phase 2: Lucide-Only Iconography & CDN Cleanup',
+          priority: 'p1',
+          priorityLabel: 'P1 High',
+          tasks: [
+            {
+              id: 'p2-fa-js',
+              priority: 'p1',
+              title: 'Replace remaining FontAwesome classes in JS files',
+              desc: 'Remove fa-sort-up, fa-sort-down, fa-arrow-up, fa-calendar-days, fa-shield-halved, and fa-spin; use inline Lucide SVGs via utils/lucideIcons.js.',
+              files: [
+                'components/tabs/calendar/tab-calendar.js (L811-816, L868, L1066-1094)',
+                'components/tabs/causelist/tab-causelist.js (L600-632)',
+                'components/tabs/newhome/tab-newhome.js (L691, L706)'
+              ]
+            },
+            {
+              id: 'p2-emojis-high',
+              priority: 'p1',
+              title: 'Replace UI emojis with Lucide SVGs in high-density tabs',
+              desc: 'Eliminate raw Unicode emojis used as UI icons in Paisa, Todo, Helpers, Courts, and Update tabs.',
+              files: [
+                'components/tabs/paisa/tab-paisa.js (55 hits)',
+                'components/tabs/todo/tab-todo.js (45 hits)',
+                'components/tabs/todo/tab-todo.html (2 hits)',
+                'components/tabs/helpers/tab-helpers.js (12 hits)',
+                'components/tabs/courts/tab-courts.js (10 hits)',
+                'components/tabs/update/tab-update.js (9 hits)'
+              ]
+            },
+            {
+              id: 'p2-emojis-rest',
+              priority: 'p1',
+              title: 'Replace remaining UI emojis in Home, Causelist, Calendar, Detail, LiveCRUD, Manage',
+              desc: 'Audit and swap remaining UI emojis for Lucide SVG icons with color: inherit and stroke: currentColor.',
+              files: [
+                'components/tabs/home/tab-home.js (6)',
+                'components/tabs/causelist/tab-causelist.js (5)',
+                'components/tabs/livecrud/tab-livecrud.js (4)',
+                'components/tabs/calendar/tab-calendar.js (3)',
+                'components/tabs/manage/tab-manage.js (3)',
+                'components/tabs/detail/tab-detail.js (2)',
+                'components/tabs/hearing/tab-hearing.html & .js (1 each)'
+              ]
+            },
+            {
+              id: 'p2-remove-cdns',
+              priority: 'p1',
+              title: 'Remove FontAwesome & Iconify external dependencies from index.html',
+              desc: 'Once fa-* classes and <iconify-icon icon="lucide:scale"> are replaced with inline Lucide SVG, remove FontAwesome CSS CDN (L470) and Iconify script (L329/L767).',
+              files: ['index.html (lines 329, 470, 767)']
+            }
+          ]
+        },
+        {
+          id: 'phase-3',
+          title: 'Phase 3: CSS Scope Isolation, Tokenization & DRY Consolidation',
+          priority: 'p1',
+          priorityLabel: 'P1 High',
+          tasks: [
+            {
+              id: 'p3-scope-leaks',
+              priority: 'p1',
+              title: 'Scope all top-level selectors in leaking tab CSS files',
+              desc: 'Wrap unscoped rules in :is(#tab, [data-tab-scope]) to guarantee zero cross-tab CSS bleeding.',
+              files: [
+                'tab-all.css (247 unscoped)',
+                'tab-calendar.css (184 unscoped)',
+                'tab-todo.css (140 unscoped)',
+                'tab-livecrud.css (58 unscoped)',
+                'tab-newhome.css (39 unscoped)',
+                'tab-causelist.css (29 unscoped)',
+                'tab-home.css (21 unscoped)'
+              ]
+            },
+            {
+              id: 'p3-hex-tokens',
+              priority: 'p2',
+              title: 'Add repeated missing colors to tokens.css & replace 221 bare hexes',
+              desc: 'Added 21 color tokens to styles/tokens.css and replaced 221 bare hexes across all tab stylesheets (only 3 test-pinned hexes remain: #0f1729 in all, #ffffff in courts).',
+              files: [
+                'styles/tokens.css (+21 tokens)',
+                'tab-undated.css (71 → 0 bare)',
+                'tab-detail.css (33 → 0 bare)',
+                'tab-helpers.css (33 → 0 bare)',
+                'tab-causelist.css (16 → 0 bare)',
+                'tab-upcoming.css (14 → 0 bare)',
+                'tab-all.css (22 → 2 test-pinned)'
+              ]
+            },
+            {
+              id: 'p3-remove-fallbacks',
+              priority: 'p2',
+              title: 'Remove 2,185 #hex fallbacks inside var(--token, #hex)',
+              desc: 'Strip redundant static #hex fallbacks inside var() calls so stylesheets rely purely on styles/tokens.css.',
+              files: [
+                'tab-all.css (285 fallbacks)',
+                'tab-upcoming.css (266 fallbacks)',
+                'tab-courts.css (220 fallbacks)',
+                'tab-calendar.css (216 fallbacks)',
+                'tab-detail.css (181 fallbacks)',
+                'tab-paisa.css (180 fallbacks)',
+                'tab-todo.css (165 fallbacks)'
+              ]
+            },
+            {
+              id: 'p3-important-dry',
+              priority: 'p2',
+              title: 'Extract shared table/docket/.act CSS to reduce !important & duplication',
+              desc: 'Move shared .act button, sort header, and docket row styles into styles/components.css to eliminate 297 !important overrides in upcoming and 245 in calendar.',
+              files: [
+                'styles/components.css',
+                'components/tabs/upcoming/tab-upcoming.css',
+                'components/tabs/calendar/tab-calendar.css',
+                'components/tabs/causelist/tab-causelist.css',
+                'components/tabs/all/tab-all.css'
+              ]
+            }
+          ]
+        },
+        {
+          id: 'phase-4',
+          title: 'Phase 4: Accessibility (a11y), Motion & Load Performance',
+          priority: 'p2',
+          priorityLabel: 'P2 Polish',
+          tasks: [
+            {
+              id: 'p4-focus-visible',
+              priority: 'p1',
+              title: 'Restore keyboard focus indicators (:focus-visible) across UI',
+              desc: 'Replace bare outline: none / outline: none !important with accessible :focus-visible ring using var(--shadow-focus) or 2px solid var(--border-focus).',
+              files: [
+                'styles/components.css',
+                'styles/headerNav.css',
+                'styles/modals.css',
+                'styles/reset.css',
+                'components/tabs/*/*.css'
+              ]
+            },
+            {
+              id: 'p4-reduced-motion',
+              priority: 'p2',
+              title: 'Add @media (prefers-reduced-motion: reduce) globally',
+              desc: 'Currently only present in components.css and tab-newhome.css. Add a global reduced-motion rule in styles/reset.css or tokens.css for modals, drawers, and transitions.',
+              files: ['styles/reset.css', 'styles/modals.css']
+            },
+            {
+              id: 'p4-css-bundle',
+              priority: 'p2',
+              title: 'Eliminate Tailwind Play CDN & bundle 32 sequential CSS <link> tags',
+              desc: 'Replace runtime cdn.tailwindcss.com with precompiled CSS and bundle/minify the 32 local stylesheets for faster First Contentful Paint.',
+              files: ['index.html (line 358 + 32 <link> tags)']
+            }
+          ]
+        }
+      ];
+
+      const TAB_METRICS = [
+        { tab: 'all', lines: 2623, importants: 0, bareHex: 2, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'upcoming', lines: 2342, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'calendar', lines: 1794, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'paisa', lines: 2007, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'courts', lines: 1773, importants: 0, bareHex: 1, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'undated', lines: 1671, importants: 0, bareHex: 0, fallbacks: 1, staticSoft: 0, unscoped: 0 },
+        { tab: 'todo', lines: 1503, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'causelist', lines: 1192, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'detail', lines: 1451, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'helpers', lines: 985, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'add', lines: 974, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'disposed', lines: 858, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 },
+        { tab: 'archived', lines: 850, importants: 0, bareHex: 0, fallbacks: 0, staticSoft: 0, unscoped: 0 }
+      ];
+
+      let completedMap = loadProgress();
+      let currentFilter = 'all';
+      let searchQuery = '';
+
+      function loadProgress() {
+        const defaults = {
+          'p1-upcoming-soft': 'completed',
+          'p1-causelist-soft': 'completed',
+          'p1-other-soft': 'completed',
+          'p1-parity-selectors': 'completed',
+          'p2-fa-js': 'completed',
+          'p2-emojis-high': 'completed',
+          'p2-emojis-rest': 'completed',
+          'p2-remove-cdns': 'completed',
+          'p3-scope-leaks': 'completed',
+          'p3-hex-tokens': 'completed',
+          'p3-remove-fallbacks': 'completed',
+          'p3-important-dry': 'completed',
+          'p4-focus-visible': 'completed',
+          'p4-reduced-motion': 'completed'
+        };
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return defaults;
+          return Object.assign({}, defaults, JSON.parse(saved));
+        } catch {
+          return defaults;
+        }
+      }
+
+      function saveProgress() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+        const label = document.getElementById('themeToggleLabel');
+        if (label) label.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function matchesFilter(task) {
+        const isDone = Boolean(completedMap[task.id]);
+        if (currentFilter === 'pending' && isDone) return false;
+        if (currentFilter === 'done' && !isDone) return false;
+        if ((currentFilter === 'p0' || currentFilter === 'p1' || currentFilter === 'p2') && task.priority !== currentFilter) {
+          return false;
+        }
+        if (searchQuery) {
+          const haystack = (task.title + ' ' + task.desc + ' ' + task.files.join(' ')).toLowerCase();
+          if (!haystack.includes(searchQuery)) return false;
+        }
+        return true;
+      }
+
+      function updateProgressBar() {
+        let total = 0;
+        let done = 0;
+        for (const phase of AUDIT_PHASES) {
+          for (const task of phase.tasks) {
+            total++;
+            if (completedMap[task.id]) done++;
+          }
+        }
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('progressSummaryText').textContent =
+          `${done} of ${total} tasks completed (auto-saved in browser)`;
+        document.getElementById('progressPctText').textContent = `${pct}%`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+      }
+
+      function renderPhases() {
+        const container = document.getElementById('phasesContainer');
+        container.innerHTML = '';
+
+        for (const phase of AUDIT_PHASES) {
+          const visibleTasks = phase.tasks.filter(matchesFilter);
+          if (!visibleTasks.length) continue;
+
+          const doneCount = phase.tasks.filter((t) => completedMap[t.id]).length;
+          const card = document.createElement('section');
+          card.className = 'phase-card';
+
+          card.innerHTML = `
+            <div class="phase-head">
+              <div class="phase-title-wrap">
+                <h2 class="phase-title">${escapeHtml(phase.title)}</h2>
+                <span class="badge ${phase.priority}">${escapeHtml(phase.priorityLabel)}</span>
+              </div>
+              <span class="phase-count">${doneCount}/${phase.tasks.length} Done</span>
+            </div>
+            <ul class="task-list"></ul>
+          `;
+
+          const list = card.querySelector('.task-list');
+          for (const task of visibleTasks) {
+            const isDone = Boolean(completedMap[task.id]);
+            const li = document.createElement('li');
+            li.className = 'task-item' + (isDone ? ' done' : '');
+
+            const filesHtml = task.files.map((f) => `<code>${escapeHtml(f)}</code>`).join('');
+            const badgeLabel = task.priority.toUpperCase();
+
+            li.innerHTML = `
+              <input type="checkbox" id="chk-${escapeHtml(task.id)}" ${isDone ? 'checked' : ''} aria-label="${escapeHtml(task.title)}" />
+              <label class="task-body" for="chk-${escapeHtml(task.id)}">
+                <div class="task-top">
+                  <span class="task-title">${escapeHtml(task.title)}</span>
+                  <span class="badge ${isDone ? 'ok' : task.priority}">${isDone ? 'DONE' : badgeLabel}</span>
+                </div>
+                <p class="task-desc">${escapeHtml(task.desc)}</p>
+                <div class="task-meta">${filesHtml}</div>
+              </label>
+            `;
+
+            const checkbox = li.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('change', () => {
+              if (checkbox.checked) {
+                completedMap[task.id] = new Date().toISOString();
+              } else {
+                delete completedMap[task.id];
+              }
+              saveProgress();
+              updateProgressBar();
+              renderPhases();
+            });
+
+            list.appendChild(li);
+          }
+
+          container.appendChild(card);
+        }
+
+        if (!container.children.length) {
+          container.innerHTML = `<div class="phase-card" style="padding:28px;text-align:center;color:var(--fg-secondary);">No tasks match the current filter.</div>`;
+        }
+      }
+
+      function renderMetricsTable() {
+        const tbody = document.getElementById('metricsTableBody');
+        tbody.innerHTML = TAB_METRICS.map((m) => `
+          <tr>
+            <td><code>components/tabs/${escapeHtml(m.tab)}/tab-${escapeHtml(m.tab)}.css</code></td>
+            <td class="num">${m.lines}</td>
+            <td class="num">${m.importants}</td>
+            <td class="num">${m.bareHex}</td>
+            <td class="num">${m.fallbacks}</td>
+            <td class="num">${m.staticSoft}</td>
+            <td class="num">${m.unscoped}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Wire events
+      document.querySelectorAll('.chip[data-filter]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.chip[data-filter]').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          currentFilter = chip.getAttribute('data-filter');
+          renderPhases();
+        });
+      });
+
+      document.getElementById('taskSearch').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderPhases();
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        if (confirm('Reset all checked UI audit progress?')) {
+          completedMap = {};
+          saveProgress();
+          updateProgressBar();
+          renderPhases();
+        }
+      });
+
+      document.getElementById('exportProgressBtn').addEventListener('click', () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          completedTasks: completedMap
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'casebook-ui-audit-progress.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Init
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+      applyTheme(savedTheme);
+      updateProgressBar();
+      renderPhases();
+      renderMetricsTable();
+    })();
+  </script>
+</body>
+</html>

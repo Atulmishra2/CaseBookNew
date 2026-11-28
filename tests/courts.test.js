@@ -103,7 +103,7 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
     const cssPath = path.resolve(__dirname, '../components/tabs/courts/tab-courts.css');
     const cssContent = fs.readFileSync(cssPath, 'utf8');
     expect(cssContent).toContain('.zen-cases-badge.has-cases:hover .cases-text');
-    expect(cssContent).toContain('color: #ffffff !important');
+    expect(cssContent).toContain('color: #ffffff');
   });
 
   it('verifies mobile responsive layout rules for court-master-head banner', () => {
@@ -120,13 +120,13 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
     // Must have max-width: 768px media query with inline row layout for .court-master-head.board-head
     expect(cssContent).toMatch(/@media screen and \(max-width:\s*768px\)/);
     expect(cssContent).toContain('.court-master-head.board-head');
-    expect(cssContent).toContain('flex-direction: row !important');
+    expect(cssContent).toContain('flex-direction: row');
 
     // Must make action buttons icon-only and hide text spans on mobile
     expect(cssContent).toContain('.court-master-head .court-header-actions');
-    expect(cssContent).toContain('flex: 0 0 auto !important');
+    expect(cssContent).toContain('flex: 0 0 auto');
     expect(cssContent).toContain('.court-master-head .court-header-actions .court-refresh-btn span');
-    expect(cssContent).toContain('display: none !important');
+    expect(cssContent).toContain('display: none');
   });
 
   it('toggles mobile collapsible accordion and expands court details', () => {
@@ -291,5 +291,99 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
     await window.executePruneUnlinkedCourts();
     expect(window.bulkDeleteUnlinkedCourts).toHaveBeenCalledWith(['Hardcoded Unused']);
     expect(modal.classList.contains('hidden')).toBe(true);
+  });
+
+  it('renders rows per page custom dropdown and updates visible rows on change', () => {
+    window.courts = Array.from({ length: 15 }, (_, i) => `Court ${i + 1}`);
+    window.renderCourtsTable();
+
+    const trigger = document.getElementById('courtsPageSizeTrigger');
+    const label = document.getElementById('courtsPageSizeLabel');
+    const select = document.getElementById('courtsPageSizeSelect');
+    expect(trigger).toBeTruthy();
+    expect(label.textContent).toBe('10');
+    expect(select.value).toBe('10');
+    expect(document.querySelectorAll('#courtsCardsGrid .zen-court-row').length).toBe(10);
+
+    window.toggleCourtsPageSizeDropdown();
+    expect(document.getElementById('courtsPageSizeDropdown').classList.contains('open')).toBe(true);
+
+    window.selectCourtsPageSize('25');
+    expect(document.getElementById('courtsPageSizeLabel').textContent).toBe('25');
+    expect(document.getElementById('courtsPageSizeSelect').value).toBe('25');
+    expect(document.querySelectorAll('#courtsCardsGrid .zen-court-row').length).toBe(15);
+
+    window.selectCourtsPageSize('all');
+    expect(document.getElementById('courtsPageSizeLabel').textContent).toBe('All');
+    expect(document.getElementById('courtsPageSizeSelect').value).toBe('all');
+    expect(document.querySelectorAll('#courtsCardsGrid .zen-court-row').length).toBe(15);
+  });
+
+  it('opens and closes assigned cases modal with matching court cases', () => {
+    window.allCaseRecords = [
+      { caseNo: 'CV-101', courtName: 'District Court, Saket', caseTitle: 'Sharma v. Verma', nextDate: '2026-12-01', stage: 'Arguments' },
+      { caseNo: 'CR-202', criminalCourtName: 'District Court, Saket', petitioner: 'State', respondent: 'Rao' },
+      { caseNo: 'CV-303', courtName: 'High Court of Delhi', caseTitle: 'Other Case' }
+    ];
+
+    window.openCourtCasesModal('District Court, Saket');
+    const modal = document.getElementById('courtCasesModal');
+    expect(modal.classList.contains('hidden')).toBe(false);
+    expect(document.getElementById('courtCasesModalSubtitle').textContent).toContain('2 Cases');
+    const listHtml = document.getElementById('courtCasesListBox').innerHTML;
+    expect(listHtml).toContain('CV-101');
+    expect(listHtml).toContain('Sharma v. Verma');
+    expect(listHtml).toContain('CR-202');
+    expect(listHtml).toContain('State v. Rao');
+    expect(listHtml).not.toContain('CV-303');
+
+    window.closeCourtCasesModal();
+    expect(modal.classList.contains('hidden')).toBe(true);
+  });
+
+  it('initializes courtType and sortOrder fields in Add Court modal', () => {
+    window.openAddCourtModal();
+    const typeSelect = document.getElementById('courtTypeSelect');
+    const sortInput = document.getElementById('courtSortOrderInput');
+    expect(typeSelect).toBeTruthy();
+    expect(typeSelect.value).toBe('District Court');
+    expect(sortInput).toBeTruthy();
+    expect(sortInput.value).toBe('');
+
+    typeSelect.value = 'High Court';
+    sortInput.value = '25';
+    window.closeAddCourtModal();
+    expect(typeSelect.value).toBe('District Court');
+    expect(sortInput.value).toBe('');
+  });
+
+  it('matches assigned cases by civil_title and criminal_title in dual-jurisdiction courts', () => {
+    window.courts = ['Addl. Civil Judge Junior Division Court No. 1 / AJM 1st'];
+    window.courtsList = [
+      {
+        court_name: 'Addl. Civil Judge Junior Division Court No. 1 / AJM 1st',
+        short_code: 'ACJJD-1st',
+        criminal_short_code: 'AJM-1st',
+        civil_title: 'Addl. Civil Judge Junior Division Court No. 1',
+        criminal_title: 'AJM-1st / Addl. Judicial Magistrate 1st',
+        cadre: 'Junior Division',
+        status: 'ACTIVE'
+      }
+    ];
+    window.allCaseRecords = [
+      { caseNo: 'CV-10', caseName: 'Ram v. Shyam', courtName: 'Addl. Civil Judge Junior Division Court No. 1', nextHearing: '2026-12-05' },
+      { criminalCaseNumber: 'CR-20', victimName: 'State', accusedName: 'Mohan', criminalCourtName: 'AJM-1st / Addl. Judicial Magistrate 1st', nextHearing: '2026-12-06' }
+    ];
+
+    window.renderCourtsTable();
+    expect(document.getElementById('courtsCardsGrid').innerHTML).toContain('2 Cases Assigned');
+    expect(document.getElementById('courtsCardsGrid').innerHTML).toContain('[AJM-1st]');
+
+    window.openCourtCasesModal('Addl. Civil Judge Junior Division Court No. 1 / AJM 1st');
+    const modalHtml = document.getElementById('courtCasesListBox').innerHTML;
+    expect(modalHtml).toContain('CV-10');
+    expect(modalHtml).toContain('Ram v. Shyam');
+    expect(modalHtml).toContain('CR-20');
+    expect(modalHtml).toContain('State vs Mohan');
   });
 });

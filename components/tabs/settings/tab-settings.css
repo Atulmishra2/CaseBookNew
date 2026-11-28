@@ -797,6 +797,13 @@
   box-shadow: var(--shadow-focus);
 }
 
+:is(#settings, [data-settings-scope]) .db-studio-search-input:focus,
+:is(#settings, [data-settings-scope]) .db-studio-search-input:focus-visible {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
 :is(#settings, [data-settings-scope]) .db-studio-search-icon-box {
   display: inline-flex;
   align-items: center;
@@ -846,11 +853,11 @@
   overflow-x: auto;
   padding-bottom: var(--space-1-5);
   margin-bottom: var(--space-3);
-  scrollbar-width: none !important;
+  scrollbar-width: none;
 }
 
 :is(#settings, [data-settings-scope]) .db-studio-collections-nav::-webkit-scrollbar {
-  display: none !important;
+  display: none;
 }
 
 :is(#settings, [data-settings-scope]) .db-col-pill {
@@ -1004,21 +1011,21 @@
 
 :is(#settings, [data-settings-scope]) .db-studio-table-wrap {
   overflow-x: auto;
-  scrollbar-width: none !important;
+  scrollbar-width: none;
 }
 
 :is(#settings, [data-settings-scope]) .db-studio-table-wrap::-webkit-scrollbar {
-  display: none !important;
+  display: none;
 }
 
 :is(#settings, [data-settings-scope]) #settingsSubtabDbStudio,
 #settingsSubtabDbStudio * {
-  scrollbar-width: none !important;
+  scrollbar-width: none;
 }
 
 :is(#settings, [data-settings-scope]) #settingsSubtabDbStudio::-webkit-scrollbar,
 #settingsSubtabDbStudio *::-webkit-scrollbar {
-  display: none !important;
+  display: none;
 }
 
 :is(#settings, [data-settings-scope]) .db-studio-table {
@@ -1391,7 +1398,7 @@
 /* ─── 8. Responsive Mobile Rules ───────────────────────────────── */
 @media (max-width: 768px) {
   :is(#settings, [data-settings-scope]) {
-    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0 !important;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
     max-width: 100%;
     overflow-x: hidden;
   }
@@ -1464,7 +1471,7 @@
   :is(#settings, [data-settings-scope]) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
   :is(#settings, [data-settings-scope]) select,
   :is(#settings, [data-settings-scope]) textarea {
-    font-size: 16px !important;
+    font-size: 16px;
     min-height: var(--touch-target-min);
   }
 }

@@ -42,6 +42,28 @@ describe('components/modals/case-modals.js - getCasePaisaTransactions', () => {
     expect(window.getCasePaisaTransactions(null)).toEqual([]);
     expect(window.getCasePaisaTransactions('UNKNOWN/999/2099')).toEqual([]);
   });
+
+  it('does not cross-match substring case numbers in Paisa, Transfers, or Tasks', () => {
+    window.allPaisaTransactions = [
+      { id: 'p1', case_no: 'CS/10/2025', amount: 1000, type: 'received', date: '2025-01-10' },
+      { id: 'p2', case_no: 'CS/101/2025', amount: 9000, type: 'received', date: '2025-01-11' },
+      { id: 'p3', case_no: '12', amount: 500, type: 'spent', date: '2025-01-12' },
+      { id: 'p4', case_no: '112', amount: 2500, type: 'spent', date: '2025-01-13' },
+    ];
+    window.allCaseTransfers = [
+      { case_number: '15/2026', from_court: 'A', to_court: 'B', transfer_date: '2026-01-01' },
+      { case_number: '115/2026', from_court: 'C', to_court: 'D', transfer_date: '2026-01-02' },
+    ];
+    window.caseTasks = [
+      { caseNo: '12', taskTitle: 'Task for 12', deadlineDate: '2026-02-01' },
+      { caseNo: '112', taskTitle: 'Task for 112', deadlineDate: '2026-02-02' },
+    ];
+
+    expect(window.getCasePaisaTransactions('CS/10/2025').map((t) => t.id)).toEqual(['p1']);
+    expect(window.getCasePaisaTransactions('12').map((t) => t.id)).toEqual(['p3']);
+    expect(window.getCaseTransferHistory('15/2026').map((t) => t.case_number)).toEqual(['15/2026']);
+    expect(window.getCaseTasksHistory('12').map((t) => t.taskTitle)).toEqual(['Task for 12']);
+  });
 });
 
 describe('components/modals/case-modals.js - getCaseHearingHistory', () => {

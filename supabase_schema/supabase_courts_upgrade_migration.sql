@@ -8,6 +8,7 @@
 -- STEP 1: Add new structured columns safely without disturbing existing court_name
 ALTER TABLE public.courts 
 ADD COLUMN IF NOT EXISTS short_code VARCHAR(50),
+ADD COLUMN IF NOT EXISTS criminal_short_code VARCHAR(50),
 ADD COLUMN IF NOT EXISTS civil_title TEXT,
 ADD COLUMN IF NOT EXISTS criminal_title TEXT,
 ADD COLUMN IF NOT EXISTS cadre VARCHAR(50) DEFAULT 'District Court',

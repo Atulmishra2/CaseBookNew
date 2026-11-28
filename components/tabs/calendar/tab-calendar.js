@@ -808,12 +808,12 @@ function calSortTable(field) {
     const icon = document.getElementById(mapping[f]);
     if (icon) {
       if (calSortField === f) {
-        icon.className = calSortAsc ? 'fa-solid fa-sort-up lucide-sort-indicator active' : 'fa-solid fa-sort-down lucide-sort-indicator active';
+        icon.className = 'lucide-sort-indicator active';
         icon.innerHTML = calSortAsc
           ? '<svg class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>'
           : '<svg class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>';
       } else {
-        icon.className = 'fa-solid fa-sort lucide-sort-indicator';
+        icon.className = 'lucide-sort-indicator';
         icon.innerHTML = '<svg class="lucide lucide-arrow-up-down" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>';
       }
     }
@@ -865,7 +865,7 @@ function updateCalMobileSortUI() {
 
   const directionIcon = document.getElementById('calMobileSortDirectionIcon');
   if (directionIcon) {
-    directionIcon.className = calSortAsc ? 'fa-solid fa-arrow-up' : 'fa-solid fa-arrow-down';
+    directionIcon.className = calSortAsc ? 'lucide-sort-dir asc' : 'lucide-sort-dir desc';
     directionIcon.innerHTML = calSortAsc
       ? '<svg class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>'
       : '<svg class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>';
@@ -1063,7 +1063,7 @@ function calGetFilingOrForumInfo(c) {
   if (typeof window !== 'undefined' && typeof window.getCaseFilingOrForumInfo === 'function') {
     return window.getCaseFilingOrForumInfo(c);
   }
-  if (!c) return { label: 'Filing Date', value: '—', icon: 'fa-regular fa-calendar-days', iconSvg: '<svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>' };
+  if (!c) return { label: 'Filing Date', value: '—', icon: 'lucide-calendar', iconSvg: '<svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>' };
   const cType = (c.caseType || c.case_type || 'civil').toLowerCase();
   if (cType === 'criminal' || cType === 'state') {
     const ps = (c.policeStation || c.police_station || '').trim();
@@ -1076,7 +1076,7 @@ function calGetFilingOrForumInfo(c) {
     return {
       label: 'Police Station / FIR',
       value: parts.length > 0 ? parts.join(' · ') : '—',
-      icon: 'fa-solid fa-shield-halved',
+      icon: 'lucide-shield',
       iconSvg: '<svg class="lucide lucide-shield" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>'
     };
   }
@@ -1091,7 +1091,7 @@ function calGetFilingOrForumInfo(c) {
   return {
     label: 'Filing Date',
     value: filingVal,
-    icon: 'fa-regular fa-calendar-days',
+    icon: 'lucide-calendar',
     iconSvg: '<svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>'
   };
 }

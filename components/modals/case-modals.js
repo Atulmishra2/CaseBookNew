@@ -1468,7 +1468,6 @@ function getCasePaisaTransactions(caseNumber) {
       if (!cNo) return false;
       if (cNo === normalizedNo) return true;
       if (cleanKey && cNo.replace(/[^a-z0-9]/g, "") === cleanKey) return true;
-      if (normalizedNo.includes(cNo) || cNo.includes(normalizedNo)) return true;
       return false;
     })
     .sort((a, b) => new Date(b.date || b.created_at) - new Date(a.date || a.created_at));
@@ -2662,7 +2661,6 @@ function getCaseTransferHistory(caseNumber) {
       if (!cNo) return false;
       if (cNo === normalizedNo) return true;
       if (cleanKey && cNo.replace(/[^a-z0-9]/g, "") === cleanKey) return true;
-      if (normalizedNo.includes(cNo) || cNo.includes(normalizedNo)) return true;
       return false;
     })
     .sort((a, b) => new Date(b.transfer_date || b.transferDate || b.created_at || 0) - new Date(a.transfer_date || a.transferDate || a.created_at || 0));
@@ -2698,7 +2696,6 @@ function getCaseTasksHistory(caseNumber) {
       if (!cNo) return false;
       if (cNo === normalizedNo) return true;
       if (cleanKey && cNo.replace(/[^a-z0-9]/g, "") === cleanKey) return true;
-      if (normalizedNo.includes(cNo) || cNo.includes(normalizedNo)) return true;
       return false;
     })
     .sort((a, b) => new Date(b.deadlineDate || b.deadline_date || b.created_at || b.createdAt || 0) - new Date(a.deadlineDate || a.deadline_date || a.created_at || a.createdAt || 0));
@@ -5100,8 +5097,9 @@ async function confirmDeleteHearingRecord(caseNumber, targetDateISO) {
       if (cdModal && (cdModal.classList.contains("open") || cdModal.style.display === "flex")) {
         openCaseDetailsFullModal(caseNumber);
       }
-      if (typeof renderCaseDetailTab === "function" && window.currentDetailCaseNo) {
-        renderCaseDetailTab(window.currentDetailCaseNo);
+      if (typeof loadCaseInDetailTab === "function" && window.currentSelectedCase) {
+        const curNo = window.currentSelectedCase.caseNo || window.currentSelectedCase.criminalCaseNumber || window.currentSelectedCase.case_number;
+        if (curNo) loadCaseInDetailTab(curNo);
       }
     } catch (err) {
       console.error("Failed to delete/revert hearing:", err);

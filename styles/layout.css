@@ -644,6 +644,12 @@ html.dark .theme-switch-knob {
       transform var(--transition-fast) !important;
   }
 
+  .cb-smart-dock .bottom-nav-btn:focus-visible {
+    outline: 2px solid var(--border-focus) !important;
+    outline-offset: 2px;
+    box-shadow: var(--shadow-focus);
+  }
+
   .cb-smart-dock .bottom-nav-btn .bottom-nav-icon,
   .cb-smart-dock .bottom-nav-btn svg {
     font-size: var(--icon-md) !important;

@@ -688,7 +688,6 @@ async function refreshNewHomeLiveTimeline() {
   const syncBtn = document.getElementById("newhomeTimelineSyncBtn");
   const syncIcon = document.getElementById("newhomeTimelineSyncIcon");
   if (syncIcon) {
-    syncIcon.classList.add("fa-spin");
     syncIcon.classList.add("animate-spin");
   }
   if (syncBtn) syncBtn.disabled = true;
@@ -703,7 +702,6 @@ async function refreshNewHomeLiveTimeline() {
     renderNewHomeDashboard();
     if (syncIcon) {
       setTimeout(() => {
-        syncIcon.classList.remove("fa-spin");
         syncIcon.classList.remove("animate-spin");
         if (syncBtn) syncBtn.disabled = false;
       }, 500);

@@ -802,6 +802,9 @@ async function performPostCrudRefresh(options = {}) {
         if (refreshedCase) {
           currentSelectedCase = refreshedCase;
           renderSelectedCaseDetails(refreshedCase);
+          if (typeof loadCaseInDetailTab === 'function') {
+            loadCaseInDetailTab(refreshedCase);
+          }
         }
       }
     }

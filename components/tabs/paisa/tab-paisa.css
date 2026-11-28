@@ -4,21 +4,21 @@
    ============================================================== */
 
 :is(#paisa, [data-paisa-scope]) {
-  --paisa-gold: var(--gold-brand, #d97706);
+  --paisa-gold: var(--amber-vivid);
   --paisa-gold-soft: rgba(217, 119, 6, 0.12);
-  --paisa-gold-hover: #b45309;
-  --paisa-inflow: var(--emerald-brand, #059669);
+  --paisa-gold-hover: var(--accent-hover);
+  --paisa-inflow: var(--feedback-success);
   --paisa-inflow-soft: rgba(5, 150, 105, 0.12);
-  --paisa-outflow: var(--crimson-brand, #dc2626);
+  --paisa-outflow: var(--feedback-danger);
   --paisa-outflow-soft: rgba(220, 38, 38, 0.12);
-  --paisa-transfer: #7c3aed;
+  --paisa-transfer: var(--violet);
   --paisa-transfer-soft: rgba(124, 58, 237, 0.12);
 
   display: block;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  color: var(--fg-primary, #1e293b);
+  color: var(--fg-primary);
   font-family: inherit;
   padding: 0 0 2rem 0;
 }
@@ -29,7 +29,7 @@
 
 :is(#paisa, [data-paisa-scope]) iconify-icon,
 :is(#paisa, [data-paisa-scope]) svg.lucide {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   vertical-align: middle;
@@ -47,8 +47,8 @@
   flex-wrap: wrap;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   margin-bottom: 1.25rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -85,16 +85,16 @@
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   letter-spacing: -0.02em;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-title-primary {
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-title-suffix {
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   font-weight: 500;
 }
 
@@ -102,10 +102,10 @@
 :is(#paisa, [data-paisa-scope]) .paisa-account-nav-tabs {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-surface-raised, #f1f5f9);
+  background: var(--bg-surface-raised);
   padding: 0.25rem;
   border-radius: 10px;
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  border: 1px solid var(--border-subtle);
   gap: 0.25rem;
 }
 
@@ -116,7 +116,7 @@
   padding: 0.5rem 0.875rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   background: transparent;
   border: none;
   border-radius: 8px;
@@ -126,12 +126,12 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn:hover {
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
-  background: var(--bg-surface, #ffffff);
-  color: var(--fg-primary, #0f172a);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -157,18 +157,18 @@
   padding: 0.5rem 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--fg-secondary, #475569);
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  color: var(--fg-secondary);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-icon-btn:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
-  color: var(--fg-primary, #0f172a);
-  border-color: var(--border-hover, #94a3b8);
+  background: var(--bg-surface-hover);
+  color: var(--fg-primary);
+  border-color: var(--border-strong);
 }
 
 /* ==============================================================
@@ -183,8 +183,8 @@
 
 :is(#paisa, [data-paisa-scope]) .paisa-account-card,
 :is(#paisa, [data-paisa-scope]) .paisa-personal-card {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   padding: 1.25rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -198,7 +198,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 1rem;
 }
 
@@ -208,7 +208,7 @@
   gap: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--fg-primary, #1e293b);
+  color: var(--fg-primary);
   letter-spacing: -0.01em;
 }
 
@@ -228,17 +228,17 @@
   padding: 0.4rem 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--fg-secondary, #475569);
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  color: var(--fg-secondary);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 :is(#paisa, [data-paisa-scope]) .custom-dropdown-trigger:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
-  color: var(--fg-primary, #0f172a);
+  background: var(--bg-surface-hover);
+  color: var(--fg-primary);
 }
 
 /* Main Balance Row (Net Balance + Action Buttons) */
@@ -250,7 +250,7 @@
   flex-wrap: wrap;
   gap: 1.25rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 1rem;
 }
 
@@ -267,7 +267,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-account-balance-amt,
@@ -275,7 +275,7 @@
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
 }
@@ -306,27 +306,27 @@
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-receive {
   background: var(--paisa-inflow);
-  color: #ffffff;
-  border-color: #047857;
+  color: var(--accent-ink);
+  border-color: var(--feedback-success);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-receive:hover {
-  background: #047857;
+  background: var(--feedback-success);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-spend {
   background: var(--paisa-outflow);
-  color: #ffffff;
-  border-color: #b91c1c;
+  color: var(--accent-ink);
+  border-color: var(--feedback-danger);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-spend:hover {
-  background: #b91c1c;
+  background: var(--feedback-danger);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-transfer,
 :is(#paisa, [data-paisa-scope]) .paisa-transfer-btn {
-  background: var(--bg-surface-raised, #f8fafc);
+  background: var(--bg-surface-raised);
   color: var(--paisa-transfer);
   border-color: rgba(124, 58, 237, 0.3);
 }
@@ -334,13 +334,13 @@
 :is(#paisa, [data-paisa-scope]) .paisa-btn-transfer:hover,
 :is(#paisa, [data-paisa-scope]) .paisa-transfer-btn:hover {
   background: var(--paisa-transfer-soft);
-  color: #6d28d9;
+  color: var(--violet);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-personal-spend-btn {
   background: var(--paisa-outflow);
-  color: #ffffff;
-  border-color: #b91c1c;
+  color: var(--accent-ink);
+  border-color: var(--feedback-danger);
 }
 
 /* Period Summary Row (Inflow vs Outflow tags) */
@@ -380,7 +380,7 @@
 
 :is(#paisa, [data-paisa-scope]) .psm-label,
 :is(#paisa, [data-paisa-scope]) .ppm-label {
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   font-weight: 500;
 }
 
@@ -415,14 +415,14 @@
   border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: var(--bg-surface-raised, #f1f5f9);
-  color: var(--fg-secondary, #64748b);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised);
+  color: var(--fg-secondary);
+  border: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .spent-mini-hint {
   font-size: 0.75rem;
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   font-style: italic;
 }
 
@@ -430,8 +430,8 @@
    3. FULL-WIDTH EXECUTIVE PULSE TELEMETRY
    ============================================================== */
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-card {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   padding: 1rem 1.25rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -443,7 +443,7 @@
   justify-content: space-between;
   margin-bottom: 0.875rem;
   padding-bottom: 0.625rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
   cursor: pointer;
   user-select: none;
 }
@@ -455,13 +455,13 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-chevron {
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   transition: transform 0.2s ease;
   font-size: 1.1rem;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-card.collapsed .paisa-pulse-grid {
-  display: none !important;
+  display: none;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-card.collapsed .paisa-pulse-header {
@@ -487,14 +487,14 @@
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 6px;
-  background: var(--bg-surface-raised, #f1f5f9);
+  background: var(--bg-surface-raised);
   color: var(--paisa-gold);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-title {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--fg-primary, #1e293b);
+  color: var(--fg-primary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -518,8 +518,8 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-tile {
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 0.75rem 1rem;
   display: flex;
@@ -530,7 +530,7 @@
 :is(#paisa, [data-paisa-scope]) .pulse-tile-label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   margin-bottom: 0.25rem;
@@ -539,13 +539,13 @@
 :is(#paisa, [data-paisa-scope]) .pulse-tile-val {
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-variant-numeric: tabular-nums;
 }
 
 :is(#paisa, [data-paisa-scope]) .pulse-tile-sub {
   font-size: 0.75rem;
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   margin-top: 0.2rem;
 }
 
@@ -555,7 +555,7 @@
   justify-content: space-between;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   margin-bottom: 0.375rem;
 }
 
@@ -563,14 +563,14 @@
   display: flex;
   width: 100%;
   height: 6px;
-  background: var(--border-subtle, #e2e8f0);
+  background: var(--border-subtle);
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: 0.375rem;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-bar-online {
-  background: var(--primary, #3b82f6);
+  background: var(--info-vivid);
   height: 100%;
 }
 
@@ -590,7 +590,7 @@
   justify-content: space-between;
   font-size: 0.6875rem;
   font-weight: 600;
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -612,8 +612,8 @@
    4. FULL-WIDTH FINANCIAL DOCKET & LEDGER (CAUSE LIST PARITY)
    ============================================================== */
 :is(#paisa, [data-paisa-scope]) .paisa-transactions-section {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   padding: 1.25rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -634,7 +634,7 @@
   gap: 0.5rem;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-count-badge {
@@ -645,11 +645,11 @@
   height: 1.25rem;
   padding: 0 0.375rem;
   border-radius: 999px;
-  background: var(--bg-surface-raised, #f1f5f9);
-  color: var(--fg-secondary, #64748b);
+  background: var(--bg-surface-raised);
+  color: var(--fg-secondary);
   font-size: 0.75rem;
   font-weight: 700;
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  border: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-section-tools {
@@ -665,17 +665,17 @@
   padding: 0.4rem 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--fg-secondary, #475569);
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  color: var(--fg-secondary);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-tool-btn:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
-  color: var(--fg-primary, #0f172a);
+  background: var(--bg-surface-hover);
+  color: var(--fg-primary);
 }
 
 /* Search & Filter Toolbar */
@@ -699,8 +699,8 @@
   align-items: center;
   position: relative;
   flex: 1;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #cbd5e1);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
   padding: 0 0.75rem;
   height: 2.5rem;
@@ -712,13 +712,24 @@
   box-shadow: 0 0 0 2px var(--paisa-gold-soft);
 }
 
+:is(#paisa, [data-paisa-scope]) .paisa-table-search-input:focus,
+:is(#paisa, [data-paisa-scope]) .paisa-table-search-input:focus-visible,
+:is(#paisa, [data-paisa-scope]) #paisaTxnSearchInput:focus,
+:is(#paisa, [data-paisa-scope]) #paisaTxnSearchInput:focus-visible,
+:is(#paisa, [data-paisa-scope]) #paisaPersonalTxnSearchInput:focus,
+:is(#paisa, [data-paisa-scope]) #paisaPersonalTxnSearchInput:focus-visible {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
 :is(#paisa, [data-paisa-scope]) .search-icon.paisa-search-icon {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px !important;
-  height: 16px !important;
-  color: var(--fg-muted, #94a3b8);
+  width: 16px;
+  height: 16px;
+  color: var(--fg-muted);
   flex-shrink: 0;
   margin-right: 0.5rem;
   pointer-events: none;
@@ -728,20 +739,20 @@
 :is(#paisa, [data-paisa-scope]) #paisaTxnSearchInput,
 :is(#paisa, [data-paisa-scope]) #paisaPersonalTxnSearchInput {
   flex: 1;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
+  border: none;
+  outline: none;
+  box-shadow: none;
   background: transparent;
   padding: 0;
   font-size: 0.875rem;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-search-clear-btn {
   background: transparent;
   border: none;
   font-size: 1.125rem;
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   cursor: pointer;
   padding: 0 0.25rem;
 }
@@ -754,9 +765,9 @@
   padding: 0 0.875rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--fg-secondary, #475569);
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-default, #cbd5e1);
+  color: var(--fg-secondary);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -764,8 +775,8 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .filter-btn:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
-  color: var(--fg-primary, #0f172a);
+  background: var(--bg-surface-hover);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .filter-badge {
@@ -777,7 +788,7 @@
   padding: 0 0.25rem;
   border-radius: 999px;
   background: var(--paisa-gold);
-  color: #ffffff;
+  color: var(--accent-ink);
   font-size: 0.6875rem;
   font-weight: 700;
 }
@@ -789,8 +800,8 @@
   right: 0;
   z-index: 100;
   width: 320px;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
   padding: 1rem;
@@ -807,13 +818,13 @@
   justify-content: space-between;
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .filter-form-title {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .filter-reset {
@@ -821,7 +832,7 @@
   border: none;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--crimson-brand, #ef4444);
+  color: var(--feedback-danger);
   cursor: pointer;
 }
 
@@ -839,16 +850,16 @@
   padding: 0.3rem 0.625rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--fg-secondary, #475569);
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  color: var(--fg-secondary);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 :is(#paisa, [data-paisa-scope]) .checkbox-chip:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
+  background: var(--bg-surface-hover);
 }
 
 :is(#paisa, [data-paisa-scope]) .checkbox-chip.active,
@@ -863,7 +874,7 @@
   padding: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--accent-ink);
   background: var(--paisa-gold);
   border: none;
   border-radius: 6px;
@@ -878,15 +889,15 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.375rem 0.625rem;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-active-filters-label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-active-chips-container {
@@ -901,19 +912,19 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.15rem 0.45rem;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #cbd5e1);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-active-chip-close {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   font-size: 0.875rem;
   line-height: 1;
   padding: 0;
@@ -924,7 +935,7 @@
   border: none;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--crimson-brand, #ef4444);
+  color: var(--feedback-danger);
   cursor: pointer;
   margin-left: auto;
 }
@@ -937,12 +948,12 @@
    5. LIVE FILTER TOTALS STRIP (EQUAL-WIDTH SYMMETRICAL PILLS)
    ============================================================== */
 :is(#paisa, [data-paisa-scope]) .paisa-filtered-totals-strip {
-  display: flex !important;
+  display: flex;
   align-items: stretch;
   gap: 0.5rem;
-  width: 100% !important;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-default, #e2e8f0);
+  width: 100%;
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-default);
   border-radius: 10px;
   padding: 0.5rem;
   margin-bottom: 1rem;
@@ -952,13 +963,13 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-filtered-totals-strip:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
+  background: var(--bg-surface-hover);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-filtered-totals-strip .paisa-summary-pill {
-  flex: 1 1 0% !important;
-  min-width: 0 !important;
+  flex: 1 1 0%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -967,8 +978,8 @@
   border-radius: 8px;
   font-size: 0.8125rem;
   font-weight: 600;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -986,8 +997,8 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-summary-pill.pill-balance {
-  color: var(--fg-primary, #0f172a);
-  border-left: 3px solid var(--primary, #3b82f6);
+  color: var(--fg-primary);
+  border-left: 3px solid var(--info-vivid);
 }
 
 :is(#paisa, [data-paisa-scope]) .pill-amount {
@@ -1010,10 +1021,10 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-date-group-block {
-  border: 1px solid var(--border-default, #e2e8f0);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   overflow: hidden;
-  background: var(--bg-surface, #ffffff);
+  background: var(--bg-surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
@@ -1022,15 +1033,15 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  background: var(--bg-surface-raised, #f8fafc);
+  background: var(--bg-surface-raised);
   cursor: pointer;
   user-select: none;
-  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  border-bottom: 1px solid var(--border-subtle);
   transition: background 0.15s ease;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-date-group-header:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
+  background: var(--bg-surface-hover);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-date-group-header .header-left {
@@ -1039,7 +1050,7 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--fg-primary, #1e293b);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-date-group-header .header-right {
@@ -1070,7 +1081,7 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .chevron {
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   transition: transform 0.2s ease;
   font-size: 1rem;
 }
@@ -1106,11 +1117,11 @@
   padding: 0.625rem 0.875rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: var(--bg-surface-raised, #f8fafc);
-  border-bottom: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border-bottom: 1px solid var(--border-default);
   text-align: left;
 }
 
@@ -1118,7 +1129,7 @@
 :is(#paisa, [data-paisa-scope]) .paisa-transactions-table td,
 :is(#paisa, [data-paisa-scope]) .paisa-table td {
   padding: 0.75rem 0.875rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
   vertical-align: middle;
 }
 
@@ -1128,7 +1139,7 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-table-row:hover {
-  background: var(--bg-surface-hover, #f8fafc);
+  background: var(--bg-surface-hover);
 }
 
 :is(#paisa, [data-paisa-scope]) .table-type-label {
@@ -1159,19 +1170,19 @@
 
 :is(#paisa, [data-paisa-scope]) .table-payee-name {
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .table-sub-cat {
   font-size: 0.6875rem;
   font-weight: 600;
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   text-transform: uppercase;
 }
 
 :is(#paisa, [data-paisa-scope]) .table-meta-text {
   font-size: 0.8125rem;
-  color: var(--fg-secondary, #475569);
+  color: var(--fg-secondary);
 }
 
 :is(#paisa, [data-paisa-scope]) .table-amount {
@@ -1198,8 +1209,8 @@
   justify-content: flex-end;
   gap: 1.5rem;
   padding: 0.625rem 1rem;
-  background: var(--bg-surface-raised, #f8fafc);
-  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border-top: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .footer-stat {
@@ -1210,7 +1221,7 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .footer-label {
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   font-weight: 600;
 }
 
@@ -1237,7 +1248,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
   cursor: pointer;
 }
 
@@ -1278,7 +1289,7 @@
 :is(#paisa, [data-paisa-scope]) .tx-payee-title {
   font-weight: 700;
   font-size: 0.875rem;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1286,7 +1297,7 @@
 
 :is(#paisa, [data-paisa-scope]) .tx-sub-meta {
   font-size: 0.75rem;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1318,7 +1329,7 @@
 :is(#paisa, [data-paisa-scope]) .tx-mode-text {
   font-size: 0.6875rem;
   font-weight: 600;
-  color: var(--fg-muted, #94a3b8);
+  color: var(--fg-muted);
   text-transform: uppercase;
 }
 
@@ -1331,13 +1342,13 @@
   padding: 3rem 1.5rem;
   text-align: center;
   gap: 0.75rem;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-empty-feed div:nth-child(2) {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-empty-feed div:nth-child(3) {
@@ -1361,12 +1372,12 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .modal-overlay.hidden {
-  display: none !important;
+  display: none;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-modal-card {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   width: 100%;
   max-width: 480px;
@@ -1382,7 +1393,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .header-title-area,
@@ -1418,14 +1429,14 @@
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-modal-subtitle,
 :is(#paisa, [data-paisa-scope]) .modal-subtitle {
   margin: 0;
   font-size: 0.75rem;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
 }
 
 :is(#paisa, [data-paisa-scope]) .modal-body {
@@ -1440,7 +1451,7 @@
   display: block;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--fg-secondary, #475569);
+  color: var(--fg-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 0.375rem;
@@ -1460,15 +1471,15 @@
   padding: 0.4rem 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.1s ease;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-cat-chip:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
+  background: var(--bg-surface-hover);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-cat-chip.active {
@@ -1480,8 +1491,8 @@
 :is(#paisa, [data-paisa-scope]) .paisa-amount-wrapper {
   display: flex;
   align-items: center;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 2px solid var(--border-default, #cbd5e1);
+  background: var(--bg-surface-raised);
+  border: 2px solid var(--border-default);
   border-radius: 8px;
   padding: 0 0.75rem;
   transition: border-color 0.15s ease;
@@ -1494,19 +1505,19 @@
 :is(#paisa, [data-paisa-scope]) .paisa-currency-prefix {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   margin-right: 0.375rem;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-amount-input {
   width: 100%;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
+  border: none;
+  outline: none;
+  box-shadow: none;
   background: transparent;
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-variant-numeric: tabular-nums;
   padding: 0.5rem 0;
 }
@@ -1515,9 +1526,9 @@
   width: 100%;
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
-  color: var(--fg-primary, #0f172a);
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #cbd5e1);
+  color: var(--fg-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 6px;
   outline: none;
 }
@@ -1540,8 +1551,8 @@
   padding: 0.4rem 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   cursor: pointer;
 }
@@ -1558,8 +1569,8 @@
   justify-content: flex-end;
   gap: 0.625rem;
   padding: 0.875rem 1.25rem;
-  background: var(--bg-surface-raised, #f8fafc);
-  border-top: 1px solid var(--border-subtle, #f1f5f9);
+  background: var(--bg-surface-raised);
+  border-top: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-full-save-btn {
@@ -1577,18 +1588,18 @@
 
 :is(#paisa, [data-paisa-scope]) .btn-green {
   background: var(--paisa-inflow);
-  color: #ffffff;
+  color: var(--accent-ink);
 }
 
 :is(#paisa, [data-paisa-scope]) .btn-red {
   background: var(--paisa-outflow);
-  color: #ffffff;
+  color: var(--accent-ink);
 }
 
 :is(#paisa, [data-paisa-scope]) .btn-cancel {
   background: transparent;
-  border: 1px solid var(--border-default, #cbd5e1);
-  color: var(--fg-secondary, #64748b);
+  border: 1px solid var(--border-default);
+  color: var(--fg-secondary);
   padding: 0.625rem 1rem;
   border-radius: 8px;
   font-weight: 600;
@@ -1597,8 +1608,8 @@
 
 /* Suggestion Box */
 :is(#paisa, [data-paisa-scope]) .account-suggestions-box {
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 6px;
   max-height: 140px;
   overflow-y: auto;
@@ -1614,7 +1625,7 @@
 
 :is(#paisa, [data-paisa-scope]) .account-suggestion-item:hover,
 :is(#paisa, [data-paisa-scope]) .account-suggestion-item.active {
-  background: var(--bg-surface-raised, #f1f5f9);
+  background: var(--bg-surface-raised);
 }
 
 /* Toast */
@@ -1622,8 +1633,8 @@
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
-  background: var(--surface-primary, #0f172a);
-  color: #ffffff;
+  background: var(--bg-surface);
+  color: var(--accent-ink);
   padding: 0.75rem 1.25rem;
   border-radius: 8px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
@@ -1634,7 +1645,7 @@
 
 /* Defensive visibility utility */
 :is(#paisa, [data-paisa-scope]) .hidden {
-  display: none !important;
+  display: none;
 }
 
 /* ==============================================================
@@ -1684,8 +1695,8 @@
 :is(#paisa, [data-paisa-scope]) .paisa-detail-ios-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-default);
   border-radius: 10px;
   overflow: hidden;
   font-size: 0.875rem;
@@ -1693,7 +1704,7 @@
 
 :is(#paisa, [data-paisa-scope]) .paisa-detail-ios-table td {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
   vertical-align: middle;
 }
 
@@ -1705,7 +1716,7 @@
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
   font-weight: 500;
   width: 45%;
 }
@@ -1728,7 +1739,7 @@
 
 :is(#paisa, [data-paisa-scope]) .ios-squircle.icon-blue {
   background: rgba(59, 130, 246, 0.12);
-  color: #3b82f6;
+  color: var(--info-vivid);
 }
 
 :is(#paisa, [data-paisa-scope]) .ios-squircle.icon-green {
@@ -1738,15 +1749,15 @@
 
 :is(#paisa, [data-paisa-scope]) .ios-cell-val {
   text-align: right;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 /* ==============================================================
    7C. COURT FEE TICKET CALCULATOR PANEL
    ============================================================== */
 :is(#paisa, [data-paisa-scope]) .paisa-ticket-calc-box {
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
   padding: 0.875rem;
   display: flex;
@@ -1765,7 +1776,7 @@
   margin: 0;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
 }
 
 :is(#paisa, [data-paisa-scope]) .rate-tag {
@@ -1788,17 +1799,17 @@
   font-size: 0.75rem;
   font-weight: 700;
   text-align: center;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #cbd5e1);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   cursor: pointer;
-  color: var(--fg-primary, #0f172a);
+  color: var(--fg-primary);
   font-variant-numeric: tabular-nums;
   transition: all 0.1s ease;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-fv-chip:hover {
-  background: var(--bg-surface-hover, #f1f5f9);
+  background: var(--bg-surface-hover);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-fv-chip.active {
@@ -1818,20 +1829,20 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.75rem;
-  background: var(--bg-surface, #ffffff);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--fg-secondary, #64748b);
+  color: var(--fg-secondary);
 }
 
 /* ==============================================================
    7D. REPORTS & ANALYTICS BREAKDOWN
    ============================================================== */
 :is(#paisa, [data-paisa-scope]) .paisa-report-card {
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-default, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
   padding: 0.75rem;
   display: flex;
@@ -1846,7 +1857,7 @@
   justify-content: space-between;
   font-size: 0.8125rem;
   padding: 0.25rem 0;
-  border-bottom: 1px solid var(--border-subtle, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-report-row:last-child {
@@ -1858,8 +1869,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.75rem;
-  background: var(--bg-surface-raised, #f8fafc);
-  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   margin-top: 0.375rem;
   font-size: 0.8125rem;
@@ -1883,7 +1894,7 @@
    ============================================================== */
 @media (max-width: 768px) {
   :is(#paisa, [data-paisa-scope]) {
-    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0 !important;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-view-container,
@@ -1909,14 +1920,14 @@
   :is(#paisa, [data-paisa-scope]) .paisa-action-btn,
   :is(#paisa, [data-paisa-scope]) .paisa-personal-btn,
   :is(#paisa, [data-paisa-scope]) .custom-dropdown-trigger {
-    min-height: 44px !important;
+    min-height: 44px;
   }
 
   :is(#paisa, [data-paisa-scope]) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
   :is(#paisa, [data-paisa-scope]) select,
   :is(#paisa, [data-paisa-scope]) textarea {
-    font-size: 16px !important;
-    min-height: 44px !important;
+    font-size: 16px;
+    min-height: 44px;
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-account-nav-tabs {
@@ -1945,7 +1956,7 @@
   :is(#paisa, [data-paisa-scope]) .paisa-header-actions .paisa-icon-btn {
     flex: 1 1 0%;
     justify-content: center;
-    min-height: 44px !important;
+    min-height: 44px;
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-account-main-row,
@@ -1969,11 +1980,11 @@
   :is(#paisa, [data-paisa-scope]) .paisa-desktop-table,
   :is(#paisa, [data-paisa-scope]) .paisa-transactions-table,
   :is(#paisa, [data-paisa-scope]) .paisa-table {
-    display: none !important;
+    display: none;
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-mobile-view-wrap {
-    display: flex !important;
+    display: flex;
     flex-direction: column;
   }
 
