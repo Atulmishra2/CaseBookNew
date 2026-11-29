@@ -33,3 +33,6 @@ When writing code or suggesting changes for this project, you **MUST** adhere to
 
 6. **Do Not Copy Old Design, Pattern**
    - Do not copy old design, pattern. Never reintroduce deprecated legacy styles, gradients, or obsolete patterns. Always construct and style components using the modern token system and design standards defined in `DESIGN.md`.
+
+7. **Minimal Pills / Anti-Badge-Clutter**
+   - Avoid pill-heavy UI designs. Do not clutter rows, cards, or metadata with excessive rounded pills/chips/badges; prefer clean plain typography, subtle inline dividers, and minimal structured layouts.

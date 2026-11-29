@@ -21,6 +21,19 @@
   contain: style;
 }
 
+/* Scoped .sr-only fallback so native selects & a11y labels stay hidden even offline */
+:is(#courts, [data-courts-scope]) .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 /* ─── 1. Header Banner ─────────────────────────────────────────── */
 :is(#courts, [data-courts-scope]) .board-head.court-master-head,
 :is(#courts, [data-courts-scope]) .court-master-head {
@@ -265,6 +278,83 @@
 
 :is(#courts, [data-courts-scope]) .zen-court-row:hover {
   background: var(--bg-surface-raised);
+}
+
+/* Dual-jurisdiction court row: 1 main row containing 2 aligned sub-rows */
+:is(#courts, [data-courts-scope]) .zen-court-row.zen-court-row-dual {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+:is(#courts, [data-courts-scope]) .zen-court-subrow {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 130px 165px 128px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+}
+
+:is(#courts, [data-courts-scope]) .zen-court-subrow-criminal {
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 10px;
+  padding-bottom: 13px;
+  background: var(--bg-surface-sunken, transparent);
+}
+
+:is(#courts, [data-courts-scope]) .zen-subrow-connector {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  user-select: none;
+}
+
+:is(#courts, [data-courts-scope]) .zen-court-title-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+:is(#courts, [data-courts-scope]) .zen-jurisdiction-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+:is(#courts, [data-courts-scope]) .zen-jurisdiction-pill.is-civil {
+  background: var(--feedback-info-soft);
+  color: var(--feedback-info);
+}
+
+:is(#courts, [data-courts-scope]) .zen-jurisdiction-pill.is-criminal {
+  background: var(--feedback-warning-soft);
+  color: var(--feedback-warning);
+}
+
+:is(#courts, [data-courts-scope]) .zen-court-name-secondary {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+}
+
+:is(#courts, [data-courts-scope]) .zen-code-chip.is-criminal {
+  border-color: var(--border-default);
 }
 
 :is(#courts, [data-courts-scope]) .zen-col {
@@ -903,17 +993,146 @@
 
 /* ─── Redesigned Add Court Modal Components ───────────────────── */
 :is(#courts, [data-courts-scope]) .court-add-modal-card {
-  max-width: 580px;
+  width: min(768px, 100%);
+  max-width: 768px;
+  max-height: min(92dvh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:is(#courts, [data-courts-scope]) .court-add-modal-card .court-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 22px 18px;
+  gap: 14px;
+}
+
+:is(#courts, [data-courts-scope]) .court-add-modal-card .court-modal-dual-box {
+  padding: 0;
+  border: none;
+  background: transparent;
+  gap: 10px;
+}
+
+:is(#courts, [data-courts-scope]) .court-modal-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--fg-muted);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-top: 2px;
+}
+
+:is(#courts, [data-courts-scope]) .court-modal-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:is(#courts, [data-courts-scope]) .court-modal-top-fixed {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+:is(#courts, [data-courts-scope]) .court-modal-top-fixed .court-modal-header {
+  padding: 14px 22px;
+  border-bottom: none;
+}
+
+:is(#courts, [data-courts-scope]) .court-add-modal-card.is-scrolled .court-modal-top-fixed {
+  box-shadow: var(--shadow-md);
+  border-bottom-color: var(--border-default);
 }
 
 :is(#courts, [data-courts-scope]) .court-preview-strip {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 11px 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 12px);
+  min-width: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-id {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-monogram {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md, 10px);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--fg-accent, var(--gold-600));
+  background: var(--brand-soft, rgba(227, 179, 65, 0.14));
+  border: 1px solid var(--border-default);
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-tags {
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 22px;
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-dual-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-connector {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-preview-jur-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--feedback-warning);
+  flex-shrink: 0;
 }
 
 :is(#courts, [data-courts-scope]) .court-preview-eyebrow {
@@ -929,10 +1148,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm, 6px);
-  background: var(--brand-soft, rgba(227, 179, 65, 0.14));
-  border: 1px solid var(--btn-glow-border, var(--gold-400));
+  padding: 1px 6px;
+  border-radius: var(--radius-xs, 4px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   color: var(--fg-accent, var(--gold-600));
   font-family: var(--font-mono);
   font-size: 11px;
@@ -942,7 +1161,7 @@
 }
 
 :is(#courts, [data-courts-scope]) .court-preview-code.is-placeholder {
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 :is(#courts, [data-courts-scope]) .court-preview-name {
@@ -965,20 +1184,16 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
-  border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 :is(#courts, [data-courts-scope]) .court-preview-status.is-active {
-  background: var(--feedback-success-soft);
   color: var(--feedback-success);
 }
 
 :is(#courts, [data-courts-scope]) .court-preview-status.is-vacant {
-  background: var(--feedback-warning-soft);
   color: var(--feedback-warning);
 }
 
@@ -1003,17 +1218,15 @@
 :is(#courts, [data-courts-scope]) .court-input-auto-tag {
   font-size: 10.5px;
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--brand-soft, rgba(227, 179, 65, 0.14));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--fg-accent, var(--gold-600));
   flex-shrink: 0;
   user-select: none;
 }
 
 :is(#courts, [data-courts-scope]) .court-input-auto-tag.is-manual {
-  background: var(--bg-subtle);
-  color: var(--fg-secondary);
+  color: var(--fg-muted);
 }
 
 :is(#courts, [data-courts-scope]) .court-status-segmented {
@@ -1023,8 +1236,8 @@
   padding: 4px;
   min-height: 42px;
   background: var(--bg-subtle);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 10px);
 }
 
 :is(#courts, [data-courts-scope]) .court-status-seg-btn {
@@ -1035,7 +1248,7 @@
   min-height: 32px;
   padding: 4px 10px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-md, 8px);
   background: transparent;
   color: var(--fg-secondary);
   font-size: 13px;
@@ -1044,9 +1257,15 @@
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
-:is(#courts, [data-courts-scope]) .court-status-seg-btn.is-selected {
-  background: var(--bg-surface);
+:is(#courts, [data-courts-scope]) .court-status-seg-btn:hover:not(.is-selected) {
   color: var(--fg-primary);
+  background-color: var(--bg-surface-hover);
+}
+
+:is(#courts, [data-courts-scope]) .court-status-seg-btn.is-selected {
+  background-color: var(--bg-surface);
+  color: var(--accent);
+  font-weight: var(--font-bold, 700);
   border-color: var(--border-subtle);
   box-shadow: var(--shadow-sm);
 }
@@ -1112,6 +1331,101 @@
   justify-content: space-between;
 }
 
+/* Toggle card + switch for Dual Jurisdiction */
+:is(#courts, [data-courts-scope]) .court-toggle-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 15px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--bg-surface-raised);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+:is(#courts, [data-courts-scope]) .court-toggle-card:hover {
+  border-color: var(--border-default);
+}
+
+:is(#courts, [data-courts-scope]) .court-toggle-card.is-on {
+  border-color: var(--btn-glow-border, var(--gold-400));
+  background: var(--brand-soft, rgba(227, 179, 65, 0.08));
+}
+
+:is(#courts, [data-courts-scope]) .court-switch {
+  position: relative;
+  flex: none;
+  display: inline-block;
+}
+
+:is(#courts, [data-courts-scope]) .court-switch .court-checkbox-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+:is(#courts, [data-courts-scope]) .court-switch-track {
+  display: block;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--border-default);
+  position: relative;
+  transition: background-color 180ms ease;
+}
+
+:is(#courts, [data-courts-scope]) .court-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms ease;
+}
+
+:is(#courts, [data-courts-scope]) .court-switch .court-checkbox-input:checked + .court-switch-track {
+  background: var(--accent);
+}
+
+:is(#courts, [data-courts-scope]) .court-switch .court-checkbox-input:checked + .court-switch-track .court-switch-knob {
+  transform: translateX(20px);
+}
+
+:is(#courts, [data-courts-scope]) .court-modal-grid-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: 14px;
+  align-items: start;
+}
+
+:is(#courts, [data-courts-scope]) .court-modal-textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+:is(#courts, [data-courts-scope]) .court-modal-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
 :is(#courts, [data-courts-scope]) .court-modal-footer-hint {
   font-size: 11.5px;
   color: var(--fg-tertiary);
@@ -1135,7 +1449,26 @@
 
 @media screen and (max-width: 600px) {
   :is(#courts, [data-courts-scope]) .court-preview-strip {
-    padding: 8px 16px;
+    margin: 12px 14px 0;
+    padding: 10px 12px;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-preview-main-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-modal-grid-detail {
+    grid-template-columns: 1fr;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-modal-textarea {
+    font-size: 16px;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-toggle-card {
+    align-items: flex-start;
   }
 
   :is(#courts, [data-courts-scope]) .court-modal-footer-hint {
@@ -1153,7 +1486,7 @@
   }
 
   :is(#courts, [data-courts-scope]) .court-status-seg-btn {
-    min-height: 36px;
+    min-height: 44px;
   }
 }
 
@@ -1195,7 +1528,7 @@
 
 /* ─── 4. Responsive Mobile Rules ───────────────────────────────── */
 :is(#courts, [data-courts-scope]) .zen-cases-badge.has-cases:hover .cases-text {
-  color: #ffffff;
+  color: inherit;
 }
 
 @media screen and (max-width: 768px) {
@@ -1255,6 +1588,38 @@
     align-items: center;
     gap: 8px 10px;
     padding: 10px 12px;
+  }
+
+  :is(#courts, [data-courts-scope]) .zen-court-row.zen-court-row-dual {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .zen-court-subrow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+
+  :is(#courts, [data-courts-scope]) .zen-court-subrow-criminal {
+    padding-top: 9px;
+    padding-bottom: 10px;
+  }
+
+  :is(#courts, [data-courts-scope]) .zen-court-subrow-criminal .zen-col-cases {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  :is(#courts, [data-courts-scope]) .zen-subrow-connector {
+    width: 24px;
+    font-size: 12px;
   }
 
   :is(#courts, [data-courts-scope]) .zen-col-idx {
@@ -1546,8 +1911,9 @@
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-page-btn.active {
-  background: var(--accent);
-  color: var(--fg-primary);
+  background: var(--action-bg, var(--accent));
+  color: var(--action-fg, var(--accent-ink));
+  border-color: transparent;
 }
 
 /* ─── 6. Prune Unlinked Courts Preview List ─────────────────────── */
@@ -1658,8 +2024,8 @@
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-status-segmented {
-  background: var(--bg-surface);
-  border-color: var(--border-default);
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-status-seg-btn {
@@ -1667,9 +2033,10 @@
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-status-seg-btn.is-selected {
-  background: var(--bg-surface-raised);
-  border-color: var(--border-default);
-  color: var(--fg-primary);
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-accordion-card {

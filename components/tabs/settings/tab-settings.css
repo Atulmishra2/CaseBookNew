@@ -181,12 +181,14 @@
 
 /* ─── 3. Sub-tabs Navigation Bar ───────────────────────────────── */
 :is(#settings, [data-settings-scope]) .settings-subtabs-bar {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  border-bottom: 1px solid var(--border-subtle);
+  gap: var(--space-1);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 3px;
   margin-bottom: var(--space-6);
-  padding-bottom: var(--space-1);
 }
 
 :is(#settings, [data-settings-scope]) .settings-subtab-btn {
@@ -194,35 +196,39 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  min-height: 40px;
-  border: none;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   background: transparent;
-  color: var(--fg-tertiary);
+  color: var(--fg-secondary);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
   cursor: pointer;
   position: relative;
-  transition: color var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
-:is(#settings, [data-settings-scope]) .settings-subtab-btn:hover {
+:is(#settings, [data-settings-scope]) .settings-subtab-btn:hover:not(.active) {
   color: var(--fg-primary);
+  background-color: var(--bg-surface-hover);
 }
 
 :is(#settings, [data-settings-scope]) .settings-subtab-btn.active {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
   color: var(--accent);
+  font-weight: var(--font-bold, 700);
+  box-shadow: var(--shadow-sm);
 }
 
-:is(#settings, [data-settings-scope]) .settings-subtab-btn.active::after {
-  content: "";
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  right: 0;
-  height: 2.5px;
-  background: var(--accent);
-  border-radius: var(--radius-xs);
+[data-theme="dark"] :is(#settings, [data-settings-scope]) .settings-subtab-btn.active,
+html.dark :is(#settings, [data-settings-scope]) .settings-subtab-btn.active,
+body.dark :is(#settings, [data-settings-scope]) .settings-subtab-btn.active {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#settings, [data-settings-scope]) .settings-subtab-badge {

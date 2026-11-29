@@ -201,15 +201,13 @@
 }
 
 /* ─── 3. Segmented Filter Controls ─────────────────────────────── */
-:is(#todo, [data-todo-scope]) .todo-filter-strip,
 :is(#todo, [data-todo-scope]) .todo-filter-strip {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-surface);
+  background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl, 14px);
+  border-radius: var(--radius-lg, 12px);
   padding: 4px;
-  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
   gap: 4px;
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -244,29 +242,27 @@
   flex-shrink: 0;
 }
 
-:is(#todo, [data-todo-scope]) .todo-filter-tab:hover,
-:is(#todo, [data-todo-scope]) .todo-filter-tab:hover {
+:is(#todo, [data-todo-scope]) .todo-filter-tab:hover:not(.active) {
   color: var(--fg-primary);
-  background: var(--bg-surface-raised, rgba(0, 0, 0, 0.04));
+  background-color: var(--bg-surface-hover);
 }
 
-:is(#todo, [data-todo-scope]) .todo-filter-tab.active,
 :is(#todo, [data-todo-scope]) .todo-filter-tab.active {
-  background: var(--brand-soft, rgba(217, 119, 6, 0.12));
+  background-color: var(--bg-surface);
   color: var(--accent);
-  border-color: var(--accent);
+  font-weight: var(--font-bold, 700);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
-:is(#todo, [data-todo-scope]) .todo-filter-tab.tab-urgent.active,
 :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-urgent.active {
-  background: var(--feedback-danger-soft, rgba(248, 113, 113, 0.14));
+  background-color: var(--bg-surface);
   color: var(--feedback-danger);
   border-color: var(--feedback-danger);
 }
 
-:is(#todo, [data-todo-scope]) .todo-filter-tab.tab-done.active,
 :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-done.active {
-  background: var(--feedback-success-soft, rgba(74, 222, 128, 0.14));
+  background-color: var(--bg-surface);
   color: var(--feedback-success);
   border-color: var(--feedback-success);
 }
@@ -1393,10 +1389,28 @@ html.dark :is(#todo,  [data-todo-scope]) .todo-filter-tab:hover  {
 }
 
 [data-theme="dark"] :is(#todo, [data-todo-scope]) .todo-filter-tab.active,
-html.dark :is(#todo,  [data-todo-scope]) .todo-filter-tab.active  {
-  background: rgba(227, 179, 65, 0.15);
-  color: var(--gold-400);
-  border-color: var(--gold-400);
+html.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.active,
+body.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.active {
+  background-color: var(--bg-surface-raised);
+  color: var(--accent);
+  border-color: var(--btn-glow-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-urgent.active,
+html.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-urgent.active,
+body.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-urgent.active {
+  background-color: var(--bg-surface-raised);
+  color: var(--feedback-danger);
+  border-color: var(--feedback-danger);
+}
+
+[data-theme="dark"] :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-done.active,
+html.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-done.active,
+body.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-done.active {
+  background-color: var(--bg-surface-raised);
+  color: var(--feedback-success);
+  border-color: var(--feedback-success);
 }
 
 /* Dark Empty State */

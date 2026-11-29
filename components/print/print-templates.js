@@ -386,7 +386,34 @@ function resolvePrintCaseName(c) {
 }
 
 function resolvePrintCourt(c) {
-  return String(c.courtName || c.criminalCourtName || c.court_name || '—').trim() || '—';
+  const rawCourt = String(c.courtName || c.criminalCourtName || c.court_name || '').trim();
+  if (!rawCourt || rawCourt === '—') return '—';
+
+  const type = String(c.caseType || c.case_type || 'civil').toLowerCase().trim();
+  const isCriminal = ['state', 'criminal', 'misc_criminal', 'misccriminal', 'complaint'].includes(type);
+
+  const catalog =
+    (typeof window !== 'undefined' && Array.isArray(window.courtsList) && window.courtsList.length && window.courtsList) ||
+    (typeof courtsList !== 'undefined' && Array.isArray(courtsList) && courtsList.length && courtsList) ||
+    (typeof window !== 'undefined' && Array.isArray(window.auditedCourtsData) && window.auditedCourtsData.length && window.auditedCourtsData) ||
+    [];
+
+  if (catalog.length > 0) {
+    const key = rawCourt.toLowerCase();
+    const match = catalog.find((item) => {
+      if (!item || typeof item !== 'object') return false;
+      return [item.court_name, item.civil_title, item.criminal_title]
+        .some((t) => t && String(t).trim().toLowerCase() === key);
+    });
+    if (match) {
+      const resolved = isCriminal
+        ? (match.criminal_title || match.court_name)
+        : (match.civil_title || match.court_name);
+      if (resolved && String(resolved).trim()) return String(resolved).trim();
+    }
+  }
+
+  return rawCourt;
 }
 
 function resolvePrintCaseYear(c) {

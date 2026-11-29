@@ -4,22 +4,24 @@
    ============================================================== */
 
 :is(#paisa, [data-paisa-scope]) {
-  --paisa-gold: var(--amber-vivid);
-  --paisa-gold-soft: rgba(217, 119, 6, 0.12);
+  --paisa-gold: var(--accent);
+  --paisa-gold-soft: var(--accent-soft);
   --paisa-gold-hover: var(--accent-hover);
   --paisa-inflow: var(--feedback-success);
-  --paisa-inflow-soft: rgba(5, 150, 105, 0.12);
+  --paisa-inflow-soft: var(--feedback-success-soft);
   --paisa-outflow: var(--feedback-danger);
-  --paisa-outflow-soft: rgba(220, 38, 38, 0.12);
+  --paisa-outflow-soft: var(--feedback-danger-soft);
   --paisa-transfer: var(--violet);
-  --paisa-transfer-soft: rgba(124, 58, 237, 0.12);
-
-  display: block;
-  width: 100%;
-  max-width: 100%;
+  --paisa-transfer-soft: var(--violet-soft);
   box-sizing: border-box;
   color: var(--fg-primary);
   font-family: inherit;
+}
+
+:is(#paisa, [data-paisa-scope]):not(.modal-overlay):not(.paisa-toast) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   padding: 0 0 2rem 0;
 }
 
@@ -51,7 +53,7 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   margin-bottom: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-header-title {
@@ -70,7 +72,7 @@
   border-radius: 10px;
   background: var(--paisa-gold-soft);
   color: var(--paisa-gold);
-  border: 1px solid rgba(217, 119, 6, 0.25);
+  border: 1px solid var(--btn-glow-border);
   flex-shrink: 0;
 }
 
@@ -102,9 +104,9 @@
 :is(#paisa, [data-paisa-scope]) .paisa-account-nav-tabs {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-surface-raised);
+  background: var(--bg-subtle);
   padding: 0.25rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg, 10px);
   border: 1px solid var(--border-subtle);
   gap: 0.25rem;
 }
@@ -118,29 +120,38 @@
   font-weight: 600;
   color: var(--fg-secondary);
   background: transparent;
-  border: none;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md, 8px);
   cursor: pointer;
-  transition: all 0.15s ease-in-out;
+  transition: all var(--transition-fast, 150ms ease);
   white-space: nowrap;
 }
 
-:is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn:hover {
+:is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn:hover:not(.active) {
   color: var(--fg-primary);
+  background-color: var(--bg-surface-hover);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
-  background: var(--bg-surface);
-  color: var(--fg-primary);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--accent);
+  font-weight: var(--font-bold, 700);
+  box-shadow: var(--shadow-sm);
 }
 
-:is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active#paisaTabVirtualBtn {
-  color: var(--paisa-gold);
+[data-theme="dark"] :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active,
+html.dark :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active,
+body.dark :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
+:is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active#paisaTabVirtualBtn,
 :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active#paisaTabPersonalBtn {
-  color: var(--paisa-transfer);
+  color: var(--accent);
 }
 
 /* Header Action Buttons */
@@ -187,7 +198,7 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   padding: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-account-card-header,
@@ -301,13 +312,14 @@
   cursor: pointer;
   transition: all 0.15s ease-in-out;
   border: 1px solid transparent;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-receive {
   background: var(--paisa-inflow);
   color: var(--accent-ink);
-  border-color: var(--feedback-success);
+  border-color: var(--btn-glow-border);
+  box-shadow: 0 0 0 1px var(--btn-glow-ring), var(--btn-glow-shadow);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-receive:hover {
@@ -328,7 +340,7 @@
 :is(#paisa, [data-paisa-scope]) .paisa-transfer-btn {
   background: var(--bg-surface-raised);
   color: var(--paisa-transfer);
-  border-color: rgba(124, 58, 237, 0.3);
+  border-color: var(--border-default);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-btn-transfer:hover,
@@ -411,13 +423,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
+  padding: 0 0.35rem;
   font-size: 0.75rem;
   font-weight: 600;
-  background: var(--bg-surface-raised);
+  background: transparent;
   color: var(--fg-secondary);
-  border: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+}
+
+:is(#paisa, [data-paisa-scope]) .mini-tag:first-child {
+  border-left: none;
+  padding-left: 0;
 }
 
 :is(#paisa, [data-paisa-scope]) .spent-mini-hint {
@@ -434,7 +450,7 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   padding: 1rem 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-header {
@@ -508,7 +524,7 @@
   font-weight: 700;
   background: var(--paisa-inflow-soft);
   color: var(--paisa-inflow);
-  border: 1px solid rgba(5, 150, 105, 0.2);
+  border: 1px solid var(--border-subtle);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-pulse-grid {
@@ -616,7 +632,7 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   padding: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-section-header {
@@ -803,7 +819,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-lg);
   padding: 1rem;
   display: none;
 }
@@ -866,7 +882,7 @@
 :is(#paisa, [data-paisa-scope]) .checkbox-chip.checked {
   background: var(--paisa-gold-soft);
   color: var(--paisa-gold);
-  border-color: rgba(217, 119, 6, 0.4);
+  border-color: var(--btn-glow-border);
 }
 
 :is(#paisa, [data-paisa-scope]) .filter-apply {
@@ -964,7 +980,7 @@
 
 :is(#paisa, [data-paisa-scope]) .paisa-filtered-totals-strip:hover {
   background: var(--bg-surface-hover);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-filtered-totals-strip .paisa-summary-pill {
@@ -1025,7 +1041,7 @@
   border-radius: var(--radius-lg, 12px);
   overflow: hidden;
   background: var(--bg-surface);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-date-group-header {
@@ -1131,6 +1147,15 @@
   padding: 0.75rem 0.875rem;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: middle;
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-desktop-table th:last-child,
+:is(#paisa, [data-paisa-scope]) .paisa-desktop-table td:last-child,
+:is(#paisa, [data-paisa-scope]) .paisa-transactions-table th:last-child,
+:is(#paisa, [data-paisa-scope]) .paisa-transactions-table td:last-child,
+:is(#paisa, [data-paisa-scope]) .paisa-table th:last-child,
+:is(#paisa, [data-paisa-scope]) .paisa-table td:last-child {
+  text-align: right;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-table-row {
@@ -1359,19 +1384,21 @@
 /* ==============================================================
    7. MODAL STYLES (MATCHING CASEBOOK STANDARDS)
    ============================================================== */
-:is(#paisa, [data-paisa-scope]) .modal-overlay {
+:is(#paisa, [data-paisa-scope]) .modal-overlay,
+.modal-overlay[data-paisa-scope] {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--bg-overlay);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: 10050;
   padding: 1rem;
 }
 
-:is(#paisa, [data-paisa-scope]) .modal-overlay.hidden {
+:is(#paisa, [data-paisa-scope]) .modal-overlay.hidden,
+.modal-overlay[data-paisa-scope].hidden {
   display: none;
 }
 
@@ -1380,11 +1407,23 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg, 12px);
   width: 100%;
-  max-width: 480px;
+  max-width: 500px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+:is(#paisa, [data-paisa-scope]) #paisaReportsModal .paisa-modal-card {
+  max-width: 580px;
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-modal-card > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -1392,8 +1431,39 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-modal-close-btn,
+:is(#paisa, [data-paisa-scope]) .modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease), border-color var(--transition-fast, 150ms ease);
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-modal-close-btn:hover,
+:is(#paisa, [data-paisa-scope]) .modal-close-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--fg-primary);
+  border-color: var(--border-default);
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-modal-close-btn:focus-visible,
+:is(#paisa, [data-paisa-scope]) .modal-close-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 
 :is(#paisa, [data-paisa-scope]) .header-title-area,
@@ -1425,11 +1495,13 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .header-text h2,
-:is(#paisa, [data-paisa-scope]) .modal-title {
+:is(#paisa, [data-paisa-scope]) .modal-title,
+:is(#paisa, [data-paisa-scope]) .paisa-modal-title {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--fg-primary);
+  line-height: 1.3;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-modal-subtitle,
@@ -1447,14 +1519,50 @@
   gap: 1rem;
 }
 
-:is(#paisa, [data-paisa-scope]) .section-title {
-  display: block;
+:is(#paisa, [data-paisa-scope]) .section-title,
+:is(#paisa, [data-paisa-scope]) .paisa-label-brand,
+:is(#paisa, [data-paisa-scope]) .paisa-label-sm,
+:is(#paisa, [data-paisa-scope]) .paisa-label-xs {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--fg-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 0.375rem;
+}
+
+:is(#paisa, [data-paisa-scope]) .input-row,
+:is(#paisa, [data-paisa-scope]) .account-modal-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-transfer-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-text-muted-sm {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg-secondary);
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-amount-emerald {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--paisa-inflow);
+  font-variant-numeric: tabular-nums;
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-cat-chips-grid {
@@ -1485,7 +1593,7 @@
 :is(#paisa, [data-paisa-scope]) .paisa-cat-chip.active {
   background: var(--paisa-gold-soft);
   color: var(--paisa-gold);
-  border-color: rgba(217, 119, 6, 0.4);
+  border-color: var(--btn-glow-border);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-amount-wrapper {
@@ -1499,7 +1607,8 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-amount-wrapper:focus-within {
-  border-color: var(--paisa-gold);
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-currency-prefix {
@@ -1509,12 +1618,14 @@
   margin-right: 0.375rem;
 }
 
-:is(#paisa, [data-paisa-scope]) .paisa-amount-input {
+:is(#paisa, [data-paisa-scope]) .paisa-amount-input,
+:is(#paisa, [data-paisa-scope]) .paisa-amount-input:focus,
+:is(#paisa, [data-paisa-scope]) .paisa-amount-input:focus-visible {
   width: 100%;
-  border: none;
-  outline: none;
-  box-shadow: none;
-  background: transparent;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
   font-size: 1.25rem;
   font-weight: 800;
   color: var(--fg-primary);
@@ -1534,7 +1645,8 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .form-input:focus {
-  border-color: var(--paisa-gold);
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-mode-chips {
@@ -1560,35 +1672,54 @@
 :is(#paisa, [data-paisa-scope]) .paisa-mode-chip.active {
   background: var(--paisa-inflow-soft);
   color: var(--paisa-inflow);
-  border-color: rgba(5, 150, 105, 0.4);
+  border-color: var(--paisa-inflow);
 }
 
 :is(#paisa, [data-paisa-scope]) .modal-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 0.625rem;
   padding: 0.875rem 1.25rem;
   background: var(--bg-surface-raised);
   border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
 }
 
-:is(#paisa, [data-paisa-scope]) .paisa-full-save-btn {
+:is(#paisa, [data-paisa-scope]) .paisa-modal-footer-compact .paisa-full-save-btn {
+  width: 100%;
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-full-save-btn,
+:is(#paisa, [data-paisa-scope]) .paisa-detail-edit-btn,
+:is(#paisa, [data-paisa-scope]) .paisa-btn-emerald {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
+  min-height: 40px;
   padding: 0.625rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 700;
   border-radius: 8px;
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
+  transition: filter var(--transition-fast, 150ms ease), transform var(--transition-tap, 120ms ease);
 }
 
-:is(#paisa, [data-paisa-scope]) .btn-green {
+:is(#paisa, [data-paisa-scope]) .paisa-full-save-btn:active,
+:is(#paisa, [data-paisa-scope]) .paisa-detail-edit-btn:active,
+:is(#paisa, [data-paisa-scope]) .paisa-btn-emerald:active {
+  transform: translateY(1px);
+}
+
+:is(#paisa, [data-paisa-scope]) .btn-green,
+:is(#paisa, [data-paisa-scope]) .paisa-btn-emerald {
   background: var(--paisa-inflow);
   color: var(--accent-ink);
+  border-color: var(--btn-glow-border);
+  box-shadow: 0 0 0 1px var(--btn-glow-ring), var(--btn-glow-shadow);
 }
 
 :is(#paisa, [data-paisa-scope]) .btn-red {
@@ -1596,14 +1727,53 @@
   color: var(--accent-ink);
 }
 
-:is(#paisa, [data-paisa-scope]) .btn-cancel {
-  background: transparent;
+:is(#paisa, [data-paisa-scope]) .paisa-btn-brand-gradient,
+:is(#paisa, [data-paisa-scope]) .paisa-detail-edit-btn {
+  background: var(--action-bg);
+  color: var(--action-fg);
+  border-color: var(--btn-glow-border);
+  box-shadow: 0 0 0 1px var(--btn-glow-ring), var(--btn-glow-shadow);
+}
+
+:is(#paisa, [data-paisa-scope]) .paisa-modal-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 40px;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--feedback-danger-soft);
+  color: var(--feedback-danger);
+  border: 1px solid var(--border-subtle);
+}
+
+:is(#paisa, [data-paisa-scope]) .btn-cancel,
+:is(#paisa, [data-paisa-scope]) .paisa-detail-close-btn,
+:is(#paisa, [data-paisa-scope]) .table-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 40px;
+  background: var(--bg-surface);
   border: 1px solid var(--border-default);
   color: var(--fg-secondary);
   padding: 0.625rem 1rem;
   border-radius: 8px;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+:is(#paisa, [data-paisa-scope]) .btn-cancel:hover,
+:is(#paisa, [data-paisa-scope]) .paisa-detail-close-btn:hover,
+:is(#paisa, [data-paisa-scope]) .table-view-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--fg-primary);
 }
 
 /* Suggestion Box */
@@ -1613,7 +1783,7 @@
   border-radius: 6px;
   max-height: 140px;
   overflow-y: auto;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   margin-top: 0.25rem;
 }
 
@@ -1629,22 +1799,25 @@
 }
 
 /* Toast */
-:is(#paisa, [data-paisa-scope]) .paisa-toast {
+:is(#paisa, [data-paisa-scope]) .paisa-toast,
+.paisa-toast[data-paisa-scope] {
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
   background: var(--bg-surface);
-  color: var(--accent-ink);
+  color: var(--fg-primary);
+  border: 1px solid var(--border-default);
   padding: 0.75rem 1.25rem;
   border-radius: 8px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
-  z-index: 2000;
+  box-shadow: var(--shadow-lg);
+  z-index: 10060;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 /* Defensive visibility utility */
-:is(#paisa, [data-paisa-scope]) .hidden {
+:is(#paisa, [data-paisa-scope]) .hidden,
+.paisa-toast[data-paisa-scope].hidden {
   display: none;
 }
 
@@ -1738,8 +1911,8 @@
 }
 
 :is(#paisa, [data-paisa-scope]) .ios-squircle.icon-blue {
-  background: rgba(59, 130, 246, 0.12);
-  color: var(--info-vivid);
+  background: var(--feedback-info-soft);
+  color: var(--feedback-info);
 }
 
 :is(#paisa, [data-paisa-scope]) .ios-squircle.icon-green {
@@ -1815,7 +1988,7 @@
 :is(#paisa, [data-paisa-scope]) .paisa-fv-chip.active {
   background: var(--paisa-gold-soft);
   color: var(--paisa-gold);
-  border-color: rgba(217, 119, 6, 0.4);
+  border-color: var(--btn-glow-border);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-ticket-calc-grid {
@@ -1892,8 +2065,41 @@
 /* ==============================================================
    8. RESPONSIVE MEDIA QUERIES
    ============================================================== */
+@media (min-width: 1024px) {
+  :is(#paisa, [data-paisa-scope]) .paisa-view-container:not(.hidden) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-account-card,
+  :is(#paisa, [data-paisa-scope]) .paisa-personal-card {
+    grid-column: 1 / -1;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-transactions-section {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-pulse-card {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-pulse-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
 @media (max-width: 768px) {
-  :is(#paisa, [data-paisa-scope]) {
+  :is(#paisa, [data-paisa-scope]):not(.modal-overlay):not(.paisa-toast) {
     padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
   }
 
@@ -1907,10 +2113,11 @@
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-header-bar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-    padding: 0.875rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 0.875rem;
     max-width: 100%;
     box-sizing: border-box;
   }
@@ -1921,9 +2128,14 @@
   :is(#paisa, [data-paisa-scope]) .paisa-personal-btn,
   :is(#paisa, [data-paisa-scope]) .custom-dropdown-trigger {
     min-height: 44px;
+    -webkit-tap-highlight-color: transparent;
   }
 
   :is(#paisa, [data-paisa-scope]) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  :is(#paisa, [data-paisa-scope]) .paisa-table-search-input,
+  :is(#paisa, [data-paisa-scope]) #paisaTxnSearchInput,
+  :is(#paisa, [data-paisa-scope]) #paisaPersonalTxnSearchInput,
+  :is(#paisa, [data-paisa-scope]) .search-input-area input,
   :is(#paisa, [data-paisa-scope]) select,
   :is(#paisa, [data-paisa-scope]) textarea {
     font-size: 16px;
@@ -1931,6 +2143,7 @@
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-account-nav-tabs {
+    grid-column: 1 / -1;
     display: flex;
     width: 100%;
     max-width: 100%;
@@ -1948,15 +2161,15 @@
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-header-actions {
-    width: 100%;
+    width: auto;
     display: flex;
-    gap: 8px;
+    gap: 6px;
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-header-actions .paisa-icon-btn {
-    flex: 1 1 0%;
     justify-content: center;
     min-height: 44px;
+    padding: 0 0.625rem;
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-account-main-row,
@@ -1973,8 +2186,27 @@
 
   :is(#paisa, [data-paisa-scope]) .paisa-action-btn,
   :is(#paisa, [data-paisa-scope]) .paisa-personal-btn {
-    flex: 1;
+    flex: 1 1 0%;
+    min-width: 0;
     justify-content: center;
+    padding: 0.5rem 0.5rem;
+    font-size: 0.8125rem;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-filtered-totals-strip {
+    gap: 0.375rem;
+    padding: 0.375rem;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-filtered-totals-strip .paisa-summary-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: 0.5rem 0.625rem;
+    text-align: left;
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-desktop-table,
@@ -1986,6 +2218,28 @@
   :is(#paisa, [data-paisa-scope]) .paisa-mobile-view-wrap {
     display: flex;
     flex-direction: column;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-tx-row {
+    min-height: 52px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-tx-row:active {
+    background: var(--bg-surface-hover);
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-mobile-view-wrap .table-footer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-mobile-view-wrap .footer-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
   }
 
   :is(#paisa, [data-paisa-scope]) .desktop-lbl {
@@ -2001,17 +2255,61 @@
   }
 
   :is(#paisa, [data-paisa-scope]) .paisa-date-group-header {
+    flex-wrap: wrap;
     gap: 0.5rem;
     padding: 0.625rem 0.75rem;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .modal-overlay,
+  .modal-overlay[data-paisa-scope] {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-modal-card,
+  :is(#paisa, [data-paisa-scope]) #paisaReportsModal .paisa-modal-card {
+    max-width: 100%;
+    max-height: 90dvh;
+    border-radius: var(--radius-xl, 16px) var(--radius-xl, 16px) 0 0;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-modal-close-btn,
+  :is(#paisa, [data-paisa-scope]) .modal-close-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .input-row,
+  :is(#paisa, [data-paisa-scope]) .account-modal-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-cat-chip,
+  :is(#paisa, [data-paisa-scope]) .paisa-mode-chip {
+    min-height: 44px;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .modal-footer {
+    padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  :is(#paisa, [data-paisa-scope]) .modal-footer > button {
+    flex: 1 1 0%;
+    min-height: 44px;
   }
 }
 
 /* ==============================================================
    9. DARK THEME HARMONIZATION
    ============================================================== */
-[data-theme="dark"] :is(#paisa, [data-paisa-scope]) {
-  --paisa-gold-soft: rgba(245, 158, 11, 0.15);
-  --paisa-inflow-soft: rgba(16, 185, 129, 0.15);
-  --paisa-outflow-soft: rgba(239, 68, 68, 0.15);
-  --paisa-transfer-soft: rgba(139, 92, 246, 0.15);
+[data-theme="dark"] :is(#paisa, [data-paisa-scope]),
+html.dark :is(#paisa, [data-paisa-scope]),
+body.dark :is(#paisa, [data-paisa-scope]) {
+  --paisa-transfer: var(--violet-dark);
 }

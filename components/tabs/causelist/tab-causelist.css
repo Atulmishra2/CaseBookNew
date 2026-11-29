@@ -462,7 +462,7 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 :is(#causelist, [data-causelist-scope]) .chip:hover:not(.active),
 .causelist-board-shell .chip:hover:not(.active) {
   color: var(--fg-primary);
-  background-color: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+  background-color: var(--bg-surface-hover);
 }
 
 :is(#causelist, [data-causelist-scope]) .chip.active,
@@ -470,8 +470,20 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
   background-color: var(--bg-surface);
   border-color: var(--border-subtle);
   color: var(--accent);
-  font-weight: 700;
-  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.06));
+  font-weight: var(--font-bold, 700);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] :is(#causelist, [data-causelist-scope]) .chip.active,
+[data-theme="dark"] .causelist-board-shell .chip.active,
+html.dark :is(#causelist, [data-causelist-scope]) .chip.active,
+html.dark .causelist-board-shell .chip.active,
+body.dark :is(#causelist, [data-causelist-scope]) .chip.active,
+body.dark .causelist-board-shell .chip.active {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ─── 4. Matters List & Accordion Rows ─────────────────────────────── */

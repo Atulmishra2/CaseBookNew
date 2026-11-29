@@ -1226,6 +1226,7 @@ if (typeof refreshAllCaseTables !== 'undefined') window.refreshAllCaseTables = r
 // ==============================================================================
 
 async function fetchAllDataFromSupabase() {
+  if (typeof window !== 'undefined') window.__supabaseInitialFetchInFlight = true;
   // Sync local var from window (set by services/supabaseClient.js)
   supabaseClient = (typeof window !== 'undefined' && window.ensureSupabaseClient)
     ? window.ensureSupabaseClient()
@@ -1666,6 +1667,8 @@ async function fetchAllDataFromSupabase() {
     if (typeof refreshAllCaseTables === 'function') refreshAllCaseTables();
     if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
     if (typeof renderNewHomeDashboard === 'function') renderNewHomeDashboard();
+  } finally {
+    if (typeof window !== 'undefined') window.__supabaseInitialFetchInFlight = false;
   }
 }
 
@@ -6472,7 +6475,12 @@ function populateHearingCaseDropdown(selectedCaseNoToInclude = '') {
 
   allCaseRecords.forEach(c => {
     const isDisposed = (typeof isCaseDisposed === 'function') ? isCaseDisposed(c) : ((c.caseStatus || '').toLowerCase().includes('dispose'));
-    if (isDisposed) return;
+    const isArchived = (typeof isCaseArchived === 'function')
+      ? isCaseArchived(c)
+      : (typeof window !== 'undefined' && typeof window.isCaseArchived === 'function'
+        ? window.isCaseArchived(c)
+        : (Boolean(c.isArchived || c.is_archived) || String(c.caseStatus || c.status || c.case_status || '').toLowerCase().includes('archive')));
+    if (isDisposed || isArchived) return;
     const isDated = c.nextHearing && c.nextHearing !== '—' && c.nextHearing !== 'null' && c.nextHearing.trim() !== '';
     if (isDated) {
       datedCases.push(c);
@@ -6547,14 +6555,17 @@ function populateHearingCaseDropdown(selectedCaseNoToInclude = '') {
     select.value = currentVal;
   }
 
-  // Update Active Diary counter badge
+  // Update Active Diary status indicator
   const pendingLabel = document.getElementById('hearingPendingCountLabel');
+  const statusBtn = document.getElementById('hearingFastBatchBtn');
   if (pendingLabel) {
     const totalPending = undatedCases.length + overdueCases.length;
     if (totalPending > 0) {
       pendingLabel.textContent = `${totalPending} Cases Pending (${undatedCases.length} Undated, ${overdueCases.length} Overdue)`;
+      if (statusBtn) statusBtn.classList.remove('is-all-clear');
     } else {
-      pendingLabel.textContent = 'All Diary Dates Forwarded ✨';
+      pendingLabel.textContent = 'All Diary Dates Forwarded';
+      if (statusBtn) statusBtn.classList.add('is-all-clear');
     }
   }
 
@@ -6592,6 +6603,13 @@ function syncCustomHearingDropdown(state) {
     label.title = activeMatch ? activeMatch.displayText : '';
   }
 
+  if (searchInput) {
+    const isInitialLoading = typeof window !== 'undefined' && window.__supabaseInitialFetchInFlight && (!Array.isArray(allCaseRecords) || allCaseRecords.length === 0);
+    searchInput.placeholder = isInitialLoading
+      ? 'Loading cases from Supabase...'
+      : 'Search case number, client, opposite party, or court...';
+  }
+
   function renderOptions(filterText = '') {
     const query = filterText.trim().toLowerCase();
     optionsList.innerHTML = '';
@@ -6607,7 +6625,13 @@ function syncCustomHearingDropdown(state) {
     const filteredOverdue = window.__hearingDropdownStore.overdueItems.filter(filterFn);
 
     if (filteredUndated.length === 0 && filteredOverdue.length === 0) {
-      if (emptyState) emptyState.style.display = 'block';
+      if (emptyState) {
+        const isInitialLoading = typeof window !== 'undefined' && window.__supabaseInitialFetchInFlight && (!Array.isArray(allCaseRecords) || allCaseRecords.length === 0);
+        emptyState.innerHTML = isInitialLoading
+          ? '<span>Loading cases from Supabase...</span>'
+          : `<svg class="lucide lucide-search-x" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>No undated or overdue cases match your search.</span>`;
+        emptyState.style.display = 'flex';
+      }
       return;
     }
     if (emptyState) emptyState.style.display = 'none';
@@ -6616,7 +6640,7 @@ function syncCustomHearingDropdown(state) {
       if (items.length === 0) return;
       const header = document.createElement('div');
       header.className = 'custom-dropdown-group-header';
-      header.textContent = title;
+      header.innerHTML = `<span class="fd-dd-group-title">${escapeHtml(title)}</span><span class="fd-dd-group-count">${items.length}</span>`;
       optionsList.appendChild(header);
 
       items.forEach(item => {
@@ -6626,9 +6650,19 @@ function syncCustomHearingDropdown(state) {
         itemEl.setAttribute('role', 'option');
         itemEl.setAttribute('aria-selected', isSelected ? 'true' : 'false');
         itemEl.dataset.value = item.caseNum;
+        const partyText = item.caseName ? escapeHtml(item.caseName) : escapeHtml(item.displayText);
+        const metaHtml = (item.isOverdue && item.nextDt)
+          ? `<span class="fd-dd-overdue-date">Overdue • ${escapeHtml(item.nextDt)}</span>`
+          : `<span class="fd-dd-undated-tag">Undated</span>`;
+        const checkHtml = isSelected
+          ? `<svg class="lucide lucide-check custom-dropdown-item-check" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`
+          : '';
         itemEl.innerHTML = `
-          <span class="custom-dropdown-item-text" title="${escapeHtml(item.displayText)}">${escapeHtml(item.displayText)}</span>
-          ${isSelected ? '<iconify-icon icon="lucide:check" class="custom-dropdown-item-check" aria-hidden="true"></iconify-icon>' : ''}
+          <div class="fd-dd-item-main">
+            <span class="fd-dd-case-no">${escapeHtml(item.caseNum)}</span>
+            <span class="custom-dropdown-item-text fd-dd-party" title="${escapeHtml(item.displayText)}">${partyText}</span>
+          </div>
+          <div class="fd-dd-item-meta">${metaHtml}${checkHtml}</div>
         `;
         itemEl.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -6638,8 +6672,16 @@ function syncCustomHearingDropdown(state) {
       });
     };
 
-    appendGroup(`Undated Cases (${filteredUndated.length})`, filteredUndated);
-    appendGroup(`Overdue Cases (${filteredOverdue.length})`, filteredOverdue);
+    appendGroup('Undated Cases', filteredUndated);
+    appendGroup('Overdue Cases', filteredOverdue);
+  }
+
+  const clearBtn = document.getElementById('hearingSearchClearBtn');
+  const chevronBtn = document.getElementById('hearingDropdownChevron');
+
+  function syncClearBtn() {
+    if (!clearBtn || !searchInput) return;
+    clearBtn.style.display = searchInput.value.trim() ? 'inline-flex' : 'none';
   }
 
   function selectItem(item) {
@@ -6648,6 +6690,10 @@ function syncCustomHearingDropdown(state) {
       label.textContent = item ? item.displayText : '-- Choose Case from List --';
       label.title = item ? item.displayText : '';
     }
+    if (searchInput) {
+      searchInput.value = item ? item.displayText : '';
+      syncClearBtn();
+    }
     if (select) {
       select.value = item ? item.caseNum : '';
       select.dispatchEvent(new Event('change', { bubbles: true }));
@@ -6655,16 +6701,23 @@ function syncCustomHearingDropdown(state) {
     closeMenu();
   }
 
-  function openMenu() {
+  function openMenu(preserveQuery = false) {
     menu.style.display = 'flex';
     menu.classList.add('open');
     wrap.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
-    if (searchInput) {
-      searchInput.value = '';
-      setTimeout(() => searchInput.focus(), 50);
+
+    const selectedText = label ? label.textContent : '';
+    const isShowingSelected = searchInput && selectedText && searchInput.value === selectedText && window.__hearingDropdownStore.selectedCaseNo;
+    if (!preserveQuery && isShowingSelected) {
+      renderOptions('');
+      if (typeof searchInput.select === 'function') searchInput.select();
+    } else {
+      renderOptions(searchInput ? searchInput.value : '');
     }
-    renderOptions('');
+    if (searchInput && document.activeElement !== searchInput) {
+      setTimeout(() => searchInput.focus(), 20);
+    }
   }
 
   function closeMenu() {
@@ -6675,7 +6728,11 @@ function syncCustomHearingDropdown(state) {
   }
 
   // Initial render
-  renderOptions(searchInput ? searchInput.value : '');
+  if (searchInput && activeMatch && !searchInput.value) {
+    searchInput.value = activeMatch.displayText;
+  }
+  syncClearBtn();
+  renderOptions(searchInput && (!activeMatch || searchInput.value !== activeMatch.displayText) ? searchInput.value : '');
 
   // Setup event listeners once
   if (!wrap.dataset.bound) {
@@ -6683,27 +6740,70 @@ function syncCustomHearingDropdown(state) {
 
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isOpen = wrap.classList.contains('is-open');
-      if (isOpen) {
+      if (chevronBtn && chevronBtn.contains(e.target) && wrap.classList.contains('is-open')) {
         closeMenu();
-      } else {
-        openMenu();
+        return;
+      }
+      if (e.target === trigger || !wrap.classList.contains('is-open')) {
+        openMenu(false);
       }
     });
 
+    if (clearBtn) {
+      clearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        syncClearBtn();
+        openMenu(true);
+        renderOptions('');
+      });
+    }
+
     if (searchInput) {
+      searchInput.addEventListener('focus', () => {
+        if (!wrap.classList.contains('is-open')) {
+          openMenu(false);
+        }
+      });
       searchInput.addEventListener('input', (e) => {
+        syncClearBtn();
+        if (!wrap.classList.contains('is-open')) {
+          openMenu(true);
+        }
         renderOptions(e.target.value);
       });
       searchInput.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeMenu();
           trigger.focus();
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!wrap.classList.contains('is-open')) {
+            openMenu(true);
+          }
+          const items = Array.from(optionsList.querySelectorAll('.custom-dropdown-item'));
+          if (items.length === 0) return;
+          const currentIdx = items.findIndex(el => el.classList.contains('is-highlighted'));
+          let nextIdx = 0;
+          if (e.key === 'ArrowDown') {
+            nextIdx = currentIdx < items.length - 1 ? currentIdx + 1 : 0;
+          } else {
+            nextIdx = currentIdx > 0 ? currentIdx - 1 : items.length - 1;
+          }
+          items.forEach(el => el.classList.remove('is-highlighted'));
+          items[nextIdx].classList.add('is-highlighted');
+          if (typeof items[nextIdx].scrollIntoView === 'function') {
+            items[nextIdx].scrollIntoView({ block: 'nearest' });
+          }
         } else if (e.key === 'Enter') {
           e.preventDefault();
-          const firstOption = optionsList.querySelector('.custom-dropdown-item');
-          if (firstOption) {
-            firstOption.click();
+          const highlighted = optionsList.querySelector('.custom-dropdown-item.is-highlighted');
+          const targetOption = highlighted || optionsList.querySelector('.custom-dropdown-item');
+          if (targetOption) {
+            targetOption.click();
           }
         }
       });
@@ -6835,7 +6935,7 @@ function renderHearingCaseInfo(caseNo) {
   // Valid case found -> show the case details card
   if (caseCard) {
     caseCard.classList.remove('hidden');
-    caseCard.style.setProperty('display', 'block', 'important');
+    caseCard.style.setProperty('display', 'flex', 'important');
   }
 
   const caseName = found.caseName || (found.plaintiff ? `${found.plaintiff} vs ${found.defendant}` : (found.victimName ? `${found.victimName} vs ${found.accusedName}` : '—'));
@@ -8044,10 +8144,12 @@ function toggleHearingDisposalMode(isDisposed) {
       dateReadableBox.textContent = '⚖️ Case Closed / Disposed Off (No Next Hearing)';
       if ('value' in dateReadableBox) dateReadableBox.value = '⚖️ Case Closed / Disposed Off';
     }
+    const submitSummary = document.getElementById('hearingSubmitSummary');
     const submitDateVal = document.getElementById('hearingSubmitDateVal');
     const submitStageVal = document.getElementById('hearingSubmitStageVal');
     if (submitDateVal) submitDateVal.textContent = 'None (Case Closed)';
     if (submitStageVal) submitStageVal.textContent = 'Final Order (Disposed)';
+    if (submitSummary) submitSummary.style.display = 'flex';
 
     // Auto-select Final Order radio if available
     const finalRadio = document.querySelector('input[name="hearingStageRadio"][value="Final"]');
@@ -8438,28 +8540,34 @@ async function handleUpdateHearingSubmit(e) {
       renderHearingStagePills('');
       updateHearingLivePreview();
 
-      if (typeof window !== 'undefined' && typeof window.performPostCrudRefresh === 'function') {
-        await window.performPostCrudRefresh({ caseNumber: caseNumber });
-      } else {
-        await performPostCrudRefresh({ caseNumber: caseNumber });
+      const bgDisposalRefresh = (typeof window !== 'undefined' && typeof window.performPostCrudRefresh === 'function')
+        ? window.performPostCrudRefresh
+        : (typeof performPostCrudRefresh === 'function' ? performPostCrudRefresh : null);
+      if (bgDisposalRefresh) {
+        Promise.resolve(bgDisposalRefresh({ caseNumber: caseNumber }))
+          .then(() => {
+            if (typeof renderHearingTabCalendar === 'function') renderHearingTabCalendar();
+            if (typeof populateHearingCaseDropdown === 'function') populateHearingCaseDropdown('');
+          })
+          .catch(err => console.warn('Post-disposal background refresh error:', err));
+      }
 
-    // Refresh forward date calendar, dropdowns and agenda immediately after forwarding
-    if (typeof renderHearingTabCalendar === 'function') {
-      renderHearingTabCalendar();
-    }
-    if (typeof populateHearingCaseDropdown === 'function') {
-      populateHearingCaseDropdown('');
-    }
-    if (typeof renderCalendarView === 'function') {
-      const calM = typeof currentCalendarMonth !== 'undefined' ? currentCalendarMonth : new Date().getMonth();
-      const calY = typeof currentCalendarYear !== 'undefined' ? currentCalendarYear : new Date().getFullYear();
-      renderCalendarView(calY, calM);
-    }
-    if (typeof window.caseBookApp !== 'undefined' && window.caseBookApp) {
-      if (typeof window.caseBookApp.renderCalendarAgenda === 'function') window.caseBookApp.renderCalendarAgenda();
-      if (typeof window.caseBookApp.renderWeekStrip === 'function') window.caseBookApp.renderWeekStrip();
-      if (typeof window.caseBookApp.renderHomeScreen === 'function') window.caseBookApp.renderHomeScreen();
-    }
+      // Refresh forward date calendar, dropdowns and agenda immediately after disposal
+      if (typeof renderHearingTabCalendar === 'function') {
+        renderHearingTabCalendar();
+      }
+      if (typeof populateHearingCaseDropdown === 'function') {
+        populateHearingCaseDropdown('');
+      }
+      if (typeof renderCalendarView === 'function') {
+        const calM = typeof currentCalendarMonth !== 'undefined' ? currentCalendarMonth : new Date().getMonth();
+        const calY = typeof currentCalendarYear !== 'undefined' ? currentCalendarYear : new Date().getFullYear();
+        renderCalendarView(calY, calM);
+      }
+      if (typeof window.caseBookApp !== 'undefined' && window.caseBookApp) {
+        if (typeof window.caseBookApp.renderCalendarAgenda === 'function') window.caseBookApp.renderCalendarAgenda();
+        if (typeof window.caseBookApp.renderWeekStrip === 'function') window.caseBookApp.renderWeekStrip();
+        if (typeof window.caseBookApp.renderHomeScreen === 'function') window.caseBookApp.renderHomeScreen();
       }
 
       if (statusEl) {
@@ -8687,23 +8795,19 @@ async function handleUpdateHearingSubmit(e) {
       if (typeof window.caseBookApp.renderHomeScreen === 'function') window.caseBookApp.renderHomeScreen();
     }
 
-    // 4. Background post-CRUD refresh with Supabase
-    try {
-      if (typeof window !== 'undefined' && typeof window.performPostCrudRefresh === 'function') {
-        await window.performPostCrudRefresh({ caseNumber: caseNumber });
-      } else if (typeof performPostCrudRefresh === 'function') {
-        await performPostCrudRefresh({ caseNumber: caseNumber });
-      }
-    } catch (refreshErr) {
-      console.warn('Post-crud background refresh error:', refreshErr);
-    }
-
-    // Ensure calendar remains completely fresh after database sync
-    if (typeof renderHearingTabCalendar === 'function') {
-      renderHearingTabCalendar();
-    }
-    if (typeof populateHearingCaseDropdown === 'function') {
-      populateHearingCaseDropdown('');
+    // 4. True non-blocking background post-CRUD refresh with Supabase
+    const bgRefreshFn = (typeof window !== 'undefined' && typeof window.performPostCrudRefresh === 'function')
+      ? window.performPostCrudRefresh
+      : (typeof performPostCrudRefresh === 'function' ? performPostCrudRefresh : null);
+    if (bgRefreshFn) {
+      Promise.resolve(bgRefreshFn({ caseNumber: caseNumber }))
+        .then(() => {
+          if (typeof renderHearingTabCalendar === 'function') renderHearingTabCalendar();
+          if (typeof populateHearingCaseDropdown === 'function') populateHearingCaseDropdown('');
+        })
+        .catch(refreshErr => {
+          console.warn('Post-crud background refresh error:', refreshErr);
+        });
     }
 
     const successMsg = `📅 Hearing for "${caseNumber}" forwarded to ${formatDateDMY(hearingDate)} (${process}) successfully!`;
@@ -8968,11 +9072,31 @@ function initCustomHearingStageDropdown() {
         if (e.key === 'Escape') {
           closeMenu();
           trigger.focus();
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!wrap.classList.contains('is-open')) {
+            openMenu(true);
+          }
+          const items = Array.from(optionsList.querySelectorAll('.custom-dropdown-item'));
+          if (items.length === 0) return;
+          const currentIdx = items.findIndex(el => el.classList.contains('is-highlighted'));
+          let nextIdx = 0;
+          if (e.key === 'ArrowDown') {
+            nextIdx = currentIdx < items.length - 1 ? currentIdx + 1 : 0;
+          } else {
+            nextIdx = currentIdx > 0 ? currentIdx - 1 : items.length - 1;
+          }
+          items.forEach(el => el.classList.remove('is-highlighted'));
+          items[nextIdx].classList.add('is-highlighted');
+          if (typeof items[nextIdx].scrollIntoView === 'function') {
+            items[nextIdx].scrollIntoView({ block: 'nearest' });
+          }
         } else if (e.key === 'Enter') {
           e.preventDefault();
-          const firstOption = optionsList.querySelector('.custom-dropdown-item');
-          if (firstOption) {
-            firstOption.click();
+          const highlighted = optionsList.querySelector('.custom-dropdown-item.is-highlighted');
+          const targetOption = highlighted || optionsList.querySelector('.custom-dropdown-item');
+          if (targetOption) {
+            targetOption.click();
           }
         }
       });
@@ -9125,7 +9249,42 @@ if (typeof quickSelectHearingStage !== 'undefined') {
   if (typeof globalThis !== 'undefined') globalThis.quickSelectHearingStage = quickSelectHearingStage;
 }
 
-// ── Quick Order Snippet Appender & Filter ──────────────────────────────────
+// ── Quick Order Snippet Appender, Filter & Popover ─────────────────────────
+function closeHearingSnippetPopover() {
+  const popover = document.getElementById('hearingSnippetPopover');
+  const btn = document.getElementById('hearingSnippetTriggerBtn');
+  if (popover) popover.style.display = 'none';
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+if (typeof closeHearingSnippetPopover !== 'undefined') window.closeHearingSnippetPopover = closeHearingSnippetPopover;
+
+function toggleHearingSnippetPopover(event) {
+  if (event) event.stopPropagation();
+  const popover = document.getElementById('hearingSnippetPopover');
+  const btn = document.getElementById('hearingSnippetTriggerBtn');
+  if (!popover) return;
+  const isOpen = popover.style.display === 'flex';
+  if (isOpen) {
+    closeHearingSnippetPopover();
+  } else {
+    popover.style.display = 'flex';
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (!document.body.dataset.fdSnippetOutsideBound) {
+      document.body.dataset.fdSnippetOutsideBound = 'true';
+      document.addEventListener('click', (e) => {
+        const wrap = document.getElementById('hearingOrderSnippetsWrap');
+        if (wrap && !wrap.contains(e.target)) {
+          closeHearingSnippetPopover();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeHearingSnippetPopover();
+      });
+    }
+  }
+}
+if (typeof toggleHearingSnippetPopover !== 'undefined') window.toggleHearingSnippetPopover = toggleHearingSnippetPopover;
+
 function appendHearingOrderSnippet(snippetText, btnEl) {
   const textarea = document.getElementById('hearingActionTaken');
   if (!textarea) return;
@@ -9140,6 +9299,7 @@ function appendHearingOrderSnippet(snippetText, btnEl) {
     btnEl.classList.add('snippet-copied');
     setTimeout(() => btnEl.classList.remove('snippet-copied'), 600);
   }
+  closeHearingSnippetPopover();
 }
 if (typeof appendHearingOrderSnippet !== 'undefined') window.appendHearingOrderSnippet = appendHearingOrderSnippet;
 
@@ -9152,7 +9312,7 @@ function filterHearingSnippets(category, tabBtn) {
   chips.forEach(chip => {
     const cat = chip.dataset.category || 'all';
     if (category === 'all' || cat === category) {
-      chip.style.setProperty('display', 'inline-flex', 'important');
+      chip.style.setProperty('display', 'flex', 'important');
       chip.classList.remove('hidden-snippet');
     } else {
       chip.style.setProperty('display', 'none', 'important');
@@ -9382,10 +9542,12 @@ function updateHearingLivePreview() {
     if (dockDate) dockDate.textContent = 'Select Date';
     if (dockStage) dockStage.textContent = processVal || 'Specify Stage';
     if (dockInterval) dockInterval.textContent = '—';
+    const submitSummary = document.getElementById('hearingSubmitSummary');
     const submitDateVal = document.getElementById('hearingSubmitDateVal');
     const submitStageVal = document.getElementById('hearingSubmitStageVal');
     if (submitDateVal) submitDateVal.textContent = 'Select date above';
     if (submitStageVal) submitStageVal.textContent = processVal || 'Specify stage';
+    if (submitSummary) submitSummary.style.display = 'none';
     return;
   }
 
@@ -9454,6 +9616,7 @@ function updateHearingLivePreview() {
     }
   }
 
+  const submitSummary = document.getElementById('hearingSubmitSummary');
   const submitDateVal = document.getElementById('hearingSubmitDateVal');
   const submitStageVal = document.getElementById('hearingSubmitStageVal');
   if (submitDateVal) {
@@ -9462,6 +9625,10 @@ function updateHearingLivePreview() {
   }
   if (submitStageVal) {
     submitStageVal.textContent = processVal || 'Specify stage';
+  }
+  if (submitSummary) {
+    const isComplete = Boolean(dateVal && processVal && processVal.trim() !== '' && processVal !== '-- Select an option --');
+    submitSummary.style.display = isComplete ? 'flex' : 'none';
   }
 }
 

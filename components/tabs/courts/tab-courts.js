@@ -58,7 +58,7 @@ window.__casebook_tabs["courts"] = /*html*/ `
       <input
         type="text"
         id="courtSearchInput"
-        placeholder="Search configured courts by name, code or cadre..."
+        placeholder="Search courts by name, code or cadre..."
         oninput="filterCourtsTable(this.value)"
         enterkeyhint="search"
         autocomplete="off"
@@ -123,14 +123,15 @@ window.__casebook_tabs["courts"] = /*html*/ `
   aria-labelledby="addCourtModalTitle"
 >
   <div class="court-modal-card court-add-modal-card">
-    <div class="court-modal-header">
+    <div class="court-modal-top-fixed">
+      <div class="court-modal-header">
       <div class="court-modal-header-info">
-        <div class="court-modal-icon">
+        <div class="court-modal-icon" id="addCourtModalIcon">
           <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
         </div>
         <div>
           <h3 id="addCourtModalTitle">Add New Court</h3>
-          <p class="court-modal-subtitle">
+          <p id="addCourtModalSubtitle" class="court-modal-subtitle">
             Configure judicial forum, short code &amp; jurisdiction
           </p>
         </div>
@@ -145,19 +146,39 @@ window.__casebook_tabs["courts"] = /*html*/ `
         <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
-
-    <!-- Live Directory Preview Strip -->
-    <div class="court-preview-strip" aria-live="polite">
-      <span class="court-preview-eyebrow">Preview</span>
-      <span class="court-preview-code" id="courtPreviewCode">CODE</span>
-      <span class="court-preview-name" id="courtPreviewName">Court name will appear here…</span>
-      <span class="court-preview-status is-active" id="courtPreviewStatus">
-        <span class="court-preview-dot" aria-hidden="true"></span>
-        <span>Active</span>
-      </span>
     </div>
 
     <div class="court-modal-body">
+      <input type="hidden" id="courtModalMode" value="add" />
+      <input type="hidden" id="editCourtOriginalName" value="" />
+    <!-- Live Directory Preview Strip -->
+    <div class="court-preview-strip" aria-live="polite">
+      <div class="court-preview-main-row">
+        <div class="court-preview-id">
+          <span class="court-preview-monogram" id="courtPreviewMonogram" aria-hidden="true">
+            <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          </span>
+          <div class="court-preview-meta">
+            <span class="court-preview-eyebrow">Live Preview</span>
+            <span class="court-preview-name is-placeholder" id="courtPreviewName">Court name will appear here…</span>
+          </div>
+        </div>
+        <div class="court-preview-tags">
+          <span class="court-preview-code is-placeholder" id="courtPreviewCode">CODE</span>
+          <span class="court-preview-status is-active" id="courtPreviewStatus">
+            <span class="court-preview-dot" aria-hidden="true"></span>
+            <span>Active</span>
+          </span>
+        </div>
+      </div>
+      <div class="court-preview-dual-row hidden" id="courtPreviewDualRow">
+        <span class="court-preview-connector" aria-hidden="true">↳</span>
+        <span class="court-preview-jur-label">Crim</span>
+        <span class="court-preview-code is-crim is-placeholder" id="courtPreviewCrimCode">CODE</span>
+        <span class="court-preview-name is-placeholder" id="courtPreviewCrimName">Criminal jurisdiction title…</span>
+      </div>
+    </div>
+
       <!-- Zone 1: Core Identity -->
       <div class="court-modal-field">
         <label for="courtInput" class="court-modal-label">
@@ -184,7 +205,10 @@ window.__casebook_tabs["courts"] = /*html*/ `
 
       <div class="court-modal-grid-2">
         <div class="court-modal-field">
-          <label for="courtShortCodeInput" class="court-modal-label">Short Code / Acronym</label>
+          <div class="court-modal-label-row">
+            <label for="courtShortCodeInput" class="court-modal-label">Short Code / Acronym</label>
+            <span class="court-input-auto-tag" id="courtShortCodeAutoTag">Auto</span>
+          </div>
           <div class="search-field-box">
             <span class="search-field-prefix-icon" aria-hidden="true">
               <svg class="lucide lucide-hash" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
@@ -196,7 +220,6 @@ window.__casebook_tabs["courts"] = /*html*/ `
               aria-describedby="courtShortCodeHint"
               autocomplete="off"
             />
-            <span class="court-input-auto-tag" id="courtShortCodeAutoTag">Auto</span>
           </div>
           <span class="court-field-hint" id="courtShortCodeHint">Auto-detected for badges &amp; calendar tags</span>
         </div>
@@ -286,14 +309,14 @@ window.__casebook_tabs["courts"] = /*html*/ `
 
       <!-- Zone 3: Progressive Disclosure (Dual Jurisdiction & Optional Details) -->
       <div class="court-modal-dual-box">
-        <label class="court-checkbox-label" for="courtDualJurisdictionToggle">
-          <input type="checkbox" id="courtDualJurisdictionToggle" class="court-checkbox-input" />
-          <span class="court-checkbox-custom" aria-hidden="true">
-            <svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </span>
+        <label class="court-toggle-card" id="courtDualToggleCard" for="courtDualJurisdictionToggle">
           <span class="court-checkbox-text">
             <span class="court-checkbox-title">Dual Jurisdiction Court</span>
             <span class="court-checkbox-desc">Enable if this court also presides under a separate criminal magistrate title.</span>
+          </span>
+          <span class="court-switch">
+            <input type="checkbox" id="courtDualJurisdictionToggle" class="court-checkbox-input" />
+            <span class="court-switch-track" aria-hidden="true"><span class="court-switch-knob"></span></span>
           </span>
         </label>
 
@@ -359,20 +382,16 @@ window.__casebook_tabs["courts"] = /*html*/ `
         </button>
 
         <div id="courtOptionalFieldsWrap" class="court-accordion-body hidden">
-          <div class="court-modal-grid-2">
+          <div class="court-modal-grid-detail">
             <div class="court-modal-field">
               <label for="courtRemarksInput" class="court-modal-label">Remarks <span class="court-modal-opt-label">(Optional)</span></label>
-              <div class="search-field-box">
-                <span class="search-field-prefix-icon" aria-hidden="true">
-                  <svg class="lucide lucide-message-square" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </span>
-                <input
-                  type="text"
-                  id="courtRemarksInput"
-                  placeholder="e.g. Vacant Presiding Officer"
-                  autocomplete="off"
-                />
-              </div>
+              <textarea
+                id="courtRemarksInput"
+                class="court-modal-textarea"
+                rows="2"
+                placeholder="e.g. Vacant Presiding Officer or internal notes…"
+                autocomplete="off"
+              ></textarea>
             </div>
 
             <div class="court-modal-field">
@@ -390,10 +409,17 @@ window.__casebook_tabs["courts"] = /*html*/ `
                   autocomplete="off"
                 />
               </div>
-              <span class="court-field-hint">Controls directory listing order (0 = end)</span>
+              <span class="court-field-hint">Lower shows first (0 = end)</span>
             </div>
           </div>
         </div>
+      </div>
+
+      <div id="editCourtWarningNotice" class="court-modal-notice hidden" role="note">
+        <svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span id="editCourtNoticeText">
+          Renaming will automatically update all associated case filings across all tables.
+        </span>
       </div>
 
       <div id="addCourtErrorMsg" class="court-modal-error hidden"></div>
@@ -408,235 +434,12 @@ window.__casebook_tabs["courts"] = /*html*/ `
           id="saveCourtBtn"
           class="court-btn-primary"
         >
-          <svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-          <span>Add Court</span>
+          <span id="saveCourtBtnIcon" aria-hidden="true">
+            <svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </span>
+          <span id="saveCourtBtnText">Add Court</span>
         </button>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= EDIT COURT MODAL ================= -->
-<div
-  id="editCourtModal"
-  class="court-modal-overlay hidden"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="editCourtModalTitle"
->
-  <div class="court-modal-card">
-    <div class="court-modal-header">
-      <div class="court-modal-header-info">
-        <div class="court-modal-icon">
-          <svg class="lucide lucide-pencil" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-        </div>
-        <div>
-          <h3 id="editCourtModalTitle">Edit Court Name</h3>
-          <p id="editCourtModalSubtitle" class="court-modal-subtitle">
-            Rename this judicial forum and sync all associated case filings.
-          </p>
-        </div>
-      </div>
-      <button
-        type="button"
-        id="closeEditCourtModalBtn"
-        class="court-modal-close-btn"
-        aria-label="Close dialog"
-        onclick="closeEditCourtModal()"
-      >
-        <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="court-modal-body">
-      <input type="hidden" id="editCourtOriginalName" value="" />
-      
-      <!-- 1. Court Name (Required) -->
-      <div class="court-modal-field">
-        <label for="editCourtNameInput" class="court-modal-label">
-          Court / Judicial Forum Name
-          <span class="required-star" aria-hidden="true">*</span>
-          <span class="sr-only">(required)</span>
-        </label>
-        <div class="court-input-action-row">
-          <div class="search-field-box">
-            <span class="search-field-prefix-icon" aria-hidden="true">
-              <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-            </span>
-            <input
-              type="text"
-              id="editCourtNameInput"
-              placeholder="Enter updated court name..."
-              autocomplete="off"
-              required
-              aria-required="true"
-            />
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Two-Column Row: Short Code & Cadre / Forum -->
-      <div class="court-modal-grid-2">
-        <div class="court-modal-field">
-          <label for="editCourtShortCodeInput" class="court-modal-label">Short Code / Acronym</label>
-          <div class="search-field-box">
-            <span class="search-field-prefix-icon" aria-hidden="true">
-              <svg class="lucide lucide-hash" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
-            </span>
-            <input
-              type="text"
-              id="editCourtShortCodeInput"
-              placeholder="e.g. ACJM-5, ADJ-01"
-              aria-describedby="editCourtShortCodeHint"
-              autocomplete="off"
-            />
-          </div>
-          <span class="court-field-hint" id="editCourtShortCodeHint">Used on compact badges &amp; calendar tags</span>
-        </div>
-
-        <div class="court-modal-field">
-          <label for="editCourtCadreSelect" class="court-modal-label">Cadre / Forum</label>
-          <div class="custom-dropdown" id="editCourtCadreDropdown">
-            <select id="editCourtCadreSelect" class="sr-only" aria-describedby="editCourtCadreHint" tabindex="-1" aria-hidden="true">
-              <option value="District Judge">District Judge</option>
-              <option value="ADJ / Sessions">ADJ / Sessions</option>
-              <option value="Senior Division">Senior Division</option>
-              <option value="Senior Division / FTC">Senior Division / FTC</option>
-              <option value="Junior Division">Junior Division</option>
-              <option value="Junior Division / FTC">Junior Division / FTC</option>
-              <option value="Family Court">Family Court</option>
-              <option value="Commercial Court">Commercial Court</option>
-              <option value="Special Courts (POCSO / NDPS / CBI)">Special Courts (POCSO / NDPS / CBI)</option>
-              <option value="Motor Accident Claims Tribunal (MACT)">MACT Tribunal</option>
-              <option value="Revenue / Collectorate">Revenue / Collectorate</option>
-              <option value="High Court">High Court</option>
-              <option value="General" selected>General</option>
-            </select>
-            <button type="button" class="custom-dropdown-trigger dropdown-trigger" id="editCourtCadreTrigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="custom-dropdown-label dropdown-label" id="editCourtCadreLabel">General</span>
-              <svg class="lucide lucide-chevron-down custom-dropdown-chevron dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="custom-dropdown-menu dropdown-menu opacity-0 invisible scale-95" id="editCourtCadreMenu">
-              <ul class="custom-dropdown-list options-list custom-scrollbar" id="editCourtCadreList" role="listbox"></ul>
-            </div>
-          </div>
-          <span class="court-field-hint" id="editCourtCadreHint">Forum grouping for cause list filtering</span>
-        </div>
-      </div>
-
-      <!-- 2b. Status & Remarks -->
-      <div class="court-modal-grid-2">
-        <div class="court-modal-field">
-          <label for="editCourtStatusSelect" class="court-modal-label">Court Status</label>
-          <div class="custom-dropdown" id="editCourtStatusDropdown">
-            <select id="editCourtStatusSelect" class="sr-only" tabindex="-1" aria-hidden="true">
-              <option value="ACTIVE">Active</option>
-              <option value="VACANT">Vacant</option>
-            </select>
-            <button type="button" class="custom-dropdown-trigger dropdown-trigger" id="editCourtStatusTrigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="custom-dropdown-label dropdown-label" id="editCourtStatusLabel">Active</span>
-              <svg class="lucide lucide-chevron-down custom-dropdown-chevron dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="custom-dropdown-menu dropdown-menu opacity-0 invisible scale-95" id="editCourtStatusMenu">
-              <ul class="custom-dropdown-list options-list custom-scrollbar" id="editCourtStatusList" role="listbox"></ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="court-modal-field">
-          <label for="editCourtRemarksInput" class="court-modal-label">Remarks <span class="court-modal-opt-label">(Optional)</span></label>
-          <div class="search-field-box">
-            <span class="search-field-prefix-icon" aria-hidden="true">
-              <svg class="lucide lucide-message-square" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </span>
-            <input
-              type="text"
-              id="editCourtRemarksInput"
-              placeholder="e.g. Vacant Presiding Officer"
-              autocomplete="off"
-            />
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Dual Jurisdiction Section (Progressive Disclosure) -->
-      <div class="court-modal-dual-box">
-        <label class="court-checkbox-label" for="editCourtDualJurisdictionToggle">
-          <input type="checkbox" id="editCourtDualJurisdictionToggle" class="court-checkbox-input" />
-          <span class="court-checkbox-custom" aria-hidden="true">
-            <svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </span>
-          <span class="court-checkbox-text">
-            <span class="court-checkbox-title">Dual Jurisdiction Court</span>
-            <span class="court-checkbox-desc">Enable if this court also presides under a separate criminal magistrate title.</span>
-          </span>
-        </label>
-
-        <div id="editCourtCriminalTitleFieldWrap" class="court-modal-field court-dual-expand hidden">
-          <div class="court-modal-grid-2">
-            <div class="court-modal-field">
-              <label for="editCourtCriminalTitleInput" class="court-modal-label">
-                Criminal Jurisdiction Title
-                <span class="court-modal-opt-label">(Optional)</span>
-              </label>
-              <div class="search-field-box">
-                <span class="search-field-prefix-icon" aria-hidden="true">
-                  <svg class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-                </span>
-                <input
-                  type="text"
-                  id="editCourtCriminalTitleInput"
-                  placeholder="e.g. AJM-1st / Addl. Judicial Magistrate 1st"
-                  aria-describedby="editCourtCrimTitleHint"
-                  autocomplete="off"
-                />
-              </div>
-              <span class="court-field-hint" id="editCourtCrimTitleHint">Specifies magistrate designation for criminal cases &amp; cause lists</span>
-            </div>
-
-            <div class="court-modal-field">
-              <label for="editCourtCriminalShortCodeInput" class="court-modal-label">
-                Criminal Short Code
-                <span class="court-modal-opt-label">(Optional)</span>
-              </label>
-              <div class="search-field-box">
-                <span class="search-field-prefix-icon" aria-hidden="true">
-                  <svg class="lucide lucide-hash" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
-                </span>
-                <input
-                  type="text"
-                  id="editCourtCriminalShortCodeInput"
-                  placeholder="e.g. AJM-1st, ACJM-1"
-                  autocomplete="off"
-                />
-              </div>
-              <span class="court-field-hint">Used on criminal badges &amp; dropdowns</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="editCourtWarningNotice" class="court-modal-notice" role="note">
-        <svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-        <span id="editCourtNoticeText">
-          Renaming will automatically update all associated case filings across all tables.
-        </span>
-      </div>
-
-      <div id="editCourtErrorMsg" class="court-modal-error hidden"></div>
-    </div>
-
-    <div class="court-modal-footer">
-      <button type="button" class="court-btn-cancel" onclick="closeEditCourtModal()">Cancel</button>
-      <button
-        type="button"
-        id="saveEditCourtBtn"
-        class="court-btn-primary"
-        onclick="confirmSaveEditedCourt()"
-      >
-        <svg class="lucide lucide-save" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        <span id="saveEditCourtBtnText">Save Changes</span>
-      </button>
     </div>
   </div>
 </div>
@@ -956,6 +759,47 @@ function getEnrichedCourtRecord(courtName) {
   };
 }
 
+function isCriminalJurisdictionCase(c) {
+  if (!c || typeof c !== 'object') return false;
+  const rawType = String(c.caseType || c.case_type || '').toLowerCase().trim();
+  if (rawType) {
+    return ['state', 'criminal', 'misc_criminal', 'misccriminal', 'complaint'].includes(rawType);
+  }
+  return Boolean((c.criminalCaseNumber || c.criminalCourtName) && !c.caseNo && !c.courtName);
+}
+
+function renderCourtActionButtons(court, count) {
+  return `
+    ${count > 0 ? `
+    <button type="button" 
+            class="zen-icon-btn view-court-cases view-cases-btn" 
+            data-court="${escapeHtml(court)}" 
+            title="View Cases" 
+            aria-label="View Cases">
+      <svg class="lucide lucide-external-link" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    </button>
+    ` : ''}
+
+    <button type="button" 
+            class="zen-icon-btn edit-court edit-btn" 
+            data-court="${escapeHtml(court)}" 
+            data-count="${count}" 
+            title="Edit Court" 
+            aria-label="Edit Court">
+      <svg class="lucide lucide-pencil" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+    </button>
+
+    <button type="button" 
+            class="zen-icon-btn delete-court delete-btn zen-btn-danger" 
+            data-court="${escapeHtml(court)}" 
+            data-count="${count}" 
+            title="Delete Court" 
+            aria-label="Delete Court">
+      <svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+    </button>
+  `;
+}
+
 function renderCourtsTable(filterQuery = "") {
   // Ensure DOM is bound if not already
   bindCourtsTabEvents();
@@ -1037,7 +881,7 @@ function renderCourtsTable(filterQuery = "") {
 
   // =========================================================
   // Build Zen Minimalist Rows
-  // Crisp single-row on desktop, organized compact card on mobile
+  // Crisp single-row on desktop, dual sub-rows for dual courts
   // =========================================================
   let rowsHTML = "";
   pagedCourts.forEach((court, pIndex) => {
@@ -1047,6 +891,129 @@ function renderCourtsTable(filterQuery = "") {
     const count = casesInCourt.length;
     const hasDualName = rec.civil_title && rec.criminal_title && rec.civil_title.trim().toLowerCase() !== rec.criminal_title.trim().toLowerCase();
     const isVacant = (rec.status || 'ACTIVE').toUpperCase() === 'VACANT';
+
+    if (hasDualName) {
+      const civilCasesCount = casesInCourt.filter((c) => !isCriminalJurisdictionCase(c)).length;
+      const criminalCasesCount = casesInCourt.filter((c) => isCriminalJurisdictionCase(c)).length;
+      const crimCode = rec.criminal_short_code || rec.short_code || '';
+
+      rowsHTML += `
+        <div class="zen-court-row zen-court-row-dual" id="court-row-${actualIndex}" data-court="${escapeHtml(court)}">
+          <!-- Sub-row 1: Civil Jurisdiction -->
+          <div class="zen-court-subrow zen-court-subrow-civil">
+            <div class="zen-col zen-col-idx">
+              <span class="zen-idx-badge" title="Serial Number">#${String(actualIndex + 1).padStart(2, '0')}</span>
+            </div>
+
+            <div class="zen-col zen-col-main">
+              <div class="zen-court-name-line" onclick="if (window.innerWidth <= 768) toggleCourtRow(${actualIndex})">
+                <span class="zen-court-title-group">
+                  <span class="zen-jurisdiction-pill is-civil">Civil</span>
+                  <span class="court-card-title zen-court-name" title="${escapeHtml(rec.civil_title || court)}">${escapeHtml(rec.civil_title || court)}</span>
+                </span>
+                ${isVacant ? `
+                <span class="zen-status-vacant" title="Presiding Officer Vacant">
+                  <svg class="lucide lucide-alert-circle" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                  <span>Vacant</span>
+                </span>
+                ` : ''}
+                <button type="button" class="zen-expand-toggle zen-mobile-only" aria-expanded="false" aria-label="Toggle court details" onclick="event.stopPropagation(); toggleCourtRow(${actualIndex})">
+                  <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <div class="zen-court-subinfo">
+                <span class="zen-cadre-tag" title="Cadre / Forum">
+                  <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+                  <span>${escapeHtml(rec.cadre || 'General')}</span>
+                </span>
+                ${rec.remarks ? `
+                <span class="zen-meta-dot zen-desktop-only">•</span>
+                <span class="zen-remarks-tag" title="Remarks">
+                  <svg class="lucide lucide-message-square" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>${escapeHtml(rec.remarks)}</span>
+                </span>
+                ` : ''}
+                ${rec.short_code ? `
+                <span class="zen-code-detail zen-mobile-only" title="Civil Short Code: ${escapeHtml(rec.short_code)}">
+                  <svg class="lucide lucide-hash" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
+                  <span>Code: ${escapeHtml(rec.short_code)}</span>
+                </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="zen-col zen-col-code zen-desktop-only">
+              ${rec.short_code ? `
+                <span class="zen-code-chip" title="Civil Short Code: ${escapeHtml(rec.short_code)}">${escapeHtml(rec.short_code)}</span>
+              ` : `
+                <span class="zen-empty-dash" title="No short code">—</span>
+              `}
+            </div>
+
+            <div class="zen-col zen-col-cases">
+              <button type="button" 
+                      class="court-tag tag-cases court-card-cases-badge zen-cases-badge ${civilCasesCount > 0 ? 'has-cases view-court-cases' : 'zero-cases'}" 
+                      data-court="${escapeHtml(court)}" 
+                      data-jurisdiction="civil"
+                      title="${civilCasesCount > 0 ? 'Click to view civil cases' : 'No civil cases assigned'}">
+                <svg class="lucide lucide-briefcase" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span class="cases-text">${civilCasesCount} Civil Case${civilCasesCount === 1 ? '' : 's'}</span>
+              </button>
+            </div>
+
+            <div class="zen-col zen-col-actions action-buttons">
+              ${renderCourtActionButtons(court, count)}
+            </div>
+          </div>
+
+          <!-- Sub-row 2: Criminal Jurisdiction -->
+          <div class="zen-court-subrow zen-court-subrow-criminal">
+            <div class="zen-col zen-col-idx">
+              <span class="zen-subrow-connector" aria-hidden="true">↳</span>
+            </div>
+
+            <div class="zen-col zen-col-main">
+              <div class="zen-court-name-line">
+                <span class="zen-court-title-group">
+                  <span class="zen-jurisdiction-pill is-criminal">Criminal</span>
+                  <span class="court-card-title zen-court-name zen-court-name-secondary" title="${escapeHtml(rec.criminal_title)}">${escapeHtml(rec.criminal_title)}</span>
+                </span>
+              </div>
+              ${crimCode ? `
+              <div class="zen-court-subinfo">
+                <span class="zen-code-detail zen-mobile-only" title="Criminal Short Code: ${escapeHtml(crimCode)}">
+                  <svg class="lucide lucide-hash" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
+                  <span>Code: ${escapeHtml(crimCode)}</span>
+                </span>
+              </div>
+              ` : ''}
+            </div>
+
+            <div class="zen-col zen-col-code zen-desktop-only">
+              ${crimCode ? `
+                <span class="zen-code-chip is-criminal" title="Criminal Short Code: ${escapeHtml(crimCode)}">${escapeHtml(crimCode)}</span>
+              ` : `
+                <span class="zen-empty-dash" title="No short code">—</span>
+              `}
+            </div>
+
+            <div class="zen-col zen-col-cases">
+              <button type="button" 
+                      class="court-tag tag-cases court-card-cases-badge zen-cases-badge ${criminalCasesCount > 0 ? 'has-cases view-court-cases' : 'zero-cases'}" 
+                      data-court="${escapeHtml(court)}" 
+                      data-jurisdiction="criminal"
+                      title="${criminalCasesCount > 0 ? 'Click to view criminal cases' : 'No criminal cases assigned'}">
+                <svg class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                <span class="cases-text">${criminalCasesCount} Criminal Case${criminalCasesCount === 1 ? '' : 's'}</span>
+              </button>
+            </div>
+
+            <div class="zen-col zen-col-actions zen-desktop-only" aria-hidden="true"></div>
+          </div>
+        </div>
+      `;
+      return;
+    }
 
     rowsHTML += `
       <div class="zen-court-row" id="court-row-${actualIndex}" data-court="${escapeHtml(court)}">
@@ -1074,13 +1041,6 @@ function renderCourtsTable(filterQuery = "") {
               <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
               <span>${escapeHtml(rec.cadre || 'General')}</span>
             </span>
-            ${hasDualName ? `
-            <span class="zen-meta-dot zen-desktop-only">•</span>
-            <span class="zen-criminal-tag" title="Criminal Jurisdiction Title">
-              <svg class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-              <span class="criminal-val">Crim: ${rec.criminal_short_code ? `[${escapeHtml(rec.criminal_short_code)}] ` : ''}${escapeHtml(rec.criminal_title)}</span>
-            </span>
-            ` : ''}
             ${rec.remarks ? `
             <span class="zen-meta-dot zen-desktop-only">•</span>
             <span class="zen-remarks-tag" title="Remarks">
@@ -1119,33 +1079,7 @@ function renderCourtsTable(filterQuery = "") {
 
         <!-- Col 5: Actions (View, Edit, Delete) -->
         <div class="zen-col zen-col-actions action-buttons">
-          ${count > 0 ? `
-          <button type="button" 
-                  class="zen-icon-btn view-court-cases view-cases-btn" 
-                  data-court="${escapeHtml(court)}" 
-                  title="View Cases" 
-                  aria-label="View Cases">
-            <svg class="lucide lucide-external-link" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-          </button>
-          ` : ''}
-
-          <button type="button" 
-                  class="zen-icon-btn edit-court edit-btn" 
-                  data-court="${escapeHtml(court)}" 
-                  data-count="${count}" 
-                  title="Edit Court" 
-                  aria-label="Edit Court">
-            <svg class="lucide lucide-pencil" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-          </button>
-
-          <button type="button" 
-                  class="zen-icon-btn delete-court delete-btn zen-btn-danger" 
-                  data-court="${escapeHtml(court)}" 
-                  data-count="${count}" 
-                  title="Delete Court" 
-                  aria-label="Delete Court">
-            <svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-          </button>
+          ${renderCourtActionButtons(court, count)}
         </div>
       </div>
     `;
@@ -1218,7 +1152,8 @@ function renderCourtsTable(filterQuery = "") {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const courtName = btn.getAttribute("data-court");
-      openCourtCasesModal(courtName);
+      const jurisdiction = btn.getAttribute("data-jurisdiction") || "";
+      openCourtCasesModal(courtName, jurisdiction);
     });
   });
 
@@ -1318,7 +1253,7 @@ function autoDetectCadre(name) {
   return 'General';
 }
 
-function openCourtCasesModal(courtName) {
+function openCourtCasesModal(courtName, jurisdiction = "") {
   const modal = document.getElementById("courtCasesModal");
   const subtitle = document.getElementById("courtCasesModalSubtitle");
   const listBox = document.getElementById("courtCasesListBox");
@@ -1326,10 +1261,23 @@ function openCourtCasesModal(courtName) {
   if (!modal || !listBox) return;
 
   const rec = getEnrichedCourtRecord(courtName);
-  const casesInCourt = getCourtsAllCaseRecords().filter((c) => doesCaseMatchCourtRecord(c, courtName, rec));
+  const allMatchedCases = getCourtsAllCaseRecords().filter((c) => doesCaseMatchCourtRecord(c, courtName, rec));
+  const normJur = String(jurisdiction || "").toLowerCase().trim();
+  const casesInCourt = normJur === "civil"
+    ? allMatchedCases.filter((c) => !isCriminalJurisdictionCase(c))
+    : normJur === "criminal"
+      ? allMatchedCases.filter((c) => isCriminalJurisdictionCase(c))
+      : allMatchedCases;
+
+  const displayCourtTitle = normJur === "civil"
+    ? (rec.civil_title || courtName || "Court")
+    : normJur === "criminal"
+      ? (rec.criminal_title || courtName || "Court")
+      : (courtName || "Court");
+  const jurLabel = normJur === "civil" ? "Civil Case" : normJur === "criminal" ? "Criminal Case" : "Case";
 
   if (subtitle) {
-    subtitle.textContent = `${courtName || "Court"} • ${casesInCourt.length} Case${casesInCourt.length === 1 ? "" : "s"}`;
+    subtitle.textContent = `${displayCourtTitle} • ${casesInCourt.length} ${jurLabel}${casesInCourt.length === 1 ? "" : "s"}`;
   }
 
   if (casesInCourt.length === 0) {
@@ -1422,6 +1370,42 @@ function updateAddCourtPreview() {
     const labelSpan = prevStatus.querySelector("span:last-child");
     if (labelSpan) labelSpan.textContent = isVacant ? "Vacant" : "Active";
   }
+
+  const prevMonogram = document.getElementById("courtPreviewMonogram");
+  if (prevMonogram) {
+    const source = rawCode || rawName;
+    if (!source) {
+      prevMonogram.innerHTML = `<svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`;
+    } else {
+      const letters = rawCode
+        ? rawCode.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)
+        : rawName.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("");
+      prevMonogram.textContent = (letters || "CT").toUpperCase();
+    }
+  }
+
+  const dualToggle = document.getElementById("courtDualJurisdictionToggle");
+  const dualCard = document.getElementById("courtDualToggleCard");
+  if (dualCard) dualCard.classList.toggle("is-on", Boolean(dualToggle?.checked));
+  const dualRow = document.getElementById("courtPreviewDualRow");
+  const crimNameEl = document.getElementById("courtPreviewCrimName");
+  const crimCodeEl = document.getElementById("courtPreviewCrimCode");
+  const rawCrimName = (document.getElementById("courtCriminalTitleInput")?.value || "").trim();
+  const rawCrimCode = (document.getElementById("courtCriminalShortCodeInput")?.value || "").trim();
+
+  if (dualRow) {
+    const showDual = Boolean(dualToggle?.checked);
+    dualRow.classList.toggle("hidden", !showDual);
+    if (crimNameEl) {
+      crimNameEl.textContent = rawCrimName || "Criminal jurisdiction title…";
+      crimNameEl.classList.toggle("is-placeholder", !rawCrimName);
+    }
+    if (crimCodeEl) {
+      const effectiveCode = rawCrimCode || rawCode;
+      crimCodeEl.textContent = effectiveCode ? effectiveCode.toUpperCase() : "CODE";
+      crimCodeEl.classList.toggle("is-placeholder", !effectiveCode);
+    }
+  }
 }
 
 function syncAddCourtStatusSegmented(statusVal = "ACTIVE") {
@@ -1446,9 +1430,53 @@ function toggleAddCourtOptionalAccordion(forceOpen) {
   btn.classList.toggle("is-open", shouldOpen);
 }
 
+function setCourtModalMode(mode = "add", count = 0) {
+  const isEdit = mode === "edit";
+  const modeEl = document.getElementById("courtModalMode");
+  const titleEl = document.getElementById("addCourtModalTitle");
+  const subEl = document.getElementById("addCourtModalSubtitle");
+  const iconEl = document.getElementById("addCourtModalIcon");
+  const saveIconEl = document.getElementById("saveCourtBtnIcon");
+  const saveTextEl = document.getElementById("saveCourtBtnText");
+  const noticeBox = document.getElementById("editCourtWarningNotice");
+  const noticeText = document.getElementById("editCourtNoticeText");
+
+  if (modeEl) modeEl.value = isEdit ? "edit" : "add";
+  if (titleEl) titleEl.textContent = isEdit ? "Edit Court" : "Add New Court";
+  if (subEl) {
+    subEl.textContent = isEdit
+      ? "Update judicial forum details and sync associated case filings."
+      : "Configure judicial forum, short code & jurisdiction";
+  }
+  if (iconEl) {
+    iconEl.innerHTML = isEdit
+      ? '<svg class="lucide lucide-pencil" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>'
+      : '<svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>';
+  }
+  if (saveIconEl) {
+    saveIconEl.innerHTML = isEdit
+      ? '<svg class="lucide lucide-save" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'
+      : '<svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
+  }
+  if (saveTextEl) saveTextEl.textContent = isEdit ? "Save Changes" : "Add Court";
+  if (noticeBox) {
+    noticeBox.classList.toggle("hidden", !isEdit);
+    if (isEdit && noticeText) {
+      if (count > 0) {
+        noticeText.innerHTML = `<strong>${count} active case(s)</strong> currently assigned to this court will be automatically updated across all tables and filings.`;
+      } else {
+        noticeText.textContent = "This court currently has no active cases assigned. Renaming will update the court directory.";
+      }
+    }
+  }
+}
+
 function openAddCourtModal() {
   const modal = document.getElementById("addCourtModal");
   if (!modal) return;
+  setCourtModalMode("add", 0);
+  const origInput = document.getElementById("editCourtOriginalName");
+  if (origInput) origInput.value = "";
   modal.classList.remove("hidden");
 
   const input = document.getElementById("courtInput");
@@ -1483,6 +1511,9 @@ function openAddCourtModal() {
   if (crimInput) crimInput.value = "";
   if (crimCodeInput) crimCodeInput.value = "";
   const dualToggle = document.getElementById("courtDualJurisdictionToggle");
+  const dualCard = document.getElementById("courtDualToggleCard");
+  if (dualToggle) dualToggle.checked = false;
+  if (dualCard) dualCard.classList.remove("is-on");
   const crimWrap = document.getElementById("courtCriminalTitleFieldWrap");
   if (dualToggle) dualToggle.checked = false;
   if (crimWrap) crimWrap.classList.add("hidden");
@@ -1494,6 +1525,7 @@ function openAddCourtModal() {
     dualToggle.addEventListener("change", () => {
       const wrap = document.getElementById("courtCriminalTitleFieldWrap");
       const cInput = document.getElementById("courtCriminalTitleInput");
+      const cCodeInput = document.getElementById("courtCriminalShortCodeInput");
       if (wrap) {
         if (dualToggle.checked) {
           wrap.classList.remove("hidden");
@@ -1501,10 +1533,19 @@ function openAddCourtModal() {
         } else {
           wrap.classList.add("hidden");
           if (cInput) cInput.value = "";
+          if (cCodeInput) cCodeInput.value = "";
         }
       }
+      updateAddCourtPreview();
     });
   }
+
+  [crimInput, crimCodeInput].forEach((el) => {
+    if (el && !el.dataset.previewBound) {
+      el.dataset.previewBound = "true";
+      el.addEventListener("input", () => updateAddCourtPreview());
+    }
+  });
 
   // Wire up segmented status buttons
   document.querySelectorAll("#addCourtModal [data-court-status-btn]").forEach((btn) => {
@@ -1562,6 +1603,19 @@ function openAddCourtModal() {
     });
   }
 
+  const modalCard = modal.querySelector(".court-add-modal-card");
+  const modalBody = modal.querySelector(".court-modal-body");
+  if (modalBody) {
+    modalBody.scrollTop = 0;
+    if (modalCard) modalCard.classList.remove("is-scrolled");
+    if (!modalBody.dataset.scrollShadowBound) {
+      modalBody.dataset.scrollShadowBound = "true";
+      modalBody.addEventListener("scroll", () => {
+        if (modalCard) modalCard.classList.toggle("is-scrolled", modalBody.scrollTop > 4);
+      }, { passive: true });
+    }
+  }
+
   updateAddCourtPreview();
 
   if (input) {
@@ -1601,11 +1655,26 @@ function closeAddCourtModal() {
   const sortOrderInput = document.getElementById("courtSortOrderInput");
   if (sortOrderInput) sortOrderInput.value = "";
   const dualToggle = document.getElementById("courtDualJurisdictionToggle");
+  const dualCard = document.getElementById("courtDualToggleCard");
   if (dualToggle) dualToggle.checked = false;
+  if (dualCard) dualCard.classList.remove("is-on");
   const crimWrap = document.getElementById("courtCriminalTitleFieldWrap");
   if (crimWrap) crimWrap.classList.add("hidden");
   const err = document.getElementById("addCourtErrorMsg");
   if (err) err.classList.add("hidden");
+  const modalCard = modal.querySelector(".court-add-modal-card");
+  const modalBody = modal.querySelector(".court-modal-body");
+  if (modalBody) {
+    modalBody.scrollTop = 0;
+    if (modalCard) modalCard.classList.remove("is-scrolled");
+    if (!modalBody.dataset.scrollShadowBound) {
+      modalBody.dataset.scrollShadowBound = "true";
+      modalBody.addEventListener("scroll", () => {
+        if (modalCard) modalCard.classList.toggle("is-scrolled", modalBody.scrollTop > 4);
+      }, { passive: true });
+    }
+  }
+
   updateAddCourtPreview();
 }
 window.closeAddCourtModal = closeAddCourtModal;
@@ -1617,7 +1686,10 @@ function bindCourtsTabEvents() {
   if (saveBtn && !saveBtn.dataset.bound) {
     saveBtn.dataset.bound = "true";
     saveBtn.addEventListener("click", () => {
-      if (typeof handleAddCourtSubmit === "function") {
+      const mode = document.getElementById("courtModalMode")?.value || "add";
+      if (mode === "edit") {
+        confirmSaveEditedCourt();
+      } else if (typeof handleAddCourtSubmit === "function") {
         handleAddCourtSubmit();
       }
     });
@@ -1629,12 +1701,9 @@ function bindCourtsTabEvents() {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         const addM = document.getElementById("addCourtModal");
-        const editM = document.getElementById("editCourtModal");
         const delM = document.getElementById("deleteCourtModal");
         if (addM && !addM.classList.contains("hidden")) {
           closeAddCourtModal();
-        } else if (editM && !editM.classList.contains("hidden")) {
-          closeEditCourtModal();
         } else if (delM && !delM.classList.contains("hidden")) {
           closeDeleteCourtModal();
         } else {
@@ -1655,23 +1724,12 @@ function bindCourtsTabEvents() {
     courtInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        if (typeof handleAddCourtSubmit === "function") {
+        const mode = document.getElementById("courtModalMode")?.value || "add";
+        if (mode === "edit") {
+          confirmSaveEditedCourt();
+        } else if (typeof handleAddCourtSubmit === "function") {
           handleAddCourtSubmit();
         }
-      }
-    });
-  }
-
-  const editNameInput = document.getElementById("editCourtNameInput");
-  if (editNameInput && !editNameInput.dataset.bound) {
-    editNameInput.dataset.bound = "true";
-    editNameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        confirmSaveEditedCourt();
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        closeEditCourtModal();
       }
     });
   }
@@ -1791,13 +1849,11 @@ function syncCourtModalDropdowns(dropdownIds = []) {
 }
 
 function openEditCourtModal(courtName, count = 0) {
-  const modal = document.getElementById("editCourtModal");
+  const modal = document.getElementById("addCourtModal");
   const origInput = document.getElementById("editCourtOriginalName");
-  const nameInput = document.getElementById("editCourtNameInput");
-  const noticeText = document.getElementById("editCourtNoticeText");
-  const errorDiv = document.getElementById("editCourtErrorMsg");
-  const saveBtn = document.getElementById("saveEditCourtBtn");
-  const saveBtnText = document.getElementById("saveEditCourtBtnText");
+  const nameInput = document.getElementById("courtInput");
+  const errorDiv = document.getElementById("addCourtErrorMsg");
+  const saveBtn = document.getElementById("saveCourtBtn");
 
   if (!modal || !nameInput) {
     const newCourt = prompt(
@@ -1818,63 +1874,61 @@ function openEditCourtModal(courtName, count = 0) {
     return;
   }
 
+  // Ensure modal listeners (dual toggle, segmented status, scroll shadow, etc.) are bound
+  openAddCourtModal();
+  setCourtModalMode("edit", count);
+
   const rec = getEnrichedCourtRecord(courtName);
 
   if (origInput) origInput.value = courtName;
   nameInput.value = courtName;
 
-  const codeInput = document.getElementById("editCourtShortCodeInput");
-  const cadreSelect = document.getElementById("editCourtCadreSelect");
-  const statusSelect = document.getElementById("editCourtStatusSelect");
-  const remarksInput = document.getElementById("editCourtRemarksInput");
-  const crimInput = document.getElementById("editCourtCriminalTitleInput");
-  const crimCodeInput = document.getElementById("editCourtCriminalShortCodeInput");
+  const codeInput = document.getElementById("courtShortCodeInput");
+  const autoTag = document.getElementById("courtShortCodeAutoTag");
+  const cadreSelect = document.getElementById("courtCadreSelect");
+  const courtTypeSelect = document.getElementById("courtTypeSelect");
+  const statusSelect = document.getElementById("courtStatusSelect");
+  const remarksInput = document.getElementById("courtRemarksInput");
+  const sortOrderInput = document.getElementById("courtSortOrderInput");
+  const crimInput = document.getElementById("courtCriminalTitleInput");
+  const crimCodeInput = document.getElementById("courtCriminalShortCodeInput");
 
-  if (codeInput) codeInput.value = rec.short_code || "";
+  if (codeInput) {
+    codeInput.value = rec.short_code || "";
+    if (rec.short_code) {
+      codeInput.dataset.manual = "true";
+      if (autoTag) {
+        autoTag.textContent = "Manual";
+        autoTag.classList.add("is-manual");
+      }
+    }
+  }
   if (cadreSelect) cadreSelect.value = rec.cadre || "General";
-  if (statusSelect) statusSelect.value = (rec.status || "ACTIVE").toUpperCase() === "VACANT" ? "VACANT" : "ACTIVE";
+  if (courtTypeSelect) courtTypeSelect.value = rec.court_type || "District Court";
+  const normalizedStatus = (rec.status || "ACTIVE").toUpperCase() === "VACANT" ? "VACANT" : "ACTIVE";
+  if (statusSelect) statusSelect.value = normalizedStatus;
   if (remarksInput) remarksInput.value = rec.remarks || "";
-  syncCourtModalDropdowns(["editCourtCadreDropdown", "editCourtStatusDropdown"]);
-  const dualToggle = document.getElementById("editCourtDualJurisdictionToggle");
-  const crimWrap = document.getElementById("editCourtCriminalTitleFieldWrap");
+  if (sortOrderInput) sortOrderInput.value = rec.sort_order ? String(rec.sort_order) : "";
+
+  syncCourtModalDropdowns(["courtCadreDropdown", "courtTypeDropdown"]);
+  syncAddCourtStatusSegmented(normalizedStatus);
+  toggleAddCourtOptionalAccordion(Boolean((rec.remarks && rec.remarks.trim()) || (rec.sort_order && Number(rec.sort_order) > 0)));
+
+  const dualToggle = document.getElementById("courtDualJurisdictionToggle");
+  const crimWrap = document.getElementById("courtCriminalTitleFieldWrap");
   const hasDual = !!(rec.criminal_title && rec.criminal_title !== rec.civil_title) || !!rec.criminal_short_code;
   if (crimInput) crimInput.value = (rec.criminal_title && rec.criminal_title !== rec.civil_title) ? rec.criminal_title : "";
   if (crimCodeInput) crimCodeInput.value = rec.criminal_short_code || "";
   if (dualToggle) dualToggle.checked = hasDual;
   if (crimWrap) crimWrap.classList.toggle("hidden", !hasDual);
 
-  if (dualToggle && !dualToggle.dataset.bound) {
-    dualToggle.dataset.bound = "true";
-    dualToggle.addEventListener("change", () => {
-      const wrap = document.getElementById("editCourtCriminalTitleFieldWrap");
-      const cInput = document.getElementById("editCourtCriminalTitleInput");
-      if (wrap) {
-        if (dualToggle.checked) {
-          wrap.classList.remove("hidden");
-          setTimeout(() => cInput?.focus(), 50);
-        } else {
-          wrap.classList.add("hidden");
-          if (cInput) cInput.value = "";
-        }
-      }
-    });
-  }
   if (errorDiv) {
     errorDiv.textContent = "";
     errorDiv.classList.add("hidden");
   }
-  if (noticeText) {
-    if (count > 0) {
-      noticeText.innerHTML = `<strong>${count} active case(s)</strong> currently assigned to this court will be automatically updated across all tables and filings.`;
-    } else {
-      noticeText.textContent =
-        "This court currently has no active cases assigned. Renaming will update the court directory.";
-    }
-  }
   if (saveBtn) saveBtn.disabled = false;
-  if (saveBtnText) saveBtnText.textContent = "Save Changes";
+  updateAddCourtPreview();
 
-  modal.classList.remove("hidden");
   setTimeout(() => {
     nameInput.focus();
     nameInput.select();
@@ -1882,29 +1936,32 @@ function openEditCourtModal(courtName, count = 0) {
 }
 
 function closeEditCourtModal() {
-  const modal = document.getElementById("editCourtModal");
-  if (modal) modal.classList.add("hidden");
+  closeAddCourtModal();
 }
 
 async function confirmSaveEditedCourt() {
   const origInput = document.getElementById("editCourtOriginalName");
-  const nameInput = document.getElementById("editCourtNameInput");
-  const codeInput = document.getElementById("editCourtShortCodeInput");
-  const cadreSelect = document.getElementById("editCourtCadreSelect");
-  const statusSelect = document.getElementById("editCourtStatusSelect");
-  const remarksInput = document.getElementById("editCourtRemarksInput");
-  const crimInput = document.getElementById("editCourtCriminalTitleInput");
-  const crimCodeInput = document.getElementById("editCourtCriminalShortCodeInput");
-  const errorDiv = document.getElementById("editCourtErrorMsg");
-  const saveBtn = document.getElementById("saveEditCourtBtn");
-  const saveBtnText = document.getElementById("saveEditCourtBtnText");
+  const nameInput = document.getElementById("courtInput");
+  const codeInput = document.getElementById("courtShortCodeInput");
+  const cadreSelect = document.getElementById("courtCadreSelect");
+  const courtTypeSelect = document.getElementById("courtTypeSelect");
+  const statusSelect = document.getElementById("courtStatusSelect");
+  const remarksInput = document.getElementById("courtRemarksInput");
+  const sortOrderInput = document.getElementById("courtSortOrderInput");
+  const crimInput = document.getElementById("courtCriminalTitleInput");
+  const crimCodeInput = document.getElementById("courtCriminalShortCodeInput");
+  const errorDiv = document.getElementById("addCourtErrorMsg");
+  const saveBtn = document.getElementById("saveCourtBtn");
+  const saveBtnText = document.getElementById("saveCourtBtnText");
 
   const oldName = (origInput?.value || "").trim();
   const newName = (nameInput?.value || "").trim();
   const shortCode = (codeInput?.value || "").trim();
   const cadre = (cadreSelect?.value || "General").trim();
+  const courtType = (courtTypeSelect?.value || "District Court").trim();
   const status = (statusSelect?.value || "ACTIVE").trim().toUpperCase();
   const remarks = (remarksInput?.value || "").trim();
+  const sortOrder = parseInt(sortOrderInput?.value || "0", 10) || 0;
   const criminalTitle = (crimInput?.value || "").trim() || newName;
   const criminalShortCode = (crimCodeInput?.value || "").trim();
 
@@ -1920,6 +1977,8 @@ async function confirmSaveEditedCourt() {
     short_code: shortCode || newName.substring(0, 10).toUpperCase(),
     criminal_short_code: criminalShortCode,
     cadre: cadre,
+    court_type: courtType,
+    sort_order: sortOrder,
     civil_title: newName,
     criminal_title: criminalTitle,
     status: status,

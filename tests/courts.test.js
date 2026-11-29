@@ -53,10 +53,12 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
   it('opens and closes edit court modal', () => {
     window.openEditCourtModal('District Court, Saket', 2);
 
-    const modal = document.getElementById('editCourtModal');
+    const modal = document.getElementById('addCourtModal');
     expect(modal.classList.contains('hidden')).toBe(false);
+    expect(document.getElementById('addCourtModalTitle').textContent).toBe('Edit Court');
+    expect(document.getElementById('saveCourtBtnText').textContent).toBe('Save Changes');
     expect(document.getElementById('editCourtOriginalName').value).toBe('District Court, Saket');
-    expect(document.getElementById('editCourtNameInput').value).toBe('District Court, Saket');
+    expect(document.getElementById('courtInput').value).toBe('District Court, Saket');
 
     window.closeEditCourtModal();
     expect(modal.classList.contains('hidden')).toBe(true);
@@ -67,13 +69,13 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
     window.showToastNotification = vi.fn();
 
     window.openEditCourtModal('District Court, Saket', 2);
-    document.getElementById('editCourtNameInput').value = 'District Court, South Saket';
+    document.getElementById('courtInput').value = 'District Court, South Saket';
 
     await window.confirmSaveEditedCourt();
 
     expect(window.cascadeUpdateCourtName).toHaveBeenCalledWith('District Court, Saket', 'District Court, South Saket');
     expect(window.showToastNotification).toHaveBeenCalled();
-    expect(document.getElementById('editCourtModal').classList.contains('hidden')).toBe(true);
+    expect(document.getElementById('addCourtModal').classList.contains('hidden')).toBe(true);
   });
 
   it('opens delete court modal and executes delete', async () => {
@@ -202,11 +204,11 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
     ];
 
     window.openEditCourtModal('District and Sessions Judge, Lakhimpur Kheri', 1);
-    expect(document.getElementById('editCourtNameInput').value).toBe('District and Sessions Judge, Lakhimpur Kheri');
-    expect(document.getElementById('editCourtCadreSelect').value).toBe('District Judge');
+    expect(document.getElementById('courtInput').value).toBe('District and Sessions Judge, Lakhimpur Kheri');
+    expect(document.getElementById('courtCadreSelect').value).toBe('District Judge');
 
-    document.getElementById('editCourtStatusSelect').value = 'VACANT';
-    document.getElementById('editCourtRemarksInput').value = 'Temporarily vacant';
+    document.getElementById('courtStatusSelect').value = 'VACANT';
+    document.getElementById('courtRemarksInput').value = 'Temporarily vacant';
     await window.confirmSaveEditedCourt();
 
     expect(window.cascadeUpdateCourtName).not.toHaveBeenCalled();
@@ -376,8 +378,12 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
     ];
 
     window.renderCourtsTable();
-    expect(document.getElementById('courtsCardsGrid').innerHTML).toContain('2 Cases Assigned');
-    expect(document.getElementById('courtsCardsGrid').innerHTML).toContain('[AJM-1st]');
+    const gridHtml = document.getElementById('courtsCardsGrid').innerHTML;
+    expect(gridHtml).toContain('zen-court-row-dual');
+    expect(gridHtml).toContain('1 Civil Case');
+    expect(gridHtml).toContain('1 Criminal Case');
+    expect(gridHtml).toContain('ACJJD-1st');
+    expect(gridHtml).toContain('AJM-1st');
 
     window.openCourtCasesModal('Addl. Civil Judge Junior Division Court No. 1 / AJM 1st');
     const modalHtml = document.getElementById('courtCasesListBox').innerHTML;
@@ -385,5 +391,38 @@ describe('Courts Module Tests (components/tabs/courts/tab-courts.js)', () => {
     expect(modalHtml).toContain('Ram v. Shyam');
     expect(modalHtml).toContain('CR-20');
     expect(modalHtml).toContain('State vs Mohan');
+
+    window.openCourtCasesModal('Addl. Civil Judge Junior Division Court No. 1 / AJM 1st', 'civil');
+    const civilModalHtml = document.getElementById('courtCasesListBox').innerHTML;
+    expect(civilModalHtml).toContain('CV-10');
+    expect(civilModalHtml).not.toContain('CR-20');
+
+    window.openCourtCasesModal('Addl. Civil Judge Junior Division Court No. 1 / AJM 1st', 'criminal');
+    const criminalModalHtml = document.getElementById('courtCasesListBox').innerHTML;
+    expect(criminalModalHtml).toContain('CR-20');
+    expect(criminalModalHtml).not.toContain('CV-10');
+  });
+
+  it('updates live dual-jurisdiction preview row in Add Court modal', () => {
+    window.openAddCourtModal();
+
+    const dualToggle = document.getElementById('courtDualJurisdictionToggle');
+    const dualRow = document.getElementById('courtPreviewDualRow');
+    const crimTitleInput = document.getElementById('courtCriminalTitleInput');
+    const crimCodeInput = document.getElementById('courtCriminalShortCodeInput');
+
+    expect(dualRow.classList.contains('hidden')).toBe(true);
+
+    dualToggle.checked = true;
+    dualToggle.dispatchEvent(new Event('change'));
+    expect(dualRow.classList.contains('hidden')).toBe(false);
+
+    crimTitleInput.value = 'ACJM-1st Court';
+    crimTitleInput.dispatchEvent(new Event('input'));
+    crimCodeInput.value = 'ACJM-1';
+    crimCodeInput.dispatchEvent(new Event('input'));
+
+    expect(document.getElementById('courtPreviewCrimName').textContent).toBe('ACJM-1st Court');
+    expect(document.getElementById('courtPreviewCrimCode').textContent).toBe('ACJM-1');
   });
 });

@@ -283,6 +283,48 @@ describe('components/print/print-templates.js - Undated & Complete Cases Registe
     expect(groupRows.length).toBe(1);
     expect(groupRows[0].textContent).toContain('ACJM (2 Cases)');
   });
+
+  it('printAllCasesRegister resolves civil_title for civil cases and criminal_title for criminal/state cases', () => {
+    const printMock = vi.fn();
+    window.print = printMock;
+    window.courtsList = [
+      {
+        court_name: 'Add. Civil Judge Senior Division Court No.1/ACJM-1st',
+        civil_title: 'Add. Civil Judge Senior Division Court No. 1',
+        criminal_title: 'ACJM-1st / Addl. Chief Judicial Magistrate 1st'
+      }
+    ];
+
+    const sampleRecords = [
+      {
+        caseNo: '40/2026',
+        caseName: 'Ramesh vs Suresh',
+        caseType: 'civil',
+        courtName: 'Add. Civil Judge Senior Division Court No.1/ACJM-1st',
+        previousHearing: '2026-09-04',
+        hearingProcess: 'Evidence'
+      },
+      {
+        caseNo: '41/2026',
+        caseName: 'State vs Karan',
+        caseType: 'state',
+        courtName: 'Add. Civil Judge Senior Division Court No.1/ACJM-1st',
+        previousHearing: '2026-10-12',
+        hearingProcess: 'Appearance'
+      }
+    ];
+
+    window.printAllCasesRegister('court', { records: sampleRecords });
+
+    const dataRows = Array.from(document.querySelectorAll('#casesReportTableBody tr:not(.print-group-header)'));
+    expect(dataRows.length).toBe(2);
+    const civilRow = dataRows.find(r => r.textContent.includes('40/2026'));
+    const stateRow = dataRows.find(r => r.textContent.includes('41/2026'));
+    expect(civilRow.children[2].textContent.trim()).toBe('Add. Civil Judge Senior Division Court No. 1');
+    expect(stateRow.children[2].textContent.trim()).toBe('ACJM-1st / Addl. Chief Judicial Magistrate 1st');
+
+    delete window.courtsList;
+  });
 });
 
 describe('UI Print Buttons Integration (Undated Tab & All Cases Tab)', () => {

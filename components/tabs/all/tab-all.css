@@ -108,7 +108,7 @@
 .all-cases-container .view-toggle {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-surface-raised);
+  background: var(--bg-subtle);
   padding: 3px;
   border-radius: var(--radius-lg, 10px);
   border: 1px solid var(--border-subtle);
@@ -123,24 +123,27 @@
   padding: 6px 14px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--fg-muted);
+  color: var(--fg-secondary);
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-md, 8px);
   cursor: pointer;
   transition: all var(--transition-fast, 150ms ease);
 }
 
-:is(#all, [data-all-scope]) .view-toggle button:hover,
-.all-cases-container .view-toggle button:hover {
+:is(#all, [data-all-scope]) .view-toggle button:hover:not(.active),
+.all-cases-container .view-toggle button:hover:not(.active) {
   color: var(--fg-primary);
+  background-color: var(--bg-surface-hover);
 }
 
 :is(#all, [data-all-scope]) .view-toggle button.active,
 .all-cases-container .view-toggle button.active {
-  background: var(--bg-surface);
-  color: var(--fg-primary);
-  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.08));
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--accent);
+  font-weight: var(--font-bold, 700);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Add Case Header Button (Glow Accent) */
@@ -2166,15 +2169,23 @@ body.dark :is(#all, [data-all-scope]) table#allCasesTable thead th,
 }
 
 [data-theme="dark"] :is(#all, [data-all-scope]) .table-top,
-[data-theme="dark"] :is(#all, [data-all-scope]) .pagination,
-[data-theme="dark"] :is(#all, [data-all-scope]) .view-toggle {
+[data-theme="dark"] :is(#all, [data-all-scope]) .pagination {
   background: var(--bg-surface-raised);
   border-color: var(--border-default);
 }
 
-[data-theme="dark"] :is(#all, [data-all-scope]) .view-toggle button.active {
-  background: var(--bg-surface);
-  color: var(--fg-primary);
+[data-theme="dark"] :is(#all, [data-all-scope]) .view-toggle {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] :is(#all, [data-all-scope]) .view-toggle button.active,
+html.dark :is(#all, [data-all-scope]) .view-toggle button.active,
+body.dark :is(#all, [data-all-scope]) .view-toggle button.active {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 [data-theme="dark"] :is(#all, [data-all-scope]) .search-input-area,

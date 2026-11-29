@@ -283,10 +283,10 @@
   align-items: center;
   height: 36px;
   box-sizing: border-box;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md, 8px);
-  padding: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 10px);
+  padding: 3px;
   gap: 2px;
 }
 
@@ -294,15 +294,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: 28px;
   padding: 0 10px;
   box-sizing: border-box;
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-md, 8px);
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--fg-muted);
+  color: var(--fg-secondary);
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
   transition: all var(--transition-fast, 150ms ease);
   white-space: nowrap;
@@ -314,24 +314,33 @@
   flex-shrink: 0;
 }
 
-:is(#undated, [data-undated-scope]) .view-btn:hover {
+:is(#undated, [data-undated-scope]) .view-btn:hover:not(.active) {
   color: var(--fg-primary);
+  background-color: var(--bg-surface-hover);
 }
 
 :is(#undated, [data-undated-scope]) .view-btn.active {
-  background: var(--bg-surface);
-  color: var(--fg-primary);
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--accent);
+  font-weight: var(--font-bold, 700);
   box-shadow: var(--shadow-sm);
 }
 
-[data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-view-toggle {
-  background: var(--bg-surface);
-  border-color: var(--border-default);
+[data-theme="dark"] :is(#undated, [data-undated-scope]) .undated-view-toggle,
+html.dark :is(#undated, [data-undated-scope]) .undated-view-toggle,
+body.dark :is(#undated, [data-undated-scope]) .undated-view-toggle {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
 }
 
-[data-theme="dark"] :is(#undated, [data-undated-scope]) .view-btn.active {
-  background: var(--bg-subtle);
-  color: var(--fg-primary);
+[data-theme="dark"] :is(#undated, [data-undated-scope]) .view-btn.active,
+html.dark :is(#undated, [data-undated-scope]) .view-btn.active,
+body.dark :is(#undated, [data-undated-scope]) .view-btn.active {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Toolbar */

@@ -29,7 +29,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl, 14px);
   box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
-  overflow: hidden;
+  overflow: visible;
   transition: border-color var(--transition-fast, 150ms ease), box-shadow var(--transition-fast, 150ms ease);
 }
 
@@ -37,6 +37,7 @@
 #hearing .card-header.fd-card-header-modern {
   padding: 18px 24px;
   border-bottom: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl, 14px) var(--radius-xl, 14px) 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -86,22 +87,45 @@
 #hearing .fd-btn-batch {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  font-size: 12.5px;
+  gap: 7px;
+  padding: 4px 2px;
+  font-size: 13px;
   font-weight: 600;
-  border-radius: var(--radius-lg, 10px);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--fg-primary);
+  border-radius: var(--radius-md, 8px);
+  background: transparent;
+  border: none;
+  color: var(--accent);
   cursor: pointer;
-  transition: all var(--transition-fast, 150ms ease);
+  transition: color var(--transition-fast, 150ms ease), opacity var(--transition-fast, 150ms ease);
 }
 
-:is(#hearing, [data-hearing-scope]) .fd-btn-batch:hover,
-#hearing .fd-btn-batch:hover {
-  background: var(--bg-subtle, var(--bg-surface-hover, rgba(0, 0, 0, 0.03)));
-  border-color: var(--border-default);
+:is(#hearing, [data-hearing-scope]) .fd-btn-batch:hover:not(.is-all-clear),
+#hearing .fd-btn-batch:hover:not(.is-all-clear) {
+  opacity: 0.82;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-btn-batch .fd-status-icon-clear,
+#hearing .fd-btn-batch .fd-status-icon-clear {
+  display: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-btn-batch.is-all-clear,
+#hearing .fd-btn-batch.is-all-clear {
+  color: var(--feedback-success);
+  cursor: default;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-btn-batch.is-all-clear .fd-status-icon-pending,
+#hearing .fd-btn-batch.is-all-clear .fd-status-icon-pending {
+  display: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-btn-batch.is-all-clear .fd-status-icon-clear,
+#hearing .fd-btn-batch.is-all-clear .fd-status-icon-clear {
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 :is(#hearing, [data-hearing-scope]) .card-body.fd-card-body-modern,
@@ -121,29 +145,189 @@
   margin-bottom: 16px;
 }
 
-:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger,
-#hearing .custom-dropdown-trigger.fd-omni-search-trigger {
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-wrap,
+#hearing .custom-dropdown-wrap {
+  position: relative;
+  width: 100%;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger,
+#hearing .custom-dropdown-trigger {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  gap: 10px;
+  padding: 11px 14px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 10px);
   color: var(--fg-primary);
   font-size: 14px;
+  font-weight: 500;
+  text-align: left;
   cursor: pointer;
-  transition: all var(--transition-fast, 150ms ease);
+  transition: border-color var(--transition-fast, 150ms ease), box-shadow var(--transition-fast, 150ms ease), background-color var(--transition-fast, 150ms ease);
   box-sizing: border-box;
 }
 
-:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger:hover,
-:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger:focus,
-#hearing .custom-dropdown-trigger.fd-omni-search-trigger:hover,
-#hearing .custom-dropdown-trigger.fd-omni-search-trigger:focus {
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger,
+#hearing .custom-dropdown-trigger.fd-omni-search-trigger {
+  padding: 0 12px 0 14px;
+  min-height: 44px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default, var(--border-subtle));
+  border-radius: var(--radius-md, 8px);
+  box-shadow: var(--shadow-sm);
+  cursor: text;
+  transition:
+    border-color var(--transition-fast, 150ms ease),
+    box-shadow var(--transition-fast, 150ms ease),
+    background-color var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger:focus-within,
+#hearing .custom-dropdown-trigger.fd-omni-search-trigger:focus-within {
+  background-color: var(--bg-surface);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--brand-soft, rgba(217, 119, 6, 0.15));
+  box-shadow: var(--shadow-focus);
+}
+
+/* When dropdown is open, square off bottom corners to fuse seamlessly with dropdown (headerNav pattern) */
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-wrap.is-open .custom-dropdown-trigger.fd-omni-search-trigger,
+#hearing .custom-dropdown-wrap.is-open .custom-dropdown-trigger.fd-omni-search-trigger {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-color: var(--border-default, var(--border-subtle));
+  border-bottom: 2px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-omni-inline-input,
+#hearing .fd-omni-inline-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 42px;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--fg-primary);
+  font-family: var(--font-sans, inherit);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-omni-inline-input::placeholder,
+#hearing .fd-omni-inline-input::placeholder {
+  color: var(--fg-muted, var(--fg-secondary));
+  font-weight: 400;
+  font-size: 13px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-omni-trigger-actions,
+#hearing .fd-omni-trigger-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-omni-clear-btn,
+:is(#hearing, [data-hearing-scope]) .fd-omni-chevron-btn,
+#hearing .fd-omni-clear-btn,
+#hearing .fd-omni-chevron-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm, 4px);
+  border: none;
+  background: transparent;
+  color: var(--fg-muted, var(--fg-secondary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background-color var(--transition-fast, 150ms ease),
+    color var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-omni-clear-btn:hover,
+:is(#hearing, [data-hearing-scope]) .fd-omni-chevron-btn:hover,
+#hearing .fd-omni-clear-btn:hover,
+#hearing .fd-omni-chevron-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-wrap.is-open .fd-omni-chevron-btn > svg.lucide-chevron-down,
+#hearing .custom-dropdown-wrap.is-open .fd-omni-chevron-btn > svg.lucide-chevron-down {
+  transform: rotate(180deg);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-omni-search-inner > svg.fd-omni-search-icon,
+#hearing .fd-omni-search-inner > svg.fd-omni-search-icon {
+  color: var(--fg-muted, var(--fg-secondary));
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-wrap.is-open .fd-omni-search-inner > svg.fd-omni-search-icon,
+#hearing .custom-dropdown-wrap.is-open .fd-omni-search-inner > svg.fd-omni-search-icon {
+  color: var(--accent);
+}
+
+/* Zero-Gap Seamless Attached Results Dropdown (headerNav pattern) */
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-menu.fd-omni-menu,
+#hearing .custom-dropdown-menu.fd-omni-menu {
+  top: 100%;
+  margin-top: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default, var(--border-subtle));
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg, 12px) var(--radius-lg, 12px);
+  box-shadow: var(--shadow-xl, var(--shadow-lg));
+  padding: 6px;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger:hover,
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger:focus-visible,
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-wrap.is-open .custom-dropdown-trigger,
+#hearing .custom-dropdown-trigger:hover,
+#hearing .custom-dropdown-trigger:focus-visible,
+#hearing .custom-dropdown-wrap.is-open .custom-dropdown-trigger {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-label,
+#hearing .custom-dropdown-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger > svg,
+:is(#hearing, [data-hearing-scope]) .fd-omni-trigger-actions > svg,
+#hearing .custom-dropdown-trigger > svg,
+#hearing .fd-omni-trigger-actions > svg {
+  color: var(--fg-secondary, var(--fg-muted));
+  flex-shrink: 0;
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-wrap.is-open .custom-dropdown-trigger > svg.lucide-chevron-down,
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-wrap.is-open .fd-omni-trigger-actions > svg.lucide-chevron-down,
+#hearing .custom-dropdown-wrap.is-open .custom-dropdown-trigger > svg.lucide-chevron-down,
+#hearing .custom-dropdown-wrap.is-open .fd-omni-trigger-actions > svg.lucide-chevron-down {
+  transform: rotate(180deg);
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-omni-search-inner,
@@ -151,26 +335,32 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
+:is(#hearing, [data-hearing-scope]) .fd-omni-search-inner > svg,
 :is(#hearing, [data-hearing-scope]) .fd-omni-search-icon,
+#hearing .fd-omni-search-inner > svg,
 #hearing .fd-omni-search-icon {
-  font-size: 16px;
   color: var(--fg-secondary, var(--fg-muted));
+  flex-shrink: 0;
 }
 
-:is(#hearing, [data-hearing-scope]) .custom-dropdown-menu.fd-omni-menu,
-#hearing .custom-dropdown-menu.fd-omni-menu {
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-menu,
+#hearing .custom-dropdown-menu {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
   right: 0;
+  flex-direction: column;
   background: var(--bg-surface-raised, var(--bg-surface));
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-default, var(--border-subtle));
   border-radius: var(--radius-lg, 10px);
-  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+  box-shadow: var(--shadow-lg);
   z-index: 50;
   padding: 8px;
+  box-sizing: border-box;
 }
 
 :is(#hearing, [data-hearing-scope]) .custom-dropdown-search-wrap,
@@ -185,7 +375,9 @@
   box-sizing: border-box;
 }
 
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-search-wrap > svg,
 :is(#hearing, [data-hearing-scope]) .custom-dropdown-search-wrap .custom-dropdown-search-icon,
+#hearing .custom-dropdown-search-wrap > svg,
 #hearing .custom-dropdown-search-wrap .custom-dropdown-search-icon {
   position: absolute;
   left: 14px;
@@ -195,15 +387,14 @@
   color: var(--fg-tertiary, var(--fg-muted));
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 :is(#hearing, [data-hearing-scope]) .custom-dropdown-search-input,
-:is(#hearing, [data-hearing-scope]) #hearingDropdownSearch,
-#hearing .custom-dropdown-search-input,
-#hearing #hearingDropdownSearch {
+#hearing .custom-dropdown-search-input {
   width: 100%;
   min-height: 38px;
-  padding: 8px 14px 8px 44px;
+  padding: 8px 14px 8px 40px;
   border: none;
   background: transparent;
   color: var(--fg-primary);
@@ -214,19 +405,163 @@
 
 :is(#hearing, [data-hearing-scope]) .custom-dropdown-options-list,
 #hearing .custom-dropdown-options-list {
-  max-height: 260px;
+  max-height: 300px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-group-header,
+#hearing .custom-dropdown-group-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-tertiary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-dd-group-count,
+#hearing .fd-dd-group-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item,
+#hearing .custom-dropdown-item {
+  display: flex;
+  flex-shrink: 0;
+  height: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast, 150ms ease), border-color var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item:last-child,
+#hearing .custom-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item:hover,
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item.is-highlighted,
+#hearing .custom-dropdown-item:hover,
+#hearing .custom-dropdown-item.is-highlighted {
+  background: var(--bg-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item.selected,
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item.is-selected,
+#hearing .custom-dropdown-item.selected,
+#hearing .custom-dropdown-item.is-selected {
+  background: var(--accent-soft, var(--brand-soft));
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-dd-item-main,
+#hearing .fd-dd-item-main {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-dd-case-no,
+#hearing .fd-dd-case-no {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item-text,
+#hearing .custom-dropdown-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-dd-item-meta,
+#hearing .fd-dd-item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-dd-overdue-date,
+#hearing .fd-dd-overdue-date {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--feedback-danger);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-dd-undated-tag,
+#hearing .fd-dd-undated-tag {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-tertiary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-item-check,
+#hearing .custom-dropdown-item-check {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown-empty,
+#hearing .custom-dropdown-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--fg-secondary, var(--fg-muted));
 }
 
 :is(#hearing, [data-hearing-scope]) .case-details-card.fd-passport-card,
 #hearing .case-details-card.fd-passport-card {
   background: var(--bg-surface-raised, var(--bg-surface));
   border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-gold, var(--brand-primary));
   border-radius: var(--radius-lg, 10px);
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-meta-strip-header,
@@ -235,6 +570,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-meta-title-wrap,
@@ -242,45 +580,137 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-meta-title-icon,
+#hearing .fd-meta-title-icon {
+  color: var(--accent-gold, var(--brand-primary));
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-case-no-badge,
+#hearing .fd-case-no-badge {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-gold, var(--brand-primary));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-copy-case-btn,
+#hearing .fd-copy-case-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 6px);
+  color: var(--fg-muted);
+  padding: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-copy-case-btn:hover,
+#hearing .fd-copy-case-btn:hover {
+  color: var(--fg-primary);
+  background: var(--bg-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-meta-title-sep,
+#hearing .fd-meta-title-sep {
+  color: var(--border-default);
+  font-weight: 600;
 }
 
 :is(#hearing, [data-hearing-scope]) .case-detail-value.highlight,
 #hearing .case-detail-value.highlight {
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-meta-client-wrap,
+#hearing .fd-meta-client-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-meta-client-wrap svg,
+#hearing .fd-meta-client-wrap svg {
+  color: var(--fg-muted);
+  flex-shrink: 0;
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-meta-strip-inner,
 #hearing .fd-meta-strip-inner {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 12.5px;
-  color: var(--fg-secondary, var(--fg-muted));
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 16px;
+  align-items: start;
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-meta-item,
 #hearing .fd-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .case-detail-label,
+#hearing .case-detail-label {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
 }
 
 :is(#hearing, [data-hearing-scope]) .case-detail-value,
 #hearing .case-detail-value {
   color: var(--fg-primary);
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 /* ─── 3. Section 2 — Balanced Dual-Grid Layout ────────────────────── */
+:is(#hearing, [data-hearing-scope]) .fd-section-title-modern h3,
+#hearing .fd-section-title-modern h3 {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
 :is(#hearing, [data-hearing-scope]) .fd-dual-grid,
 #hearing .fd-dual-grid {
   display: grid;
   grid-template-columns: minmax(320px, 1fr) minmax(340px, 1.25fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-column-calendar.cal-left-column,
+#hearing .fd-column-calendar.cal-left-column {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 10px);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-col-header h4,
@@ -319,10 +749,18 @@
 }
 
 :is(#hearing, [data-hearing-scope]) .preset-btn:hover,
-#hearing .preset-btn:hover {
-  background: var(--brand-soft, rgba(217, 119, 6, 0.08));
+:is(#hearing, [data-hearing-scope]) .preset-btn.active,
+#hearing .preset-btn:hover,
+#hearing .preset-btn.active {
+  background: var(--accent-soft, var(--brand-soft));
   border-color: var(--accent);
   color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .preset-btn.active,
+#hearing .preset-btn.active {
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
 }
 
 /* ─── 5. Calendar Widget Card ─────────────────────────────────────── */
@@ -376,14 +814,20 @@
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
+  min-width: 120px;
   background: var(--bg-surface-raised, var(--bg-surface));
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-default, var(--border-subtle));
   border-radius: var(--radius-md, 8px);
-  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
+  box-shadow: var(--shadow-md);
   z-index: 40;
   max-height: 200px;
   overflow-y: auto;
   display: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .custom-dropdown.fd-cal-dd2.open .dropdown-menu.fd-cal-dd-menu,
+#hearing .custom-dropdown.fd-cal-dd2.open .dropdown-menu.fd-cal-dd-menu {
+  display: block;
 }
 
 :is(#hearing, [data-hearing-scope]) .dropdown-item.fd-cal-dd-item,
@@ -395,9 +839,16 @@
 }
 
 :is(#hearing, [data-hearing-scope]) .dropdown-item.fd-cal-dd-item:hover,
-#hearing .dropdown-item.fd-cal-dd-item:hover {
-  background: var(--brand-soft, rgba(217, 119, 6, 0.1));
+:is(#hearing, [data-hearing-scope]) .dropdown-item.fd-cal-dd-item.selected,
+#hearing .dropdown-item.fd-cal-dd-item:hover,
+#hearing .dropdown-item.fd-cal-dd-item.selected {
+  background: var(--accent-soft, var(--brand-soft));
   color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .dropdown-item.fd-cal-dd-item.selected,
+#hearing .dropdown-item.fd-cal-dd-item.selected {
+  font-weight: 700;
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-nav.fd-cal-header-right,
@@ -423,6 +874,22 @@
   align-items: center;
   justify-content: center;
   transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .cal-btn.fd-cal-nav-btn,
+#hearing .cal-btn.fd-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .cal-btn svg,
+#hearing .cal-btn svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-btn:hover,
@@ -451,7 +918,7 @@
 
 :is(#hearing, [data-hearing-scope]) .cal-day-name.cal-day-sunday,
 #hearing .cal-day-name.cal-day-sunday {
-  color: var(--danger);
+  color: var(--feedback-danger);
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-days-grid.fd-cal-days,
@@ -465,13 +932,18 @@
 :is(#hearing, [data-hearing-scope]) .cal-day,
 #hearing .fd-cal-day,
 #hearing .cal-day {
+  position: relative;
   height: 36px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   font-size: 13px;
   font-weight: 500;
+  border: 1px solid transparent;
   border-radius: var(--radius-md, 8px);
+  background: transparent;
   cursor: pointer;
   color: var(--fg-primary);
   transition: all var(--transition-fast, 150ms ease);
@@ -479,19 +951,75 @@
 
 :is(#hearing, [data-hearing-scope]) .fd-cal-day:hover,
 #hearing .fd-cal-day:hover {
-  background: var(--bg-subtle, var(--bg-surface-hover, rgba(0, 0, 0, 0.04)));
+  background: var(--bg-subtle);
 }
 
-:is(#hearing, [data-hearing-scope]) .fd-cal-day.selected,
-#hearing .fd-cal-day.selected {
-  background: var(--accent);
-  color: var(--accent-ink);
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.other,
+#hearing .fd-cal-day.other {
+  color: var(--fg-tertiary, var(--fg-muted));
+  opacity: 0.45;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.today,
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.is-today,
+#hearing .fd-cal-day.today,
+#hearing .fd-cal-day.is-today {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.case-current-date,
+#hearing .fd-cal-day.case-current-date {
+  border-color: var(--feedback-info);
+  background: var(--feedback-info-soft);
+  color: var(--feedback-info);
   font-weight: 700;
 }
 
 :is(#hearing, [data-hearing-scope]) .fd-cal-day.sunday,
-#hearing .fd-cal-day.sunday {
-  color: var(--danger);
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.cal-day-sunday,
+#hearing .fd-cal-day.sunday,
+#hearing .fd-cal-day.cal-day-sunday {
+  color: var(--feedback-danger);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.selected,
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.active,
+#hearing .fd-cal-day.selected,
+#hearing .fd-cal-day.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+:is(#hearing, [data-hearing-scope]) .cal-load-indicator,
+#hearing .cal-load-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .cal-load-indicator.load-light,
+#hearing .cal-load-indicator.load-light {
+  background: var(--feedback-success);
+}
+
+:is(#hearing, [data-hearing-scope]) .cal-load-indicator.load-medium,
+#hearing .cal-load-indicator.load-medium {
+  background: var(--feedback-warning);
+}
+
+:is(#hearing, [data-hearing-scope]) .cal-load-indicator.load-heavy,
+#hearing .cal-load-indicator.load-heavy {
+  background: var(--feedback-danger);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-cal-day.selected .cal-load-indicator,
+#hearing .fd-cal-day.selected .cal-load-indicator {
+  background: var(--accent-ink);
 }
 
 :is(#hearing, [data-hearing-scope]) .cal-footer,
@@ -550,10 +1078,17 @@
 }
 
 :is(#hearing, [data-hearing-scope]) .quick-stage-chip:hover,
-#hearing .quick-stage-chip:hover {
-  background: var(--brand-soft, rgba(217, 119, 6, 0.08));
+:is(#hearing, [data-hearing-scope]) .quick-stage-chip.active,
+#hearing .quick-stage-chip:hover,
+#hearing .quick-stage-chip.active {
+  background: var(--accent-soft, var(--brand-soft));
   border-color: var(--accent);
   color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .quick-stage-chip.active,
+#hearing .quick-stage-chip.active {
+  font-weight: 700;
 }
 
 /* iOS Settings-style Grouped Radio List for Stage */
@@ -610,6 +1145,7 @@
 /* ─── 7. Court Order Snippets & Notes ──────────────────────────────── */
 :is(#hearing, [data-hearing-scope]) .order-snippets-wrap,
 #hearing .order-snippets-wrap {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -634,54 +1170,181 @@
   gap: 6px;
 }
 
+:is(#hearing, [data-hearing-scope]) .fd-snippet-trigger-btn,
+#hearing .fd-snippet-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  min-height: 32px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-snippet-trigger-btn:hover,
+:is(#hearing, [data-hearing-scope]) .fd-snippet-trigger-btn[aria-expanded="true"],
+#hearing .fd-snippet-trigger-btn:hover,
+#hearing .fd-snippet-trigger-btn[aria-expanded="true"] {
+  background: var(--accent-soft, var(--brand-soft));
+  border-color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-snippet-popover,
+#hearing .fd-snippet-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default, var(--border-subtle));
+  border-radius: var(--radius-lg, 10px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-snippet-popover-top,
+#hearing .fd-snippet-popover-top {
+  padding: 8px 10px;
+  background: var(--bg-surface-raised, var(--bg-surface));
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 :is(#hearing, [data-hearing-scope]) .snippet-category-tabs,
 #hearing .snippet-category-tabs {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 12px);
 }
 
 :is(#hearing, [data-hearing-scope]) .snippet-tab-btn,
 #hearing .snippet-tab-btn {
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-md, 8px);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--fg-secondary, var(--fg-muted));
+  color: var(--fg-secondary);
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .snippet-tab-btn:hover:not(.active),
+#hearing .snippet-tab-btn:hover:not(.active) {
+  color: var(--fg-primary);
+  background-color: var(--bg-surface-hover, var(--bg-surface));
 }
 
 :is(#hearing, [data-hearing-scope]) .snippet-tab-btn.active,
 #hearing .snippet-tab-btn.active {
-  background: var(--brand-soft, rgba(217, 119, 6, 0.12));
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
   color: var(--accent);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] :is(#hearing, [data-hearing-scope]) .snippet-tab-btn.active,
+html.dark :is(#hearing, [data-hearing-scope]) .snippet-tab-btn.active,
+body.dark :is(#hearing, [data-hearing-scope]) .snippet-tab-btn.active,
+[data-theme="dark"] #hearing .snippet-tab-btn.active,
+html.dark #hearing .snippet-tab-btn.active,
+body.dark #hearing .snippet-tab-btn.active {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(#hearing, [data-hearing-scope]) .order-snippets-list,
 #hearing .order-snippets-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
 }
 
 :is(#hearing, [data-hearing-scope]) .order-snippet-chip,
 #hearing .order-snippet-chip {
-  padding: 5px 9px;
-  border-radius: 6px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-raised, var(--bg-surface));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
   color: var(--fg-primary);
-  font-size: 11.5px;
+  text-align: left;
   cursor: pointer;
-  transition: all var(--transition-fast, 150ms ease);
+  transition: background-color var(--transition-fast, 150ms ease);
+  box-sizing: border-box;
+}
+
+:is(#hearing, [data-hearing-scope]) .order-snippet-chip:last-child,
+#hearing .order-snippet-chip:last-child {
+  border-bottom: none;
 }
 
 :is(#hearing, [data-hearing-scope]) .order-snippet-chip:hover,
 #hearing .order-snippet-chip:hover {
-  border-color: var(--accent);
+  background: var(--bg-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-snippet-row-head,
+#hearing .fd-snippet-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-snippet-title,
+#hearing .fd-snippet-title {
+  font-size: 13px;
+  font-weight: 700;
   color: var(--accent);
+  text-align: left;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-snippet-cat,
+#hearing .fd-snippet-cat {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-tertiary, var(--fg-muted));
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-snippet-preview,
+#hearing .fd-snippet-preview {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-secondary, var(--fg-muted));
 }
 
 :is(#hearing, [data-hearing-scope]) .notes-textarea.fd-auto-expand-textarea,
@@ -702,7 +1365,177 @@
 :is(#hearing, [data-hearing-scope]) .notes-textarea:focus,
 #hearing .notes-textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--brand-soft, rgba(217, 119, 6, 0.15));
+  box-shadow: var(--shadow-focus);
+}
+
+/* ─── 2b. Sunday Alert & Stage Recommendation ───────────────────────── */
+:is(#hearing, [data-hearing-scope]) .fd-sunday-alert,
+#hearing .fd-sunday-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg, 10px);
+  background: var(--feedback-warning-soft);
+  border: 1px solid var(--feedback-warning);
+  color: var(--feedback-warning);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-sunday-alert > svg,
+#hearing .fd-sunday-alert > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: inherit;
+}
+
+:is(#hearing, [data-hearing-scope]) .stage-recommendation-wrap,
+#hearing .stage-recommendation-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--accent-soft, var(--brand-soft));
+  border: 1px solid var(--border-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .stage-rec-label,
+#hearing .stage-rec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .stage-rec-pill,
+#hearing .stage-rec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .stage-rec-pill:hover,
+#hearing .stage-rec-pill:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:is(#hearing, [data-hearing-scope]) .other-input-wrapper,
+#hearing .other-input-wrapper {
+  margin-top: 2px;
+}
+
+:is(#hearing, [data-hearing-scope]) .other-input-wrapper .form-input,
+#hearing .other-input-wrapper .form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  font-size: 13.5px;
+  box-sizing: border-box;
+}
+
+:is(#hearing, [data-hearing-scope]) .other-input-wrapper .form-input:focus,
+#hearing .other-input-wrapper .form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ─── 7b. Case Disposal Toggle Box ────────────────────────────────── */
+:is(#hearing, [data-hearing-scope]) .fd-disposal-box,
+#hearing .fd-disposal-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle,
+#hearing .fd-disposal-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle input[type="checkbox"],
+#hearing .fd-disposal-toggle input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle-slider,
+#hearing .fd-disposal-toggle-slider {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--border-default, var(--border-subtle));
+  transition: background-color var(--transition-fast, 150ms ease);
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle-slider::after,
+#hearing .fd-disposal-toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle input:checked + .fd-disposal-toggle-slider,
+#hearing .fd-disposal-toggle input:checked + .fd-disposal-toggle-slider {
+  background: var(--feedback-danger);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle input:checked + .fd-disposal-toggle-slider::after,
+#hearing .fd-disposal-toggle input:checked + .fd-disposal-toggle-slider::after {
+  transform: translateX(18px);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle input:focus-visible + .fd-disposal-toggle-slider,
+#hearing .fd-disposal-toggle input:focus-visible + .fd-disposal-toggle-slider {
+  box-shadow: var(--shadow-focus);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-toggle-title,
+#hearing .fd-disposal-toggle-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-primary);
 }
 
 /* ─── 8. Bottom Action Dock & Submit Button Glow ───────────────────── */
@@ -710,11 +1543,61 @@
 #hearing .fd-submit-section {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
   margin-top: 24px;
   padding-top: 18px;
   border-top: 1px solid var(--border-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-submit-summary,
+#hearing .fd-submit-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-submit-summary-item,
+#hearing .fd-submit-summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-submit-summary-item > svg,
+#hearing .fd-submit-summary-item > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-submit-summary-val,
+#hearing .fd-submit-summary-val {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-submit-summary-divider,
+#hearing .fd-submit-summary-divider {
+  color: var(--border-default, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-submit-btn-wrap,
+#hearing .fd-submit-btn-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+:is(#hearing, [data-hearing-scope]) .update-status-msg,
+#hearing .update-status-msg {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--fg-secondary, var(--fg-muted));
 }
 
 :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
@@ -728,10 +1611,10 @@
   font-size: 14px;
   font-weight: 700;
   border-radius: var(--radius-lg, 10px);
-  background: var(--brand, var(--brand));
-  color: var(--accent-ink);
-  border: 1px solid var(--btn-glow-border, var(--border-subtle));
-  box-shadow: var(--btn-glow-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
+  background: var(--action-bg, var(--accent));
+  color: var(--action-fg, var(--accent-ink));
+  border: 1px solid var(--btn-glow-border, var(--accent));
+  box-shadow: var(--btn-glow-shadow, var(--shadow-sm));
   cursor: pointer;
   transition: all var(--transition-fast, 150ms ease);
 }
@@ -740,9 +1623,9 @@ html.dark :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
 [data-theme="dark"] :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
 html.dark #hearing #hearingSubmitBtn,
 [data-theme="dark"] #hearing #hearingSubmitBtn {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border: 1px solid var(--btn-glow-border, var(--gold-400));
+  background: var(--action-bg, var(--accent));
+  color: var(--action-fg, var(--accent-ink));
+  border: 1px solid var(--btn-glow-border);
 }
 
 :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn:hover,
@@ -758,7 +1641,704 @@ html.dark #hearing #hearingSubmitBtn,
   box-shadow: var(--shadow-focus);
 }
 
-/* ─── 9. Responsive Mobile Viewports (<= 640px / Realme 9 Pro+) ─────── */
+/* ─── 8b. Executive Success Report Card ────────────────────────────── */
+:is(#hearing, [data-hearing-scope]) .hearing-success-report-card,
+#hearing .hearing-success-report-card {
+  margin-top: 24px;
+  background: var(--bg-surface-raised, var(--bg-surface));
+  border: 1px solid var(--feedback-success);
+  border-radius: var(--radius-xl, 14px);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+:is(#hearing, [data-hearing-scope]) .hearing-success-report-card.hidden,
+#hearing .hearing-success-report-card.hidden {
+  display: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .report-card-banner,
+#hearing .report-card-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--feedback-success-soft);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .report-badge-emblem,
+#hearing .report-badge-emblem {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--feedback-success);
+  color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .report-title-area,
+#hearing .report-title-area {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .report-main-heading,
+#hearing .report-main-heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--feedback-success);
+}
+
+:is(#hearing, [data-hearing-scope]) .report-close-x,
+#hearing .report-close-x {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .report-close-x:hover,
+#hearing .report-close-x:hover {
+  color: var(--fg-primary);
+  border-color: var(--border-default);
+}
+
+:is(#hearing, [data-hearing-scope]) .report-summary-chips,
+#hearing .report-summary-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+:is(#hearing, [data-hearing-scope]) .report-chip-box,
+#hearing .report-chip-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .report-chip-box.highlight-date,
+#hearing .report-chip-box.highlight-date {
+  border-color: var(--accent);
+  background: var(--accent-soft, var(--brand-soft));
+}
+
+:is(#hearing, [data-hearing-scope]) .report-chip-label,
+#hearing .report-chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .report-chip-val,
+#hearing .report-chip-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg-primary);
+  overflow-wrap: anywhere;
+}
+
+:is(#hearing, [data-hearing-scope]) .report-chip-val.date-val,
+#hearing .report-chip-val.date-val {
+  color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .report-actions-toolbar,
+#hearing .report-actions-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-card-content,
+#hearing .whatsapp-card-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-icon-box.hearing-icon-whatsapp,
+#hearing .whatsapp-icon-box.hearing-icon-whatsapp {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--feedback-success-soft);
+  color: var(--feedback-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .hearing-wa-title,
+#hearing .hearing-wa-title {
+  margin: 0 0 2px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .hearing-wa-summary,
+#hearing .hearing-wa-summary {
+  margin: 0;
+  font-size: 12px;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .report-btns-group,
+#hearing .report-btns-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:is(#hearing, [data-hearing-scope]) .btn-whatsapp-action,
+#hearing .btn-whatsapp-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--feedback-success-soft);
+  border: 1px solid var(--feedback-success);
+  color: var(--feedback-success);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .btn-whatsapp-action svg,
+#hearing .btn-whatsapp-action svg {
+  color: inherit !important;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .btn-report-reset,
+:is(#hearing, [data-hearing-scope]) .btn-report-dismiss,
+#hearing .btn-report-reset,
+#hearing .btn-report-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default, var(--border-subtle));
+  color: var(--fg-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .btn-report-reset:hover,
+:is(#hearing, [data-hearing-scope]) .btn-report-dismiss:hover,
+#hearing .btn-report-reset:hover,
+#hearing .btn-report-dismiss:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ─── 8c. WhatsApp & Case Disposal Modals ──────────────────────────── */
+:is(#hearing, [data-hearing-scope]) .fd-modal-backdrop,
+#hearing .fd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--bg-overlay, rgba(15, 23, 42, 0.55));
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-dialog,
+#hearing .fd-modal-dialog {
+  width: 100%;
+  max-width: 540px;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl, 14px);
+  box-shadow: var(--shadow-xl, var(--shadow-lg));
+  overflow: hidden;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-header,
+#hearing .fd-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--bg-surface-raised, var(--bg-surface));
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-title-area,
+#hearing .fd-modal-title-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-badge-icon,
+:is(#hearing, [data-hearing-scope]) .disposal-badge-icon,
+#hearing .whatsapp-badge-icon,
+#hearing .disposal-badge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-badge-icon,
+#hearing .whatsapp-badge-icon {
+  background: var(--feedback-success-soft);
+  color: var(--feedback-success);
+}
+
+:is(#hearing, [data-hearing-scope]) .disposal-badge-icon,
+#hearing .disposal-badge-icon {
+  background: var(--feedback-danger-soft);
+  color: var(--feedback-danger);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-title,
+#hearing .fd-modal-title {
+  margin: 0 0 2px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-subtitle,
+#hearing .fd-modal-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-close-btn,
+#hearing .fd-modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-close-btn:hover,
+#hearing .fd-modal-close-btn:hover {
+  color: var(--fg-primary);
+  border-color: var(--border-default);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-body,
+#hearing .fd-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-modal-footer,
+#hearing .fd-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* WhatsApp Modal Specifics */
+:is(#hearing, [data-hearing-scope]) .hearing-wa-phone-label,
+#hearing .hearing-wa-phone-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-phone-input-wrap,
+#hearing .whatsapp-phone-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-phone-input-wrap:focus-within,
+#hearing .whatsapp-phone-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+:is(#hearing, [data-hearing-scope]) .country-prefix,
+#hearing .country-prefix {
+  padding: 10px 12px;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border-subtle);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+}
+
+:is(#hearing, [data-hearing-scope]) #hearingWhatsAppPhoneInput,
+#hearing #hearingWhatsAppPhoneInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  color: var(--fg-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-preview-card,
+#hearing .whatsapp-preview-card {
+  padding: 14px;
+  border-radius: var(--radius-lg, 10px);
+  background: var(--feedback-success-soft);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-bubble-header,
+#hearing .whatsapp-bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-sender,
+#hearing .whatsapp-sender {
+  font-weight: 700;
+  color: var(--feedback-success);
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-bubble-time,
+#hearing .whatsapp-bubble-time {
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-bubble-body,
+#hearing .whatsapp-bubble-body {
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-primary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  outline: none;
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-bubble-body:focus,
+#hearing .whatsapp-bubble-body:focus {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+:is(#hearing, [data-hearing-scope]) .whatsapp-bubble-footer,
+#hearing .whatsapp-bubble-footer {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--feedback-info);
+}
+
+:is(#hearing, [data-hearing-scope]) .hearing-wa-hint,
+#hearing .hearing-wa-hint {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .btn.btn-outline,
+#hearing .btn.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  min-height: 40px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-default, var(--border-subtle));
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:is(#hearing, [data-hearing-scope]) .btn-whatsapp-send,
+#hearing .btn-whatsapp-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  min-height: 40px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--feedback-success);
+  background: var(--feedback-success);
+  color: var(--bg-surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Disposal Modal Specifics */
+:is(#hearing, [data-hearing-scope]) .fd-disposal-case-banner,
+#hearing .fd-disposal-case-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-case-pill-row,
+#hearing .fd-disposal-case-pill-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-case-no-pill,
+#hearing .fd-disposal-case-no-pill {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-court-pill,
+#hearing .fd-disposal-court-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fg-secondary, var(--fg-muted));
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-case-title,
+#hearing .fd-disposal-case-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-error,
+#hearing .fd-disposal-error {
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--feedback-danger-soft);
+  border: 1px solid var(--feedback-danger);
+  color: var(--feedback-danger);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-fields,
+#hearing .fd-disposal-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-field-label,
+#hearing .fd-disposal-field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-select,
+:is(#hearing, [data-hearing-scope]) .fd-disposal-input,
+#hearing .fd-disposal-select,
+#hearing .fd-disposal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  font-size: 13.5px;
+  box-sizing: border-box;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-select:focus,
+:is(#hearing, [data-hearing-scope]) .fd-disposal-input:focus,
+#hearing .fd-disposal-select:focus,
+#hearing .fd-disposal-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-chips-row,
+#hearing .fd-disposal-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-chip,
+#hearing .fd-disposal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-raised, var(--bg-surface));
+  color: var(--fg-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-chip:hover,
+#hearing .fd-disposal-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-notice-chip,
+#hearing .fd-disposal-notice-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--feedback-danger-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--feedback-danger);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-notice-chip > svg,
+#hearing .fd-disposal-notice-chip > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+:is(#hearing, [data-hearing-scope]) .fd-disposal-confirm-btn,
+#hearing .fd-disposal-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-height: 40px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--feedback-danger);
+  background: var(--feedback-danger);
+  color: var(--bg-surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ─── 9. Responsive Tablet & Mobile Viewports (<= 768px / 0% Desktop Impact) ─ */
+@media (max-width: 768px) {
+  :is(#hearing, [data-hearing-scope]) .fd-dual-grid,
+  #hearing .fd-dual-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .fd-column-calendar,
+  :is(#hearing, [data-hearing-scope]) .cal-left-column,
+  :is(#hearing, [data-hearing-scope]) .fd-column-stage,
+  :is(#hearing, [data-hearing-scope]) .fd-column-proceedings,
+  :is(#hearing, [data-hearing-scope]) .cal-right-column,
+  #hearing .fd-column-calendar,
+  #hearing .cal-left-column,
+  #hearing .fd-column-stage,
+  #hearing .fd-column-proceedings,
+  #hearing .cal-right-column {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ─── 10. Mobile Viewports (<= 640px / Realme 9 Pro+) ─────────────── */
 @media (max-width: 640px) {
   :is(#hearing, [data-hearing-scope]) .fd-container,
   #hearing .fd-container {
@@ -775,24 +2355,55 @@ html.dark #hearing #hearingSubmitBtn,
     padding: 14px 12px;
   }
 
-  :is(#hearing, [data-hearing-scope]) .fd-dual-grid,
-  #hearing .fd-dual-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  /* Mobile Clean List with Sticky Group Headers (No Extra Card Design, No Clipping) */
+  :is(#hearing, [data-hearing-scope]) #hearingCustomDropdownWrap .custom-dropdown-options-list,
+  #hearing #hearingCustomDropdownWrap .custom-dropdown-options-list {
+    gap: 0;
+    padding: 0;
+    max-height: 280px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) #hearingCustomDropdownWrap .custom-dropdown-group-header,
+  #hearing #hearingCustomDropdownWrap .custom-dropdown-group-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 7px 12px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) #hearingCustomDropdownWrap .custom-dropdown-item,
+  #hearing #hearingCustomDropdownWrap .custom-dropdown-item {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: auto;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) #hearingCustomDropdownWrap .fd-dd-item-main,
+  #hearing #hearingCustomDropdownWrap .fd-dd-item-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
     width: 100%;
   }
 
-  :is(#hearing, [data-hearing-scope]) .fd-column-calendar,
-  :is(#hearing, [data-hearing-scope]) .cal-left-column,
-  :is(#hearing, [data-hearing-scope]) .fd-column-proceedings,
-  :is(#hearing, [data-hearing-scope]) .cal-right-column,
-  #hearing .fd-column-calendar,
-  #hearing .cal-left-column,
-  #hearing .fd-column-proceedings,
-  #hearing .cal-right-column {
-    min-width: 0;
+  :is(#hearing, [data-hearing-scope]) #hearingCustomDropdownWrap .fd-dd-party,
+  #hearing #hearingCustomDropdownWrap .fd-dd-party {
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 13.5px;
+    color: var(--fg-primary);
+  }
+
+  :is(#hearing, [data-hearing-scope]) #hearingCustomDropdownWrap .fd-dd-item-meta,
+  #hearing #hearingCustomDropdownWrap .fd-dd-item-meta {
     width: 100%;
-    box-sizing: border-box;
+    justify-content: space-between;
   }
 
   :is(#hearing, [data-hearing-scope]) .presets-grid.fd-presets-modern,
@@ -822,61 +2433,140 @@ html.dark #hearing #hearingSubmitBtn,
     padding: 8px 14px;
   }
 
+  :is(#hearing, [data-hearing-scope]) .snippet-category-tabs,
+  #hearing .snippet-category-tabs {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .snippet-tab-btn,
+  #hearing .snippet-tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+
+  /* Prevent mobile auto-zoom on all inputs/selects/textareas */
   :is(#hearing, [data-hearing-scope]) .custom-dropdown-search-input,
   :is(#hearing, [data-hearing-scope]) #hearingDropdownSearch,
   :is(#hearing, [data-hearing-scope]) #hearingStageDropdownSearch,
+  :is(#hearing, [data-hearing-scope]) #customStage,
   :is(#hearing, [data-hearing-scope]) .notes-textarea,
   :is(#hearing, [data-hearing-scope]) #hearingWhatsAppPhoneInput,
+  :is(#hearing, [data-hearing-scope]) #hearingDisposalComment,
+  :is(#hearing, [data-hearing-scope]) #hearingDisposalStatusSelect,
   #hearing .custom-dropdown-search-input,
   #hearing #hearingDropdownSearch,
   #hearing #hearingStageDropdownSearch,
+  #hearing #customStage,
   #hearing .notes-textarea,
-  #hearing #hearingWhatsAppPhoneInput {
+  #hearing #hearingWhatsAppPhoneInput,
+  #hearing #hearingDisposalComment,
+  #hearing #hearingDisposalStatusSelect {
     font-size: 16px;
   }
 
-  :is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger.fd-omni-search-trigger,
-  :is(#hearing, [data-hearing-scope]) #hearingStageDropdownTrigger,
-  #hearing .custom-dropdown-trigger.fd-omni-search-trigger,
-  #hearing #hearingStageDropdownTrigger {
+  /* Touch Targets >= 44 x 44 px */
+  :is(#hearing, [data-hearing-scope]) .custom-dropdown-trigger,
+  :is(#hearing, [data-hearing-scope]) .custom-dropdown-item,
+  :is(#hearing, [data-hearing-scope]) .preset-btn,
+  :is(#hearing, [data-hearing-scope]) .quick-stage-chip,
+  :is(#hearing, [data-hearing-scope]) .snippet-tab-btn,
+  :is(#hearing, [data-hearing-scope]) .stage-rec-pill,
+  :is(#hearing, [data-hearing-scope]) .fd-disposal-chip,
+  :is(#hearing, [data-hearing-scope]) .cal-btn,
+  :is(#hearing, [data-hearing-scope]) .cal-today-btn,
+  :is(#hearing, [data-hearing-scope]) .clear-btn,
+  :is(#hearing, [data-hearing-scope]) .radio-item,
+  :is(#hearing, [data-hearing-scope]) .btn.btn-outline,
+  :is(#hearing, [data-hearing-scope]) .btn-whatsapp-send,
+  :is(#hearing, [data-hearing-scope]) .fd-disposal-confirm-btn,
+  #hearing .custom-dropdown-trigger,
+  #hearing .custom-dropdown-item,
+  #hearing .preset-btn,
+  #hearing .quick-stage-chip,
+  #hearing .snippet-tab-btn,
+  #hearing .stage-rec-pill,
+  #hearing .fd-disposal-chip,
+  #hearing .cal-btn,
+  #hearing .cal-today-btn,
+  #hearing .clear-btn,
+  #hearing .radio-item,
+  #hearing .btn.btn-outline,
+  #hearing .btn-whatsapp-send,
+  #hearing .fd-disposal-confirm-btn {
     min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .custom-dropdown-item,
+  #hearing .custom-dropdown-item {
+    display: flex;
   }
 
   :is(#hearing, [data-hearing-scope]) .preset-btn,
   #hearing .preset-btn {
-    min-height: 44px;
+    justify-content: center;
     font-size: 13px;
     padding: 8px 6px;
   }
 
   :is(#hearing, [data-hearing-scope]) .quick-stage-chip,
   #hearing .quick-stage-chip {
-    min-height: 40px;
     padding: 8px 12px;
     font-size: 12.5px;
-    display: inline-flex;
-    align-items: center;
   }
 
   :is(#hearing, [data-hearing-scope]) .order-snippet-chip,
   #hearing .order-snippet-chip {
-    min-height: 36px;
-    padding: 6px 10px;
-    font-size: 12px;
-    display: inline-flex;
-    align-items: center;
+    display: flex;
+    align-items: flex-start;
+    text-align: left;
+    min-height: 44px;
+    padding: 10px 14px;
   }
 
-  :is(#hearing, [data-hearing-scope]) .fd-meta-divider,
-  #hearing .fd-meta-divider {
-    display: none;
+  :is(#hearing, [data-hearing-scope]) .fd-snippet-trigger-btn,
+  #hearing .fd-snippet-trigger-btn {
+    min-height: 44px;
+    padding: 8px 12px;
   }
 
-  :is(#hearing, [data-hearing-scope]) .fd-meta-item,
-  #hearing .fd-meta-item {
-    padding: 4px 8px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.03));
-    border-radius: var(--radius-sm, 6px);
+  :is(#hearing, [data-hearing-scope]) .fd-copy-case-btn,
+  :is(#hearing, [data-hearing-scope]) .fd-modal-close-btn,
+  :is(#hearing, [data-hearing-scope]) .report-close-x,
+  :is(#hearing, [data-hearing-scope]) .fd-omni-clear-btn,
+  :is(#hearing, [data-hearing-scope]) .fd-omni-chevron-btn,
+  #hearing .fd-copy-case-btn,
+  #hearing .fd-modal-close-btn,
+  #hearing .report-close-x,
+  #hearing .fd-omni-clear-btn,
+  #hearing .fd-omni-chevron-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .fd-meta-strip-header,
+  #hearing .fd-meta-strip-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .fd-meta-strip-inner,
+  #hearing .fd-meta-strip-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .fd-meta-court,
+  #hearing .fd-meta-court {
+    grid-column: 1 / -1;
   }
 
   :is(#hearing, [data-hearing-scope]) .btn-whatsapp-action,
@@ -925,13 +2615,6 @@ html.dark #hearing #hearingSubmitBtn,
     font-size: 10.5px;
   }
 
-  :is(#hearing, [data-hearing-scope]) .cal-btn,
-  :is(#hearing, [data-hearing-scope]) .cal-today-btn,
-  #hearing .cal-btn,
-  #hearing .cal-today-btn {
-    min-height: 44px;
-  }
-
   #hearing .case-detail-value,
   #hearing .timeline-data,
   :is(#hearing, [data-hearing-scope]) .case-detail-value,
@@ -948,9 +2631,9 @@ html.dark #hearing #hearingSubmitBtn,
     padding: 0;
   }
 
-  :is(#hearing, [data-hearing-scope]) .radio-item,
-  #hearing .radio-item {
-    min-height: 44px;
+  :is(#hearing, [data-hearing-scope]) .fd-submit-btn-wrap,
+  #hearing .fd-submit-btn-wrap {
+    width: 100%;
   }
 
   :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
@@ -960,14 +2643,9 @@ html.dark #hearing #hearingSubmitBtn,
     min-height: 48px;
     width: 100%;
   }
-
-  :is(#hearing, [data-hearing-scope]) .fd-dual-grid,
-  #hearing .fd-dual-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
-/* ─── 10. Narrow Mobile Viewports (<= 480px Contract) ─────── */
+/* ─── 11. Narrow Mobile Viewports (<= 480px Contract) ──────────────── */
 @media (max-width: 480px) {
   :is(#hearing, [data-hearing-scope]) .cal-header,
   #hearing .cal-header {
@@ -995,38 +2673,17 @@ html.dark #hearing #hearingSubmitBtn,
   #hearing .dropdown-trigger.fd-cal-dd-trigger {
     width: 100%;
     justify-content: space-between;
-  }
-
-  :is(#hearing, [data-hearing-scope]) .cal-btn,
-  :is(#hearing, [data-hearing-scope]) .cal-today-btn,
-  #hearing .cal-btn,
-  #hearing .cal-today-btn {
     min-height: 44px;
   }
 
-  #hearing .case-detail-value,
-  #hearing .timeline-data,
-  :is(#hearing, [data-hearing-scope]) .case-detail-value,
-  :is(#hearing, [data-hearing-scope]) .timeline-data {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+  :is(#hearing, [data-hearing-scope]) .fd-modal-footer,
+  #hearing .fd-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
   }
 
-  :is(#hearing, [data-hearing-scope]) .fd-cal-day,
-  #hearing .fd-cal-day {
-    min-height: 44px;
-  }
-
-  :is(#hearing, [data-hearing-scope]) .radio-item,
-  #hearing .radio-item {
-    min-height: 44px;
-  }
-
-  :is(#hearing, [data-hearing-scope]) #hearingSubmitBtn,
-  :is(#hearing, [data-hearing-scope]) #sendWhatsAppHearingBtn,
-  #hearing #hearingSubmitBtn,
-  #hearing #sendWhatsAppHearingBtn {
-    min-height: 48px;
+  :is(#hearing, [data-hearing-scope]) .fd-modal-footer > button,
+  #hearing .fd-modal-footer > button {
     width: 100%;
   }
 }

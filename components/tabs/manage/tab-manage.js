@@ -583,13 +583,21 @@ function renderCaseHubSearchResults(context, results, query) {
 }
 
 // Select Case from results
-function selectCaseForHub(caseNo, context) {
+function selectCaseForHub(caseNo, context, caseId) {
   const records = Array.isArray(window.allCaseRecords) ? window.allCaseRecords : [];
-  const found = records.find(
-    (c) =>
-      (c.caseNo || "").toLowerCase() === caseNo.toLowerCase() ||
-      (c.criminalCaseNumber || "").toLowerCase() === caseNo.toLowerCase(),
-  );
+  let found = null;
+  if (caseId !== undefined && caseId !== null && caseId !== "") {
+    found = records.find((c) => c && String(c.id) === String(caseId));
+  }
+  if (!found && caseNo) {
+    const target = String(caseNo).toLowerCase();
+    found = records.find(
+      (c) =>
+        (c.caseNo || "").toLowerCase() === target ||
+        (c.criminalCaseNumber || "").toLowerCase() === target ||
+        (c.caseNumber || "").toLowerCase() === target,
+    );
+  }
 
   clearCaseHubSearchResults(context);
 

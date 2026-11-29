@@ -967,16 +967,17 @@ function loadCaseInDetailTab(caseIdentifier) {
 
   const actEdit = container.querySelector("#detailActEdit");
   if (actEdit) {
-    actEdit.onclick = () => {
-      if (typeof showTab === "function") showTab("manage");
-      setTimeout(() => {
-        if (typeof switchCaseHubMode === "function") switchCaseHubMode("update");
-        const searchInput = document.getElementById("updateSearchInput") || document.getElementById("caseHubSearchInput");
-        if (searchInput) {
-          searchInput.value = caseNo;
-          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-        }
-      }, 50);
+    actEdit.onclick = async () => {
+      if (typeof showTab === "function") await showTab("manage");
+      if (typeof switchCaseHubMode === "function") switchCaseHubMode("update");
+      const searchInput = document.getElementById("hubUpdateSearchInput");
+      if (searchInput) {
+        searchInput.value = caseNo;
+        if (typeof toggleSearchClearBtn === "function") toggleSearchClearBtn("update");
+      }
+      if (typeof selectCaseForHub === "function") {
+        selectCaseForHub(caseNo, "update", c.id);
+      }
     };
   }
 

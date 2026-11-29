@@ -70,3 +70,38 @@ Agar kisi ek table me koi refinement ya bug fix kiya jata hai, to wo automatical
 4. **Zero Hard-Coded Colors:** Hamesha CSS variables (`var(--...)`) use karne hain.
 5. **Mobile-First Responsive:** 375px se lekar desktop tak fluid responsiveness maintain honi chahiye.
 6. **Do Not Copy Old Design, Pattern:** Purane ya deprecated legacy UI design, hard-coded gradients, ya obsolete patterns ko copy ya resurrect nahi karna. Hamesha modern token-based design architecture hi follow karni hai.
+
+---
+
+## 4. Universal Segmented Control & View Toggle Standard
+
+Project ke sabhi segmented button groups (e.g. `#causelist .chips`, `#upcoming .chips.upcoming-chips-full`, `#manage .segmented-control`, `#detail .detail-segment-strip`, `#paisa .paisa-account-nav-tabs`, `#todo .todo-filter-strip`, `#courts .court-status-segmented`, `#settings .settings-subtabs-bar`, `#transfer .transfer-nav-bar`) aur sabhi 2-button View Toggles (`List / Card` toggles in `#upcoming`, `#undated`, `#all`, `#transfer`, `#disposed`, `#livecrud`) ko **100% uniform Advocate Gold Elevated Segment** pattern follow karna hoga:
+
+### A. Container (Track)
+* `background-color: var(--bg-subtle);`
+* `border: 1px solid var(--border-subtle);`
+* `border-radius: var(--radius-lg, 12px);` (compact view toggles ke liye `var(--radius-md, 8px)` / `10px`)
+* `padding: 3px;` (ya `var(--space-1, 4px)`)
+
+### B. Inactive Segment & Hover
+* **Inactive:** `background: transparent; border: 1px solid transparent; color: var(--fg-secondary); font-weight: var(--font-semibold, 600);`
+* **Hover (`:hover:not(.active):not(.is-selected)`):** `color: var(--fg-primary); background-color: var(--bg-surface-hover);`
+* **SVG Icon Sync:** `svg { color: inherit; stroke: currentColor; flex-shrink: 0; }`
+
+### C. Active Segment (`.active` / `.is-selected`)
+* **Light Mode:**
+  * `background-color: var(--bg-surface);`
+  * `border-color: var(--border-subtle);`
+  * `color: var(--accent);`
+  * `font-weight: var(--font-bold, 700);`
+  * `box-shadow: var(--shadow-sm);`
+* **Dark Mode (`[data-theme="dark"], html.dark, body.dark`):**
+  * `background-color: var(--bg-surface-raised);`
+  * `border-color: var(--btn-glow-border);`
+  * `color: var(--accent);` (resolves to `--gold-400`)
+  * `box-shadow: var(--shadow-sm);`
+* **Semantic Exceptions:** Jahan segment ka apna semantic meaning ho (e.g. `#manage .segment-btn.danger-tab.active` ya `#todo .todo-filter-tab.tab-urgent.active` / `.tab-done.active`), wahan container, surface, border-width, aur shadow identical rahenge, sirf `color` aur `border-color` semantic feedback token (`--feedback-danger` / `--feedback-success`) use karega.
+
+### D. Zero Hard-Coded Colors & Mobile Touch Targets
+* Kisi bhi segmented control ya `.active` state me raw hex (`#...`) ya `rgba(...)` hard-code nahi karna — hamesha `styles/tokens.css` ke tokens use karne hain.
+* Mobile (`@media (max-width: 768px)`) par interactive segmented buttons / view-toggles ka touch target `min-height: var(--touch-target-min, 44px)` maintain rahega, bina desktop layout (`>= 769px`) ko badle.

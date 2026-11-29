@@ -22,6 +22,7 @@
 5. **Important Button Glow:** Primary/important CTA buttons must use Tailwind-theme glow tokens (`--btn-glow-border`, `--btn-glow-ring`, `--btn-glow-shadow`).
 6. **Universal Tailwind CSS & DRY Styling:** Use Tailwind CSS standard utility architecture alongside existing shared classes (`styles/components.css`). Never duplicate shared component styles (buttons, cards, forms, tables, badges, modals).
 7. **Eradicate Browser Defaults & WebKit Ugliness:** Keep default scrollbars, number spinners, native date icons, raw blue focus halos (use `var(--shadow-focus)`), and mobile tap gray highlights (`-webkit-tap-highlight-color: transparent`) reset via `styles/reset.css`.
+8. **Minimal Pills / Anti-Badge-Clutter:** Avoid pill-heavy UI designs. Do not overuse rounded `999px` pills, chips, or badges for labels, metadata, or sub-items; prefer clean plain typography, subtle inline dividers, or minimal structured rows/tags.
 
 ---
 

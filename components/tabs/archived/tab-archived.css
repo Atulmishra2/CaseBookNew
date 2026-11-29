@@ -239,10 +239,11 @@
 /* Dual View Toggle */
 :is(#archived, [data-archived-scope]) .view-toggle {
   display: inline-flex;
-  background: var(--bg-surface-raised);
+  background: var(--bg-subtle);
   padding: 3px;
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-lg, 10px);
   border: 1px solid var(--border-subtle);
+  gap: 2px;
 }
 
 :is(#archived, [data-archived-scope]) .view-btn {
@@ -251,10 +252,10 @@
   gap: 6px;
   padding: 6px 12px;
   height: 32px;
-  border-radius: 6px;
-  border: none;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid transparent;
   background: transparent;
-  color: var(--fg-muted);
+  color: var(--fg-secondary);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -266,10 +267,26 @@
   stroke: currentColor;
 }
 
-:is(#archived, [data-archived-scope]) .view-btn.active {
-  background: var(--bg-surface);
+:is(#archived, [data-archived-scope]) .view-btn:hover:not(.active) {
   color: var(--fg-primary);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: var(--bg-surface-hover);
+}
+
+:is(#archived, [data-archived-scope]) .view-btn.active {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--accent);
+  font-weight: var(--font-bold, 700);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] :is(#archived, [data-archived-scope]) .view-btn.active,
+html.dark :is(#archived, [data-archived-scope]) .view-btn.active,
+body.dark :is(#archived, [data-archived-scope]) .view-btn.active {
+  background-color: var(--bg-surface-raised);
+  border-color: var(--btn-glow-border);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Toolbar */

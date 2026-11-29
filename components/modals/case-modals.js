@@ -2146,13 +2146,21 @@ function renderSelectedCaseDetails(caseObj) {
 
   const editBtn = document.getElementById("detailEditBtn");
   if (editBtn) {
-    editBtn.onclick = () => {
-      showTab("update");
-      const searchInput = document.getElementById("updateSearchInput");
+    editBtn.onclick = async () => {
+      const targetNo = caseObj.caseNo || caseObj.criminalCaseNumber || caseObj.caseNumber || "";
+      if (typeof closeCaseDetailsFullModal === "function") closeCaseDetailsFullModal();
+      if (typeof showTab === "function") await showTab("manage");
+      if (typeof switchCaseHubMode === "function") switchCaseHubMode("update");
+      const searchInput = document.getElementById("hubUpdateSearchInput");
       if (searchInput) {
-        searchInput.value = caseObj.caseNo || caseObj.criminalCaseNumber || "";
+        searchInput.value = targetNo;
+        if (typeof toggleSearchClearBtn === "function") toggleSearchClearBtn("update");
       }
-      loadCaseForUpdate(caseObj.caseNo || caseObj.criminalCaseNumber);
+      if (typeof selectCaseForHub === "function") {
+        selectCaseForHub(targetNo, "update", caseObj.id);
+      } else if (typeof loadCaseForUpdate === "function") {
+        loadCaseForUpdate(targetNo, caseObj.caseType, caseObj.id);
+      }
     };
   }
 
@@ -3659,13 +3667,19 @@ function hydrateDossierModal(c) {
 
   const footerEditBtn = document.getElementById("cdmFooterEditBtn");
   const menuEditBtn = document.getElementById("cdmMenuEditBtn");
-  const doEdit = () => {
+  const doEdit = async () => {
     closeCaseDetailsFullModal();
-    if (typeof showTab === "function") showTab("update");
-    const searchInput = document.getElementById("updateSearchInput");
-    if (searchInput) searchInput.value = caseNumber;
-    if (typeof loadCaseForUpdate === "function") {
-      loadCaseForUpdate(caseNumber);
+    if (typeof showTab === "function") await showTab("manage");
+    if (typeof switchCaseHubMode === "function") switchCaseHubMode("update");
+    const searchInput = document.getElementById("hubUpdateSearchInput");
+    if (searchInput) {
+      searchInput.value = caseNumber;
+      if (typeof toggleSearchClearBtn === "function") toggleSearchClearBtn("update");
+    }
+    if (typeof selectCaseForHub === "function") {
+      selectCaseForHub(caseNumber, "update", c?.id);
+    } else if (typeof loadCaseForUpdate === "function") {
+      loadCaseForUpdate(caseNumber, c?.caseType, c?.id);
     }
   };
   if (footerEditBtn) footerEditBtn.onclick = doEdit;
@@ -3896,6 +3910,14 @@ function forwardCaseDisposed(c) {
     ? isCaseDisposed(c)
     : /dispose|decid/i.test(c.caseStatus || c.status || c.case_status || "") ||
         Boolean(c.disposalComment || c.disposal_comment || c.disposalDate || c.disposal_date);
+}
+
+function forwardCaseArchived(c) {
+  if (!c) return false;
+  if (typeof isCaseArchived === "function") return isCaseArchived(c);
+  if (typeof window !== "undefined" && typeof window.isCaseArchived === "function") return window.isCaseArchived(c);
+  const status = String(c.caseStatus || c.status || c.case_status || "").toLowerCase();
+  return Boolean(c.isArchived || c.is_archived || status.includes("archive"));
 }
 
 function forwardCaseName(c) {
@@ -4164,7 +4186,7 @@ function forwardCaseHearingDate(c) {
 }
 
 function forwardCaseUndated(c) {
-  if (!c || forwardCaseDisposed(c)) return false;
+  if (!c || forwardCaseDisposed(c) || forwardCaseArchived(c)) return false;
   const d = forwardCaseHearingDate(c);
   // If the case has a valid scheduled next hearing date, it is NOT undated!
   if (d) return false;
@@ -4172,7 +4194,7 @@ function forwardCaseUndated(c) {
 }
 
 function isForwardEligibleCase(c) {
-  if (!c || forwardCaseDisposed(c)) return false;
+  if (!c || forwardCaseDisposed(c) || forwardCaseArchived(c)) return false;
   if (typeof isCaseWaitingForInitialFiling === "function" && isCaseWaitingForInitialFiling(c)) {
     return true;
   }

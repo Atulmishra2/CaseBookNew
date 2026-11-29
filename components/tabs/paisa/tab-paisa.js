@@ -2172,6 +2172,7 @@ function clearPaisaDateFilter(accountType = 'virtual') {
 }
 
 function renderPaisaTab() {
+  portalPaisaOverlaysToBody();
   populatePaisaMonthFilter();
 
   const filterFn = getPaisaDateRangeFilter(paisaSelectedPeriod);
@@ -2628,7 +2629,8 @@ function renderPaisaTransactionsFeed(transactions) {
   let html = '';
   const dateKeys = Object.keys(groups).sort().reverse();
 
-  dateKeys.forEach(dateKey => {
+  dateKeys.forEach((dateKey, idx) => {
+    const isExpanded = idx === 0;
     let headerLabel = dateKey;
     if (dateKey === todayStr) {
       headerLabel = 'Today';
@@ -2759,9 +2761,9 @@ function renderPaisaTransactionsFeed(transactions) {
     const dailyNet = dailyRecv - dailySpent;
 
     html += `
-      <div class="paisa-date-group-block collapsed">
+      <div class="paisa-date-group-block${isExpanded ? '' : ' collapsed'}">
         <!-- iOS Settings Style Section Header / Collapsible Trigger -->
-        <div class="paisa-date-group-header" onclick="togglePaisaDateGroup(this)" role="button" aria-expanded="false">
+        <div class="paisa-date-group-header" onclick="togglePaisaDateGroup(this)" role="button" aria-expanded="${isExpanded ? 'true' : 'false'}">
           <div class="header-left">
             <iconify-icon icon="lucide:calendar-days"></iconify-icon>
             <span>${headerLabel}</span>
@@ -2782,7 +2784,7 @@ function renderPaisaTransactionsFeed(transactions) {
         </div>
 
         <!-- Collapsible Content (Direct Table & Mobile View without extra wrapper) -->
-        <div class="table-content">
+        <div class="table-content${isExpanded ? ' open' : ''}">
           <div class="table-inner">
             <!-- Mobile View: iOS Settings List + Footer -->
             <div class="paisa-mobile-view-wrap">
@@ -4301,10 +4303,51 @@ function clearPaisaLocalStorage() {
   }
 }
 
+function portalPaisaOverlaysToBody() {
+  if (typeof document === 'undefined' || !document.body) return;
+  const ids = [
+    'paisaReceivedModal',
+    'paisaSpendModal',
+    'paisaDetailModal',
+    'paisaReportsModal',
+    'paisaTransferModal',
+    'paisaPersonalSpendModal',
+    'paisaToast'
+  ];
+  const paisaRoot = document.getElementById('paisa');
+  ids.forEach((id) => {
+    const inTab = paisaRoot ? paisaRoot.querySelector(`#${id}`) : null;
+    const allMatches = Array.from(document.querySelectorAll(`#${id}`));
+    allMatches.forEach((el) => {
+      if (inTab && el !== inTab && el.parentElement === document.body) {
+        el.remove();
+      }
+    });
+    const target = inTab || document.getElementById(id);
+    if (target) {
+      target.setAttribute('data-paisa-scope', '');
+      if (target.parentElement !== document.body) {
+        document.body.appendChild(target);
+      }
+    }
+  });
+}
+
 function initPaisaTab() {
+  portalPaisaOverlaysToBody();
   loadPaisaFromStorage();
   loadPersonalFromStorage();
   updatePaisaBadge();
+  if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+    ['paisaVirtualCashflowPulseCard', 'paisaPersonalBudgetPulseCard'].forEach(id => {
+      const card = document.getElementById(id);
+      if (card) {
+        card.classList.remove('collapsed');
+        const hdr = card.querySelector('.paisa-pulse-header');
+        if (hdr) hdr.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
   if (currentActiveTabId === 'paisa') {
     renderPaisaTab();
   }
@@ -5608,7 +5651,8 @@ function renderPersonalTransactionsFeed() {
   let html = '';
   const dateKeys = Object.keys(groups).sort().reverse();
 
-  dateKeys.forEach(dateKey => {
+  dateKeys.forEach((dateKey, idx) => {
+    const isExpanded = idx === 0;
     let headerLabel = dateKey;
     if (dateKey === todayStr) {
       headerLabel = 'Today';
@@ -5696,9 +5740,9 @@ function renderPersonalTransactionsFeed() {
     const dailyNet = dailyIn - dailyOut;
 
     html += `
-      <div class="paisa-date-group-block collapsed">
+      <div class="paisa-date-group-block${isExpanded ? '' : ' collapsed'}">
         <!-- iOS Settings Style Header -->
-        <div class="paisa-date-group-header" onclick="togglePaisaDateGroup(this)" role="button" aria-expanded="false">
+        <div class="paisa-date-group-header" onclick="togglePaisaDateGroup(this)" role="button" aria-expanded="${isExpanded ? 'true' : 'false'}">
           <div class="header-left">
             <iconify-icon icon="lucide:calendar-days"></iconify-icon>
             <span>${headerLabel}</span>
@@ -5719,7 +5763,7 @@ function renderPersonalTransactionsFeed() {
         </div>
 
         <!-- Collapsible Content -->
-        <div class="table-content">
+        <div class="table-content${isExpanded ? ' open' : ''}">
           <div class="table-inner">
             <!-- Mobile View: List + Footer -->
             <div class="paisa-mobile-view-wrap">
