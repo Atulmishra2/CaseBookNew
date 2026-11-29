@@ -278,8 +278,7 @@
         <div class="modal-header">
           <div class="modal-header-info">
             <div
-              class="modal-icon"
-              class="todo-stat-icon-warn"
+              class="modal-icon todo-stat-icon-warn"
             >
               <iconify-icon icon="lucide:bell"></iconify-icon>
             </div>
@@ -291,9 +290,8 @@
                 Task Reminder Alert
               </h3>
               <p
-                class="todo-modal-subtitle"
+                class="todo-modal-subtitle modal-subtitle"
                 id="todoReminderModalTaskSubtitle"
-                class="modal-subtitle"
               >
                 Set audio chime and desktop notification
               </p>
@@ -360,23 +358,21 @@
             </button>
           </div>
           <div
-            class="todo-reminder-status-info"
+            class="todo-reminder-status-info todo-modal-info-box"
             id="todoReminderCurrentStatusText"
-            class="todo-modal-info-box"
           >
             No reminder active for this task.
           </div>
         </div>
         <div
-          class="modal-footer"
-          class="todo-modal-footer"
+          class="modal-footer todo-modal-footer"
         >
           <button
             type="button"
-            class="table-view-btn"
+            class="table-view-btn todo-modal-delete-btn"
             id="todoReminderRemoveBtn"
             onclick="removeTaskReminderFromModal()"
-            class="todo-modal-delete-btn" style="display: none;"
+            style="display: none;"
           >
             <iconify-icon icon="lucide:trash-2"></iconify-icon> Remove Alert
           </button>

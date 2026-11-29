@@ -57,7 +57,7 @@ window.__casebook_tabs["todo"] = `
                 <div class="form-group todo-searchable-group">
                     <div class="todo-label-row">
                         <label for="todoCaseSearchInput">Link to Case</label>
-                        <span class="todo-field-hint">Type to search — or pick 📌 General Task</span>
+                        <span class="todo-field-hint">Type to search — or pick General Task</span>
                     </div>
                     <div class="todo-combobox-wrapper" id="todoComboboxWrapper">
                         <button type="button" class="todo-select-trigger" id="todoCaseSelectTrigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleTodoCaseDropdown()">
@@ -142,7 +142,7 @@ window.__casebook_tabs["todo"] = `
                         <input type="text" id="todoCustomStepsInput" class="todo-custom-input with-icon" placeholder="e.g. Drafting, Verification, Filing, Notice Served">
                     </div>
                     <div class="custom-step-tips-row">
-                        <span>💡 Type steps separated by commas. Each will become a clickable check-step.</span>
+                        <span><iconify-icon icon="lucide:lightbulb"></iconify-icon> Type steps separated by commas. Each will become a clickable check-step.</span>
                     </div>
                 </div>
 
@@ -270,6 +270,7 @@ window.__casebook_tabs["todo"] = `
     <div
       id="todoReminderModal"
       class="modal-overlay hidden"
+      data-todo-scope
       role="dialog"
       aria-modal="true"
       aria-labelledby="todoReminderModalTitle"
@@ -279,8 +280,7 @@ window.__casebook_tabs["todo"] = `
         <div class="modal-header">
           <div class="modal-header-info">
             <div
-              class="modal-icon"
-              class="todo-stat-icon-warn"
+              class="modal-icon todo-stat-icon-warn"
             >
               <iconify-icon icon="lucide:bell"></iconify-icon>
             </div>
@@ -292,9 +292,8 @@ window.__casebook_tabs["todo"] = `
                 Task Reminder Alert
               </h3>
               <p
-                class="todo-modal-subtitle"
+                class="todo-modal-subtitle modal-subtitle"
                 id="todoReminderModalTaskSubtitle"
-                class="modal-subtitle"
               >
                 Set audio chime and desktop notification
               </p>
@@ -361,23 +360,21 @@ window.__casebook_tabs["todo"] = `
             </button>
           </div>
           <div
-            class="todo-reminder-status-info"
+            class="todo-reminder-status-info todo-modal-info-box"
             id="todoReminderCurrentStatusText"
-            class="todo-modal-info-box"
           >
             No reminder active for this task.
           </div>
         </div>
         <div
-          class="modal-footer"
-          class="todo-modal-footer"
+          class="modal-footer todo-modal-footer"
         >
           <button
             type="button"
-            class="table-view-btn"
+            class="table-view-btn todo-modal-delete-btn"
             id="todoReminderRemoveBtn"
             onclick="removeTaskReminderFromModal()"
-            class="todo-modal-delete-btn" style="display: none;"
+            style="display: none;"
           >
             <iconify-icon icon="lucide:trash-2"></iconify-icon> Remove Alert
           </button>
@@ -406,6 +403,7 @@ window.__casebook_tabs["todo"] = `
     <div
       id="taskDetailsModal"
       class="modal-overlay hidden"
+      data-todo-scope
       role="dialog"
       aria-modal="true"
       aria-labelledby="taskDetailsModalTitle"
@@ -1748,8 +1746,8 @@ function renderCaseTasks(filter = currentTodoFilter) {
       : filter === "completed"
         ? "No completed tasks yet. Mark tasks finished as you prepare for court hearings."
         : filter === "dueSoon"
-          ? "🎉 No tasks due soon or overdue! All your deadlines are on track."
-          : "No case preparation tasks found. Choose a case on the left to schedule your first appearance deadline.";
+          ? "No tasks due soon or overdue. All your deadlines are on track."
+          : "No case preparation tasks found. Click Add New Task to schedule your first deadline.";
     container.innerHTML = `
       <div class="todo-empty-state">
         <div class="todo-empty-icon-wrap">
@@ -1961,7 +1959,7 @@ function openTaskDetailsModal(taskId) {
             <div class="timeline-item ${itemClass}"
                  onclick="toggleTaskSubStep('${task.id}', ${step.id})"
                  title="${step.completed ? 'Click to re-open: ' + step.name : (isNextStep ? 'Click to complete: ' + step.name : 'Complete previous steps first')}">
-              <div class="timeline-icon">${step.completed ? '✓' : step.id}</div>
+              <div class="timeline-icon">${step.completed ? '<iconify-icon icon="lucide:check"></iconify-icon>' : step.id}</div>
               <div class="timeline-content">
                 <h4>${step.name}</h4>
                 <p>${step.date ? 'Completed on: ' + formatDateDMY(step.date) : (isNextStep ? 'Current pending action' : 'Sub-step')}
@@ -2245,16 +2243,16 @@ function renderFloatingReminderAlert(task) {
 
   card.innerHTML = `
     <div class="floating-rem-top">
-      <div class="floating-rem-icon">⏰</div>
+      <div class="floating-rem-icon"><iconify-icon icon="lucide:alarm-clock"></iconify-icon></div>
       <div class="floating-rem-info">
         <div class="floating-rem-badge-row">
           <span class="floating-rem-tag">REMINDER ALERT</span>
           ${caseLabel}
         </div>
         <div class="floating-rem-title">${task.taskTitle}</div>
-        <div class="floating-rem-deadline">📅 Deadline: <strong>${formatDateDMY(task.deadlineDate)}</strong></div>
+        <div class="floating-rem-deadline"><iconify-icon icon="lucide:calendar"></iconify-icon> Deadline: <strong>${formatDateDMY(task.deadlineDate)}</strong></div>
       </div>
-      <button type="button" class="floating-rem-close-btn" onclick="dismissTaskReminder('${task.id}')" title="Dismiss">✕</button>
+      <button type="button" class="floating-rem-close-btn" onclick="dismissTaskReminder('${task.id}')" title="Dismiss" aria-label="Dismiss reminder"><iconify-icon icon="lucide:x"></iconify-icon></button>
     </div>
     <div class="floating-rem-actions">
       <button type="button" class="floating-rem-btn snooze" onclick="snoozeTaskReminder('${task.id}', 60)">
@@ -2555,7 +2553,7 @@ setTimeout(() => {
       label.textContent = "Select a case or choose General Task";
       label.classList.add("placeholder");
     } else if (select.value === "__GENERAL__") {
-      label.textContent = "📌 General Task (no case linked)";
+      label.textContent = "General Task (no case linked)";
       label.classList.remove("placeholder");
     } else {
       const found = (window.allCaseRecords || []).find((record) => getCaseNumber(record).toLowerCase() === select.value.toLowerCase());
@@ -2577,7 +2575,7 @@ setTimeout(() => {
     general.setAttribute("role", "option");
     general.setAttribute("aria-selected", String(selected === "__GENERAL__"));
     general.dataset.value = "__GENERAL__";
-    general.innerHTML = '<span><strong>📌 General Task</strong><small>Office / personal work, reminders, filings</small></span><span class="todo-case-option-check">✓</span>';
+    general.innerHTML = '<span><strong>General Task</strong><small>Office / personal work, reminders, filings</small></span><span class="todo-case-option-check"><iconify-icon icon="lucide:check"></iconify-icon></span>';
     general.addEventListener("click", () => selectTodoCase("__GENERAL__"));
     list.appendChild(general);
 
@@ -2613,7 +2611,7 @@ setTimeout(() => {
         option.setAttribute("aria-selected", String(isSelected));
         option.dataset.value = number;
         const hearing = record.nextHearing && record.nextHearing !== "—" ? `Hearing: ${formatDateDMY(record.nextHearing)}` : "No hearing scheduled";
-        option.innerHTML = `<span><strong>${todoEscape(number)}</strong><small>${todoEscape(getCaseName(record))}</small><em>${todoEscape(record.courtName || record.criminalCourtName || "District Court")} · ${todoEscape(hearing)}</em></span><span class="todo-case-option-check">✓</span>`;
+        option.innerHTML = `<span><strong>${todoEscape(number)}</strong><small>${todoEscape(getCaseName(record))}</small><em>${todoEscape(record.courtName || record.criminalCourtName || "District Court")} · ${todoEscape(hearing)}</em></span><span class="todo-case-option-check"><iconify-icon icon="lucide:check"></iconify-icon></span>`;
         option.addEventListener("click", () => selectTodoCase(number));
         list.appendChild(option);
       });
@@ -2675,7 +2673,7 @@ setTimeout(() => {
   function populateTodoCaseDropdown(selectedCaseNo = "") {
     const select = document.getElementById("todoCaseSelect");
     if (!select) return;
-    select.innerHTML = '<option value="">-- Choose Case to Link --</option><option value="__GENERAL__">📌 General Task (no case linked)</option>';
+    select.innerHTML = '<option value="">-- Choose Case to Link --</option><option value="__GENERAL__">General Task (no case linked)</option>';
     const records = [...(window.allCaseRecords || [])].sort((a, b) => getCaseNumber(a).localeCompare(getCaseNumber(b)));
     records.forEach((record) => {
       const number = getCaseNumber(record);
