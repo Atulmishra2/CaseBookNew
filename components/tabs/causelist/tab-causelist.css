@@ -467,11 +467,11 @@ body.dark :is(#causelist, [data-causelist-scope]) .causelist-court-custom-dropdo
 
 :is(#causelist, [data-causelist-scope]) .chip.active,
 .causelist-board-shell .chip.active {
-  background-color: var(--bg-surface);
-  border-color: var(--border-subtle);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#causelist, [data-causelist-scope]) .chip.active,
@@ -480,10 +480,10 @@ html.dark :is(#causelist, [data-causelist-scope]) .chip.active,
 html.dark .causelist-board-shell .chip.active,
 body.dark :is(#causelist, [data-causelist-scope]) .chip.active,
 body.dark .causelist-board-shell .chip.active {
-  background-color: var(--bg-surface-raised);
-  border-color: var(--btn-glow-border);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 /* ─── 4. Matters List & Accordion Rows ─────────────────────────────── */

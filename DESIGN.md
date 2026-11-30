@@ -89,17 +89,12 @@ Project ke sabhi segmented button groups (e.g. `#causelist .chips`, `#upcoming .
 * **SVG Icon Sync:** `svg { color: inherit; stroke: currentColor; flex-shrink: 0; }`
 
 ### C. Active Segment (`.active` / `.is-selected`)
-* **Light Mode:**
-  * `background-color: var(--bg-surface);`
-  * `border-color: var(--border-subtle);`
+* **Light & Dark Mode (Semantic Tokens):**
+  * `background-color: var(--seg-active-bg);` (Subtle warm gold tint blended over elevated surface)
+  * `border-color: var(--seg-active-border);` (Softened brass hairline border)
   * `color: var(--accent);`
   * `font-weight: var(--font-bold, 700);`
-  * `box-shadow: var(--shadow-sm);`
-* **Dark Mode (`[data-theme="dark"], html.dark, body.dark`):**
-  * `background-color: var(--bg-surface-raised);`
-  * `border-color: var(--btn-glow-border);`
-  * `color: var(--accent);` (resolves to `--gold-400`)
-  * `box-shadow: var(--shadow-sm);`
+  * `box-shadow: var(--seg-active-shadow);` (Subtle elevation + soft ambient gold halo in dark mode)
 * **Semantic Exceptions:** Jahan segment ka apna semantic meaning ho (e.g. `#manage .segment-btn.danger-tab.active` ya `#todo .todo-filter-tab.tab-urgent.active` / `.tab-done.active`), wahan container, surface, border-width, aur shadow identical rahenge, sirf `color` aur `border-color` semantic feedback token (`--feedback-danger` / `--feedback-success`) use karega.
 
 ### D. Zero Hard-Coded Colors & Mobile Touch Targets

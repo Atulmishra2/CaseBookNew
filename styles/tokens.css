@@ -157,6 +157,11 @@
   --btn-glow-ring:      rgba(227, 179, 65, 0.35);
   --btn-glow-shadow:    0 0 16px -2px rgba(212, 160, 23, 0.45);
 
+  /* segmented control & view toggle active tokens */
+  --seg-active-bg:      color-mix(in srgb, var(--gold-500) 7%, var(--bg-surface));
+  --seg-active-border:  rgba(161, 98, 7, 0.24);
+  --seg-active-shadow:  0 1px 3px rgba(161, 98, 7, 0.08), var(--shadow-sm);
+
   /* feedback (semantic aliases) */
   --feedback-success:      var(--success);
   --feedback-success-soft: var(--success-soft);
@@ -339,6 +344,11 @@ body.dark,
   --btn-glow-border:    var(--gold-300);
   --btn-glow-ring:      rgba(227, 179, 65, 0.45);
   --btn-glow-shadow:    0 0 20px -2px rgba(227, 179, 65, 0.55);
+
+  /* segmented control & view toggle active tokens (Dark) */
+  --seg-active-bg:      color-mix(in srgb, var(--gold-400) 9%, var(--bg-surface-raised));
+  --seg-active-border:  rgba(237, 199, 82, 0.48);
+  --seg-active-shadow:  var(--shadow-sm), 0 0 12px -3px rgba(227, 179, 65, 0.18);
 
   /* feedback */
   --feedback-success:      var(--success-dark);

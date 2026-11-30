@@ -209,26 +209,32 @@
   transition: all var(--transition-fast);
 }
 
+:is(#settings, [data-settings-scope]) .settings-subtab-btn svg {
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
 :is(#settings, [data-settings-scope]) .settings-subtab-btn:hover:not(.active) {
   color: var(--fg-primary);
   background-color: var(--bg-surface-hover);
 }
 
 :is(#settings, [data-settings-scope]) .settings-subtab-btn.active {
-  background-color: var(--bg-surface);
-  border-color: var(--border-subtle);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#settings, [data-settings-scope]) .settings-subtab-btn.active,
 html.dark :is(#settings, [data-settings-scope]) .settings-subtab-btn.active,
 body.dark :is(#settings, [data-settings-scope]) .settings-subtab-btn.active {
-  background-color: var(--bg-surface-raised);
-  border-color: var(--btn-glow-border);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 :is(#settings, [data-settings-scope]) .settings-subtab-badge {

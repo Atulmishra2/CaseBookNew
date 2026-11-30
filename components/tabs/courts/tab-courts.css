@@ -1263,11 +1263,11 @@
 }
 
 :is(#courts, [data-courts-scope]) .court-status-seg-btn.is-selected {
-  background-color: var(--bg-surface);
+  background-color: var(--seg-active-bg);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  border-color: var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--seg-active-border);
+  box-shadow: var(--seg-active-shadow);
 }
 
 :is(#courts, [data-courts-scope]) .court-accordion-card {
@@ -2033,10 +2033,10 @@
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-status-seg-btn.is-selected {
-  background-color: var(--bg-surface-raised);
-  border-color: var(--btn-glow-border);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-accordion-card {

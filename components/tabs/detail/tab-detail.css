@@ -924,7 +924,7 @@
 }
 
 :is(#detail, [data-detail-scope]) .segment-tab svg {
-  color: var(--fg-tertiary);
+  color: inherit;
   stroke: currentColor;
   flex-shrink: 0;
   transition: color 0.15s ease, transform 0.15s ease;
@@ -936,7 +936,7 @@
 }
 
 :is(#detail, [data-detail-scope]) .segment-tab:hover:not(.active) svg {
-  color: var(--fg-secondary);
+  color: inherit;
 }
 
 :is(#detail, [data-detail-scope]) .segment-tab:focus-visible {
@@ -945,19 +945,21 @@
 }
 
 :is(#detail, [data-detail-scope]) .segment-tab.active {
-  background-color: var(--bg-surface);
+  background-color: var(--seg-active-bg);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  border-color: var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--seg-active-border);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#detail, [data-detail-scope]) .segment-tab.active,
 html.dark :is(#detail, [data-detail-scope]) .segment-tab.active,
 body.dark :is(#detail, [data-detail-scope]) .segment-tab.active {
-  background-color: var(--bg-surface-raised);
-  border-color: var(--btn-glow-border);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
+  box-shadow: var(--seg-active-shadow);
+}
   box-shadow: var(--shadow-sm);
 }
 

@@ -107,7 +107,7 @@
   top: var(--space-1);
   bottom: var(--space-1);
   border-radius: var(--radius-lg);
-  background: var(--bg-surface);
+  background: var(--seg-active-bg);
   transition: all var(--transition-fast);
   z-index: 0;
   pointer-events: none;
@@ -141,11 +141,11 @@
 
 :is(#manage, [data-manage-scope]) .segment-btn.active,
 .case-hub-wrapper[data-manage-scope] .segment-btn.active {
-  background-color: var(--bg-surface);
+  background-color: var(--seg-active-bg);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  border-color: var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--seg-active-border);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#manage, [data-manage-scope]) .sliding-bg,
@@ -154,7 +154,7 @@ html.dark :is(#manage, [data-manage-scope]) .sliding-bg,
 html.dark .case-hub-wrapper[data-manage-scope] .sliding-bg,
 body.dark :is(#manage, [data-manage-scope]) .sliding-bg,
 body.dark .case-hub-wrapper[data-manage-scope] .sliding-bg {
-  background: var(--bg-surface-raised);
+  background: var(--seg-active-bg);
 }
 
 [data-theme="dark"] :is(#manage, [data-manage-scope]) .segment-btn.active,
@@ -163,10 +163,10 @@ html.dark :is(#manage, [data-manage-scope]) .segment-btn.active,
 html.dark .case-hub-wrapper[data-manage-scope] .segment-btn.active,
 body.dark :is(#manage, [data-manage-scope]) .segment-btn.active,
 body.dark .case-hub-wrapper[data-manage-scope] .segment-btn.active {
-  background-color: var(--bg-surface-raised);
-  border-color: var(--btn-glow-border);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 :is(#manage, [data-manage-scope]) .segment-btn.danger-tab.active,

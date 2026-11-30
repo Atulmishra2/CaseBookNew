@@ -828,20 +828,20 @@
 }
 
 :is(#transfer, [data-transfer-scope]) .view-btn.active {
-  background-color: var(--bg-surface);
-  border-color: var(--border-subtle);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#transfer, [data-transfer-scope]) .view-btn.active,
 html.dark :is(#transfer, [data-transfer-scope]) .view-btn.active,
 body.dark :is(#transfer, [data-transfer-scope]) .view-btn.active {
-  background-color: var(--bg-surface-raised);
-  border-color: var(--btn-glow-border);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 :is(#transfer, [data-transfer-scope]) .transfer-refresh-btn {

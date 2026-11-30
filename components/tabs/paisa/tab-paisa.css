@@ -127,26 +127,32 @@
   white-space: nowrap;
 }
 
+:is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn svg {
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
 :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn:hover:not(.active) {
   color: var(--fg-primary);
   background-color: var(--bg-surface-hover);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
-  background-color: var(--bg-surface);
-  border-color: var(--border-subtle);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active,
 html.dark :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active,
 body.dark :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
-  background-color: var(--bg-surface-raised);
-  border-color: var(--btn-glow-border);
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
   color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--seg-active-shadow);
 }
 
 :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active#paisaTabVirtualBtn,

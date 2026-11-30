@@ -248,11 +248,11 @@
 }
 
 :is(#todo, [data-todo-scope]) .todo-filter-tab.active {
-  background-color: var(--bg-surface);
+  background-color: var(--seg-active-bg);
   color: var(--accent);
   font-weight: var(--font-bold, 700);
-  border-color: var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--seg-active-border);
+  box-shadow: var(--seg-active-shadow);
 }
 
 :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-urgent.active {
@@ -2112,10 +2112,10 @@ html.dark :is(#todo,  [data-todo-scope]) .todo-filter-tab:hover  {
 [data-theme="dark"] :is(#todo, [data-todo-scope]) .todo-filter-tab.active,
 html.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.active,
 body.dark :is(#todo, [data-todo-scope]) .todo-filter-tab.active {
-  background-color: var(--bg-surface-raised);
+  background-color: var(--seg-active-bg);
   color: var(--accent);
-  border-color: var(--btn-glow-border);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--seg-active-border);
+  box-shadow: var(--seg-active-shadow);
 }
 
 [data-theme="dark"] :is(#todo, [data-todo-scope]) .todo-filter-tab.tab-urgent.active,
