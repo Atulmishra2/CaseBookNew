@@ -52,26 +52,35 @@
 
 :is(#courts, [data-courts-scope]) .head-left {
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-head-text {
+  display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  min-width: 0;
 }
 
 :is(#courts, [data-courts-scope]) .h1 {
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
 :is(#courts, [data-courts-scope]) .crest {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md, 8px);
-  background: var(--brand-soft, rgba(227, 179, 65, 0.12));
-  color: var(--accent);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg, 12px);
+  background: var(--action-bg, var(--brand));
+  color: var(--action-fg);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  flex-shrink: 0;
 }
 
 :is(#courts, [data-courts-scope]) .crest svg {
@@ -84,11 +93,17 @@
   font-weight: 800;
   color: var(--fg-primary);
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 :is(#courts, [data-courts-scope]) .sub {
   font-size: 13px;
   color: var(--fg-muted);
+  line-height: 1.3;
+}
+
+:is(#courts, [data-courts-scope]) .sub b {
+  font-weight: 500;
 }
 
 :is(#courts, [data-courts-scope]) .head-actions.court-header-actions,
@@ -326,24 +341,28 @@
 :is(#courts, [data-courts-scope]) .zen-jurisdiction-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 2px 7px;
-  border-radius: var(--radius-sm, 6px);
-  font-size: 10px;
+  gap: 5px;
+  padding: 0;
+  font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   flex-shrink: 0;
-  border: 1px solid var(--border-subtle);
+  background: transparent;
+  border: none;
+}
+
+:is(#courts, [data-courts-scope]) .zen-jurisdiction-pill::after {
+  content: "·";
+  color: var(--fg-muted);
+  font-weight: 700;
 }
 
 :is(#courts, [data-courts-scope]) .zen-jurisdiction-pill.is-civil {
-  background: var(--feedback-info-soft);
   color: var(--feedback-info);
 }
 
 :is(#courts, [data-courts-scope]) .zen-jurisdiction-pill.is-criminal {
-  background: var(--feedback-warning-soft);
   color: var(--feedback-warning);
 }
 
@@ -354,7 +373,7 @@
 }
 
 :is(#courts, [data-courts-scope]) .zen-code-chip.is-criminal {
-  border-color: var(--border-default);
+  color: var(--fg-secondary);
 }
 
 :is(#courts, [data-courts-scope]) .zen-col {
@@ -364,11 +383,9 @@
 :is(#courts, [data-courts-scope]) .zen-idx-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 4px 8px;
-  border-radius: var(--radius-sm, 6px);
-  background: var(--bg-surface-raised);
-  color: var(--fg-secondary);
+  padding: 0;
+  background: transparent;
+  color: var(--fg-muted);
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -417,11 +434,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
-  border-radius: var(--radius-full, 999px);
-  background: var(--feedback-warning-soft, rgba(245, 158, 11, 0.14));
+  padding: 0;
+  background: transparent;
+  border: none;
   color: var(--feedback-warning);
-  border: 1px solid rgba(245, 158, 11, 0.35);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -435,14 +451,13 @@
 }
 
 :is(#courts, [data-courts-scope]) .zen-code-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: var(--radius-md, 8px);
-  background: var(--bg-surface-raised);
-  border: 1px solid var(--border-subtle);
+  display: inline-block;
+  padding: 0;
+  background: transparent;
+  border: none;
   color: var(--fg-secondary);
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   font-weight: 600;
   max-width: 100%;
   overflow: hidden;
@@ -458,28 +473,27 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 11px;
+  padding: 6px 8px;
   min-height: 34px;
-  border-radius: var(--radius-full, 999px);
-  font-size: 12px;
+  border-radius: var(--radius-md, 8px);
+  font-size: 12.5px;
   font-weight: 600;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface-raised);
-  color: var(--fg-secondary);
-  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: default;
   white-space: nowrap;
-  transition: all var(--transition-fast, 150ms ease);
+  transition: background-color var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease);
 }
 
 :is(#courts, [data-courts-scope]) .zen-cases-badge.has-cases {
-  background: var(--brand-soft, rgba(227, 179, 65, 0.14));
-  border-color: rgba(227, 179, 65, 0.35);
   color: var(--accent);
+  cursor: pointer;
 }
 
 :is(#courts, [data-courts-scope]) .zen-cases-badge.has-cases:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--brand-soft);
+  color: var(--accent);
 }
 
 :is(#courts, [data-courts-scope]) .zen-col-actions {
@@ -786,8 +800,13 @@
   gap: 14px;
 }
 
+:is(#courts, [data-courts-scope]) .court-modal-grid-2.court-dual-fields-grid {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+}
+
 @media screen and (max-width: 600px) {
-  :is(#courts, [data-courts-scope]) .court-modal-grid-2 {
+  :is(#courts, [data-courts-scope]) .court-modal-grid-2,
+  :is(#courts, [data-courts-scope]) .court-modal-grid-2.court-dual-fields-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1794,12 +1813,17 @@
   }
 
   :is(#courts, [data-courts-scope]) .court-modal-overlay {
-    padding: 8px;
+    padding: 0;
   }
 
   :is(#courts, [data-courts-scope]) .court-modal-card {
+    width: 100%;
+    max-width: 100%;
     max-height: 94dvh;
     max-height: 94vh;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1837,8 +1861,8 @@
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .crest {
-  background: var(--brand-soft, rgba(227, 179, 65, 0.14));
-  color: var(--accent);
+  background: var(--action-bg, var(--accent));
+  color: var(--action-fg);
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-refresh-btn {
@@ -1886,14 +1910,23 @@
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-courts-head,
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-court-row:hover,
-[data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-idx-badge,
-[data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-code-chip,
-[data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-cases-badge,
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-expand-toggle,
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .courts-pagination {
   background: var(--bg-surface-raised);
   border-color: var(--border-default);
   color: var(--fg-secondary);
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-idx-badge {
+  color: var(--fg-muted);
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-code-chip {
+  color: var(--fg-secondary);
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-cases-badge {
+  color: var(--fg-muted);
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-court-row {
@@ -1905,8 +1938,11 @@
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-cases-badge.has-cases {
-  background: var(--brand-soft, rgba(227, 179, 65, 0.16));
-  border-color: rgba(227, 179, 65, 0.35);
+  color: var(--accent);
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .zen-cases-badge.has-cases:hover {
+  background: var(--brand-soft);
   color: var(--accent);
 }
 
@@ -1943,11 +1979,10 @@
 }
 
 :is(#courts, [data-courts-scope]) .prune-court-chip-tag {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 2px 7px;
-  border-radius: var(--radius-full, 999px);
-  background: var(--feedback-danger-soft, rgba(239, 68, 68, 0.12));
+  padding: 0;
+  background: transparent;
   color: var(--feedback-danger);
   flex-shrink: 0;
 }
@@ -2063,74 +2098,417 @@
   color: var(--fg-secondary);
 }
 
-/* ─── 7. Assigned Cases Modal List ─────────────────────────────── */
+/* ─── 7. Assigned Cases Modal List (Desktop 6-Col Table / Mobile iOS List) ─── */
+:is(#courts, [data-courts-scope]) #courtCasesModal .court-modal-header {
+  position: relative;
+  z-index: 2;
+  align-items: center;
+  box-shadow: var(--shadow-md), var(--shadow-sm);
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-jur-dropdown {
+  width: auto;
+  min-width: 112px;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-jur-trigger {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  gap: 6px;
+  box-shadow: none;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-jur-menu {
+  top: calc(100% + 6px);
+  bottom: auto;
+  left: auto;
+  right: 0;
+  min-width: 128px;
+  width: max-content;
+  transform-origin: top right;
+  transform: translate3d(0, -6px, 0) scale(0.97);
+  z-index: 1060;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-jur-dropdown.open .court-cases-jur-menu {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media screen and (max-width: 768px) {
+  :is(#courts, [data-courts-scope]) .court-cases-jur-trigger {
+    min-height: 44px;
+  }
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-jur-trigger {
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--fg-primary);
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-jur-menu {
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+}
+
+:is(#courts, [data-courts-scope]) #courtCasesModal .court-modal-body {
+  padding: 0;
+  gap: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  background: var(--bg-surface-raised);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-search-box {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-fast, 150ms ease), box-shadow var(--transition-fast, 150ms ease);
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-search-box:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--fg-primary);
+  font-size: 13px;
+  outline: none;
+  box-shadow: none;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-toolbar-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-toolbar {
+  background: var(--bg-surface-raised);
+  border-bottom-color: var(--border-default);
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-search-box {
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-search-box input {
+  color: var(--fg-primary);
+}
+
 :is(#courts, [data-courts-scope]) .court-cases-modal-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   max-height: 360px;
   overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-modal-list::-webkit-scrollbar {
+  display: none;
+}
+
+:is(#courts, [data-courts-scope]) .court-cases-table-head {
+  display: none;
 }
 
 :is(#courts, [data-courts-scope]) .court-cases-empty {
-  padding: 24px 14px;
+  padding: 28px 22px;
   text-align: center;
   font-size: 13px;
   color: var(--fg-muted);
-  background: var(--bg-surface-raised);
-  border: 1px dashed var(--border-subtle);
-  border-radius: var(--radius-md, 8px);
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 :is(#courts, [data-courts-scope]) .court-case-modal-item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  transition: background-color var(--transition-fast, 150ms ease);
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--brand-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-content {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md, 8px);
-  background: var(--bg-surface-raised);
-  border: 1px solid var(--border-subtle);
+  gap: 3px;
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-item + .court-case-modal-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 62px;
+  right: 0;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-item:hover {
+  background: var(--bg-surface-hover);
 }
 
 :is(#courts, [data-courts-scope]) .court-case-modal-top {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
 
 :is(#courts, [data-courts-scope]) .court-case-modal-no {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 :is(#courts, [data-courts-scope]) .court-case-modal-stage {
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--radius-full, 999px);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  padding: 0;
+  background: transparent;
+  border: none;
   color: var(--fg-secondary);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-stage::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-stage.is-warning {
+  color: var(--feedback-warning);
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-stage.is-success {
+  color: var(--feedback-success);
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-stage.is-info {
+  color: var(--feedback-info);
 }
 
 :is(#courts, [data-courts-scope]) .court-case-modal-title {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--fg-primary);
   line-height: 1.35;
 }
 
+:is(#courts, [data-courts-scope]) .court-case-modal-nature {
+  display: none;
+}
+
 :is(#courts, [data-courts-scope]) .court-case-modal-date {
   font-size: 11.5px;
   color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(#courts, [data-courts-scope]) .court-case-modal-date::before {
+  content: "Next Date: ";
+}
+
+@media screen and (min-width: 769px) {
+  :is(#courts, [data-courts-scope]) #courtCasesModal .court-modal-card {
+    max-width: min(960px, 92vw);
+  }
+
+  :is(#courts, [data-courts-scope]) .court-cases-modal-list {
+    max-height: 62vh;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-cases-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 44px 135px minmax(170px, 1.35fr) minmax(140px, 1.15fr) 125px 120px;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 22px;
+    background: var(--bg-surface-raised);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fg-muted);
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-item {
+    display: grid;
+    grid-template-columns: 44px 135px minmax(170px, 1.35fr) minmax(140px, 1.15fr) 125px 120px;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-item + .court-case-modal-item::before {
+    left: 22px;
+    right: 22px;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-content,
+  :is(#courts, [data-courts-scope]) .court-case-modal-top {
+    display: contents;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-idx {
+    order: 1;
+    width: auto;
+    height: auto;
+    margin-top: 0;
+    justify-content: flex-start;
+    background: transparent;
+    border-radius: 0;
+    color: var(--fg-muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-no {
+    order: 2;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-title {
+    order: 3;
+    font-size: 13.5px;
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-nature {
+    order: 4;
+    display: block;
+    font-size: 13px;
+    color: var(--fg-secondary);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-stage {
+    order: 5;
+    justify-self: start;
+    text-align: left;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-date {
+    order: 6;
+    font-size: 13px;
+    color: var(--fg-secondary);
+    white-space: nowrap;
+  }
+
+  :is(#courts, [data-courts-scope]) .court-case-modal-date::before {
+    content: none;
+  }
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-modal-list {
+  background: transparent;
+  border: none;
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-table-head {
+  background: var(--bg-surface-raised);
+  border-bottom-color: var(--border-default);
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-cases-empty,
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-case-modal-item {
-  background: var(--bg-surface-raised);
-  border-color: var(--border-default);
+  background: transparent;
+  border-color: transparent;
+}
+
+[data-theme="dark"] :is(#courts, [data-courts-scope]) .court-case-modal-item + .court-case-modal-item::before {
+  background: var(--border-default);
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-case-modal-no {
@@ -2138,11 +2516,554 @@
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-case-modal-stage {
-  background: var(--bg-surface);
-  border-color: var(--border-default);
-  color: var(--fg-secondary);
+  background: transparent;
+  border: none;
 }
 
 [data-theme="dark"] :is(#courts, [data-courts-scope]) .court-case-modal-title {
   color: var(--fg-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CADRE-GROUPED CONTENT-JUSTIFIED TABLE + MOBILE COLLAPSIBLE CARDS
+   Strict Scoping: :is(#courts, [data-courts-scope])
+   ═══════════════════════════════════════════════════════════════════ */
+
+:is(#courts, [data-courts-scope]) .cg-desktop-table-wrap {
+  width: 100%;
+  overflow-x: clip;
+}
+
+:is(#courts, [data-courts-scope]) .cg-courts-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+:is(#courts, [data-courts-scope]) .cg-thead-tr {
+  background: var(--bg-surface-raised, var(--bg-subtle));
+}
+
+:is(#courts, [data-courts-scope]) .cg-courts-table th {
+  position: sticky;
+  top: var(--header-height, 56px);
+  z-index: 12;
+  background: var(--bg-surface-raised, var(--bg-subtle));
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 16px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  vertical-align: middle;
+}
+
+:is(#courts, [data-courts-scope]) .cg-courts-table th:first-child {
+  border-top-left-radius: var(--radius-xl, 14px);
+}
+
+:is(#courts, [data-courts-scope]) .cg-courts-table th:last-child {
+  border-top-right-radius: var(--radius-xl, 14px);
+}
+
+:is(#courts, [data-courts-scope]) .cg-col-fit {
+  width: 1%;
+  white-space: nowrap;
+}
+
+:is(#courts, [data-courts-scope]) .cg-th-actions {
+  text-align: right;
+}
+
+:is(#courts, [data-courts-scope]) .cg-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+:is(#courts, [data-courts-scope]) .cg-sort-btn:hover {
+  color: var(--fg-primary);
+}
+
+:is(#courts, [data-courts-scope]) .cg-sort-icon.is-idle {
+  opacity: 0.4;
+}
+
+:is(#courts, [data-courts-scope]) .cg-sort-icon.is-active {
+  color: var(--accent);
+}
+
+/* Cadre Group Header Row (Sticky under thead) */
+:is(#courts, [data-courts-scope]) .cg-cadre-group-row {
+  background: var(--bg-surface-raised, var(--bg-subtle));
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-group-td {
+  position: sticky;
+  top: calc(var(--header-height, 56px) + 37px);
+  z-index: 10;
+  padding: 0;
+  background: var(--bg-surface-raised, var(--bg-subtle));
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast, 150ms ease);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-toggle-btn:hover {
+  background: var(--bg-surface-hover);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-chevron {
+  color: var(--fg-secondary);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-toggle-btn.is-collapsed .cg-cadre-chevron {
+  transform: rotate(-90deg);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-cases {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+:is(#courts, [data-courts-scope]) .cg-cadre-cases.has-cases {
+  color: var(--accent);
+}
+
+/* Data Rows (Identical styling for Civil & Criminal) */
+:is(#courts, [data-courts-scope]) .cg-court-tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-fast, 150ms ease);
+}
+
+:is(#courts, [data-courts-scope]) .cg-court-tr:hover {
+  background: var(--bg-surface-hover);
+}
+
+:is(#courts, [data-courts-scope]) .cg-courts-table td:not(.cg-cadre-group-td) {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+:is(#courts, [data-courts-scope]) .cg-td-idx {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+:is(#courts, [data-courts-scope]) .cg-name-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+:is(#courts, [data-courts-scope]) .cg-court-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  line-height: 1.35;
+}
+
+:is(#courts, [data-courts-scope]) .cg-vacant-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--feedback-warning);
+  white-space: nowrap;
+}
+
+:is(#courts, [data-courts-scope]) .cg-vacant-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--feedback-warning);
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .cg-td-type {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+:is(#courts, [data-courts-scope]) .cg-td-type.is-civil,
+:is(#courts, [data-courts-scope]) .cg-mobile-meta-val.is-civil {
+  color: var(--accent);
+}
+
+:is(#courts, [data-courts-scope]) .cg-td-type.is-criminal,
+:is(#courts, [data-courts-scope]) .cg-mobile-type-tag.is-criminal {
+  color: var(--feedback-info);
+}
+
+:is(#courts, [data-courts-scope]) .cg-td-type.is-dual,
+:is(#courts, [data-courts-scope]) .cg-mobile-type-tag.is-dual {
+  color: var(--fg-secondary);
+}
+
+:is(#courts, [data-courts-scope]) .cg-code-text,
+:is(#courts, [data-courts-scope]) .cg-mono {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12.5px;
+  color: var(--fg-primary);
+}
+
+:is(#courts, [data-courts-scope]) .cg-empty-dash {
+  color: var(--fg-muted);
+  opacity: 0.55;
+}
+
+/* Assigned Cases Modal Link */
+:is(#courts, [data-courts-scope]) .cg-cases-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity var(--transition-fast, 150ms ease);
+}
+
+:is(#courts, [data-courts-scope]) .cg-cases-link:hover {
+  text-decoration: underline;
+}
+
+:is(#courts, [data-courts-scope]) .cg-cases-link svg {
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .cg-cases-zero {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+/* Borderless Glowing Icon Action Buttons (Edit & Delete Only) */
+:is(#courts, [data-courts-scope]) .cg-td-actions {
+  text-align: right;
+}
+
+:is(#courts, [data-courts-scope]) .cg-actions-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+:is(#courts, [data-courts-scope]) .cg-icon-glow-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: color 150ms ease, filter 150ms ease, transform 150ms ease;
+}
+
+:is(#courts, [data-courts-scope]) .cg-icon-glow-btn svg {
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+:is(#courts, [data-courts-scope]) .cg-icon-glow-btn:hover,
+:is(#courts, [data-courts-scope]) .cg-icon-glow-btn:focus-visible {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+:is(#courts, [data-courts-scope]) .cg-icon-glow-btn.is-edit:hover {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px var(--accent));
+  transform: translateY(-1px);
+}
+
+:is(#courts, [data-courts-scope]) .cg-icon-glow-btn.is-delete:hover {
+  color: var(--feedback-danger);
+  filter: drop-shadow(0 0 8px var(--feedback-danger));
+  transform: translateY(-1px);
+}
+
+/* Mobile List Hidden on Desktop (>= 769px) */
+:is(#courts, [data-courts-scope]) .cg-mobile-list {
+  display: none;
+}
+
+/* Mobile Collapsible Cards (<= 768px) — Zero Desktop Regression */
+@media (max-width: 768px) {
+  :is(#courts, [data-courts-scope]) .cg-desktop-table-wrap {
+    display: none;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-list {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-group {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-group:last-child {
+    border-bottom: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-group > .cg-cadre-toggle-btn {
+    position: sticky;
+    top: calc(var(--header-height, 56px) + env(safe-area-inset-top, 0px));
+    z-index: 10;
+    background: var(--bg-surface-raised, var(--bg-subtle));
+    min-height: var(--touch-target-min, 44px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-group:first-child > .cg-cadre-toggle-btn {
+    border-top-left-radius: var(--radius-xl, 14px);
+    border-top-right-radius: var(--radius-xl, 14px);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-card {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-card:last-child {
+    border-bottom: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-summary {
+    width: 100%;
+    min-height: var(--touch-target-min, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-chevron {
+    width: 44px;
+    height: 44px;
+    margin: -8px -10px -8px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg-muted);
+    flex-shrink: 0;
+    transition: transform var(--transition-fast, 150ms ease), color var(--transition-fast, 150ms ease);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-card.expanded .cg-mobile-summary {
+    background: var(--bg-subtle);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-card.expanded .cg-mobile-chevron {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-drawer {
+    display: none;
+    padding: 8px 14px 14px;
+    background: var(--bg-subtle);
+    min-width: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-card.expanded .cg-mobile-drawer {
+    display: block;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-drawer-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.06));
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-surface-raised, var(--bg-surface));
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-serial {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-muted);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-type-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-type-tag.is-civil {
+    color: var(--accent);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-type-tag.is-criminal {
+    color: var(--feedback-info);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-type-tag.is-dual {
+    color: var(--fg-secondary);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-kv-list {
+    display: flex;
+    flex-direction: column;
+    padding: 2px 14px;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-kv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-kv-row:last-child {
+    border-bottom: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-kv-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    flex-shrink: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-kv-label svg {
+    color: var(--fg-muted);
+    stroke: currentColor;
+    flex-shrink: 0;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-kv-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg-primary);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-drawer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 10px 4px 14px;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-mobile-actions-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+
+  :is(#courts, [data-courts-scope]) .cg-icon-glow-btn,
+  :is(#courts, [data-courts-scope]) .cg-cases-link {
+    min-width: var(--touch-target-min, 44px);
+    min-height: var(--touch-target-min, 44px);
+  }
 }

@@ -1,14 +1,16 @@
 <!-- Manage Courts Directory Header Banner (Master Calendar Style) -->
 <header class="board-head court-master-head" data-courts-scope>
   <div class="head-left">
-    <h1 class="h1">
-      <span class="crest" aria-hidden="true">
-        <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-      </span>
-      <span class="h1-text court-main-title" id="courtMainTitle">Manage Courts Directory</span>
-    </h1>
-    <div class="sub" id="courtHeaderSubline">
-      <b id="courtsTotalCountBadge">Loading Courts...</b>
+    <span class="crest" aria-hidden="true">
+      <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+    </span>
+    <div class="court-head-text">
+      <h1 class="h1">
+        <span class="h1-text court-main-title" id="courtMainTitle">Manage Courts Directory</span>
+      </h1>
+      <div class="sub" id="courtHeaderSubline">
+        <b id="courtsTotalCountBadge">Loading Courts...</b>
+      </div>
     </div>
   </div>
   <div class="head-actions court-header-actions">
@@ -319,7 +321,7 @@
         </label>
 
         <div id="courtCriminalTitleFieldWrap" class="court-modal-field court-dual-expand hidden">
-          <div class="court-modal-grid-2">
+          <div class="court-modal-grid-2 court-dual-fields-grid">
             <div class="court-modal-field">
               <label for="courtCriminalTitleInput" class="court-modal-label">
                 Criminal Jurisdiction Title
@@ -592,15 +594,66 @@
           <p class="court-modal-subtitle" id="courtCasesModalSubtitle">0 Cases</p>
         </div>
       </div>
-      <button
-        type="button"
-        id="closeCourtCasesModalBtn"
-        class="court-modal-close-btn"
-        aria-label="Close"
-        onclick="closeCourtCasesModal()"
-      >
-        <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
+      <div class="court-cases-header-actions">
+        <div class="custom-dropdown court-cases-jur-dropdown" id="courtCasesJurDropdown">
+          <button
+            type="button"
+            class="custom-dropdown-trigger court-cases-jur-trigger"
+            id="courtCasesJurTrigger"
+            onclick="toggleCourtCasesJurDropdown(event)"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Filter assigned cases by case type"
+          >
+            <span class="custom-dropdown-label" id="courtCasesJurLabel">All Cases</span>
+            <svg class="lucide lucide-chevron-down custom-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="custom-dropdown-menu court-cases-jur-menu" id="courtCasesJurMenu" role="listbox" onclick="event.stopPropagation()">
+            <ul class="custom-dropdown-list" id="courtCasesJurMenuList">
+              <li role="presentation">
+                <button type="button" role="option" aria-selected="true" class="custom-dropdown-item court-cases-jur-item selected" data-value="all" onclick="selectCourtCasesJurisdiction('all')"><span>All Cases</span></button>
+              </li>
+              <li role="presentation">
+                <button type="button" role="option" aria-selected="false" class="custom-dropdown-item court-cases-jur-item" data-value="civil" onclick="selectCourtCasesJurisdiction('civil')"><span>Civil</span></button>
+              </li>
+              <li role="presentation">
+                <button type="button" role="option" aria-selected="false" class="custom-dropdown-item court-cases-jur-item" data-value="criminal" onclick="selectCourtCasesJurisdiction('criminal')"><span>Criminal</span></button>
+              </li>
+            </ul>
+          </div>
+          <select id="courtCasesJurSelect" class="sr-only" tabindex="-1" aria-hidden="true">
+            <option value="all" selected>All Cases</option>
+            <option value="civil">Civil</option>
+            <option value="criminal">Criminal</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          id="closeCourtCasesModalBtn"
+          class="court-modal-close-btn"
+          aria-label="Close"
+          onclick="closeCourtCasesModal()"
+        >
+          <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="court-cases-toolbar">
+      <div class="search-field-box court-cases-search-box">
+        <span class="search-field-prefix-icon" aria-hidden="true">
+          <svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input
+          type="text"
+          id="courtCasesSearchInput"
+          placeholder="Search case no., parties, nature or status..."
+          oninput="filterCourtCasesModal(this.value)"
+          enterkeyhint="search"
+          autocomplete="off"
+        />
+      </div>
+      <span class="court-cases-toolbar-count" id="courtCasesSearchCount">0 cases</span>
     </div>
 
     <div class="court-modal-body">
