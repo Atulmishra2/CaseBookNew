@@ -814,20 +814,28 @@
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
-  min-width: 120px;
+  width: auto;
+  min-width: 116px;
   background: var(--bg-surface-raised, var(--bg-surface));
   border: 1px solid var(--border-default, var(--border-subtle));
   border-radius: var(--radius-md, 8px);
   box-shadow: var(--shadow-md);
-  z-index: 40;
+  z-index: 1050;
   max-height: 200px;
   overflow-y: auto;
   display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 :is(#hearing, [data-hearing-scope]) .custom-dropdown.fd-cal-dd2.open .dropdown-menu.fd-cal-dd-menu,
 #hearing .custom-dropdown.fd-cal-dd2.open .dropdown-menu.fd-cal-dd-menu {
   display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
 }
 
 :is(#hearing, [data-hearing-scope]) .dropdown-item.fd-cal-dd-item,
@@ -2431,6 +2439,11 @@ html.dark #hearing #hearingSubmitBtn,
     font-size: 19px;
   }
 
+  :is(#hearing, [data-hearing-scope]) .card-header.fd-card-header-modern .card-header-subtitle,
+  #hearing .card-header.fd-card-header-modern .card-header-subtitle {
+    display: none;
+  }
+
   :is(#hearing, [data-hearing-scope]) .fd-btn-batch,
   #hearing .fd-btn-batch {
     min-height: 44px;
@@ -2655,6 +2668,233 @@ html.dark #hearing #hearingSubmitBtn,
     min-height: 48px;
     width: 100%;
   }
+
+  /* Simplified Mobile Schedule & Proceedings Containers */
+  :is(#hearing, [data-hearing-scope]) .fd-column-calendar.cal-left-column,
+  :is(#hearing, [data-hearing-scope]) .fd-proceedings-unified-card,
+  #hearing .fd-column-calendar.cal-left-column,
+  #hearing .fd-proceedings-unified-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    gap: 12px;
+  }
+
+  /* 1. Hide duplicate "Schedule Next Date" sub-heading */
+  :is(#hearing, [data-hearing-scope]) .fd-column-calendar .fd-col-header,
+  #hearing .fd-column-calendar .fd-col-header {
+    display: none;
+  }
+
+  /* 4. Single-row horizontal scrollable presets */
+  :is(#hearing, [data-hearing-scope]) .presets-grid.fd-presets-modern,
+  #hearing .presets-grid.fd-presets-modern {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .presets-grid.fd-presets-modern::-webkit-scrollbar,
+  #hearing .presets-grid.fd-presets-modern::-webkit-scrollbar {
+    display: none;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .presets-grid.fd-presets-modern .preset-btn,
+  #hearing .presets-grid.fd-presets-modern .preset-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 12px;
+    min-height: 44px;
+    background: var(--bg-subtle);
+    border-color: transparent;
+  }
+
+  /* 5. Clean calendar card with attached top header band */
+  :is(#hearing, [data-hearing-scope]) .calendar-widget.fd-calendar-wrap,
+  #hearing .calendar-widget.fd-calendar-wrap {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: var(--shadow-sm);
+    padding: 0 0 10px 0;
+  }
+
+  /* 2. Single-row attached header band */
+  :is(#hearing, [data-hearing-scope]) .cal-header,
+  #hearing .cal-header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    background: var(--bg-subtle);
+    border: none;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .cal-nav.fd-cal-header-left,
+  #hearing .cal-nav.fd-cal-header-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .cal-nav.fd-cal-header-right,
+  #hearing .cal-nav.fd-cal-header-right {
+    flex: 0 0 auto;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .cal-grid.fd-cal-weekdays,
+  :is(#hearing, [data-hearing-scope]) .cal-days-grid.fd-cal-days,
+  #hearing .cal-grid.fd-cal-weekdays,
+  #hearing .cal-days-grid.fd-cal-days {
+    padding-left: 8px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .custom-dropdown.fd-cal-dd2,
+  #hearing .custom-dropdown.fd-cal-dd2 {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .dropdown-trigger.fd-cal-dd-trigger,
+  #hearing .dropdown-trigger.fd-cal-dd-trigger {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px 5px;
+    font-size: 13px;
+    font-weight: 700;
+    gap: 3px;
+    min-height: 44px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .dropdown-trigger.fd-cal-dd-trigger span,
+  #hearing .dropdown-trigger.fd-cal-dd-trigger span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .cal-today-btn.fd-cal-today-btn,
+  #hearing .cal-today-btn.fd-cal-today-btn {
+    background: transparent;
+    border: none;
+    padding: 0 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .cal-btn.fd-cal-nav-btn,
+  #hearing .cal-btn.fd-cal-nav-btn {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    min-width: 44px;
+    width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  /* 3. Single-line Order Notes header + inline trigger link */
+  :is(#hearing, [data-hearing-scope]) .order-snippets-header,
+  #hearing .order-snippets-header {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .order-snippets-label,
+  #hearing .order-snippets-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12px;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .fd-snippet-trigger-btn,
+  #hearing .fd-snippet-trigger-btn {
+    flex: 0 0 auto;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    min-height: 44px;
+    font-size: 12px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .cal-footer,
+  :is(#hearing, [data-hearing-scope]) .quick-stage-pills,
+  #hearing .cal-footer,
+  #hearing .quick-stage-pills {
+    display: none;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .stage-recommendation-wrap,
+  #hearing .stage-recommendation-wrap {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    gap: 8px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .stage-rec-pill,
+  #hearing .stage-rec-pill {
+    background: transparent;
+    border: none;
+    padding: 4px 2px;
+    min-height: 44px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .fd-disposal-box,
+  #hearing .fd-disposal-box {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    border-radius: 0;
+    padding: 12px 0 0 0;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .fd-disposal-toggle,
+  #hearing .fd-disposal-toggle {
+    min-height: 44px;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
 }
 
 /* ─── 11. Narrow Mobile Viewports (<= 480px Contract) ──────────────── */
@@ -2662,22 +2902,25 @@ html.dark #hearing #hearingSubmitBtn,
   :is(#hearing, [data-hearing-scope]) .cal-header,
   #hearing .cal-header {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
   }
 
   :is(#hearing, [data-hearing-scope]) .cal-nav.fd-cal-header-left,
   :is(#hearing, [data-hearing-scope]) .cal-nav.fd-cal-header-right,
   #hearing .cal-nav.fd-cal-header-left,
   #hearing .cal-nav.fd-cal-header-right {
-    width: 100%;
-    justify-content: space-between;
+    width: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
   }
 
   :is(#hearing, [data-hearing-scope]) .custom-dropdown.fd-cal-dd2,
   #hearing .custom-dropdown.fd-cal-dd2 {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
   }
 

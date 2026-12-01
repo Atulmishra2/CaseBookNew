@@ -942,12 +942,13 @@ html.dark :is(#newhome, [data-newhome-scope]) .newhome-timeline-item:active,
     min-width: 0;
   }
 
-  :is(#newhome, [data-newhome-scope]) .newhome-card-title-wrap > div {
+  :is(#newhome, [data-newhome-scope]) .newhome-card-title-wrap > div:not(.newhome-header-icon-box) {
     min-width: 0;
     flex: 1 1 auto;
   }
 
   :is(#newhome, [data-newhome-scope]) .newhome-header-icon-box {
+    flex: 0 0 32px;
     width: 32px;
     height: 32px;
     border-radius: var(--radius-md, 7px);
@@ -993,7 +994,11 @@ html.dark :is(#newhome, [data-newhome-scope]) .newhome-timeline-item:active,
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
-    align-self: start;
+    align-self: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-color: transparent;
+    background: transparent;
   }
 
   :is(#newhome, [data-newhome-scope]) .newhome-card-header-actions .newhome-badge {
@@ -1006,10 +1011,134 @@ html.dark :is(#newhome, [data-newhome-scope]) .newhome-timeline-item:active,
     white-space: nowrap;
   }
 
+  /* Minimalistic Mobile Pending Tasks Card */
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-card-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card #newhomeTasksDueBadge {
+    margin-left: 0;
+    background: transparent;
+    border: none;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-scroll {
+    padding: 4px 14px;
+    gap: 0;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-item {
+    border: none;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+    padding: 12px 0;
+    box-shadow: none;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-item:last-child {
+    border-bottom: none;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-checkbox {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-default);
+    background: var(--bg-surface);
+    color: var(--fg-tertiary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 12px;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-checkbox iconify-icon {
+    opacity: 0.35;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-item.completed .newhome-task-checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-item.completed .newhome-task-checkbox iconify-icon {
+    opacity: 1;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-title {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--fg-primary);
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--fg-secondary);
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-due {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-due.due-urgent {
+    color: var(--feedback-danger);
+    font-weight: 600;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-tasks-card .newhome-task-case {
+    color: var(--fg-tertiary);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-btn-add-task {
+    min-height: 44px;
+  }
+
   /* Mobile Today's Timeline iOS Table Tuning */
   :is(#newhome, [data-newhome-scope]) .newhome-timeline-wrapper,
   .newhome-timeline-wrapper {
-    padding: 12px 14px 16px 14px;
+    padding: 0;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-timeline-track {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   :is(#newhome, [data-newhome-scope]) .newhome-timeline-item,

@@ -31,6 +31,7 @@
   box-sizing: border-box;
   opacity: 1;
   visibility: visible;
+  overscroll-behavior: contain;
   transition: opacity var(--transition-normal), visibility var(--transition-normal);
 }
 
@@ -67,7 +68,8 @@ body.body-modal-open {
 .cdm-dossier-dialog,
 .chm-dialog,
 .remark-modal-dialog,
-.pwa-guide-dialog {
+.pwa-guide-dialog,
+.pwa-modal-shell {
   position: relative;
   width: 100%;
   max-width: 860px;
@@ -99,7 +101,8 @@ body.body-modal-open {
 .modal-header,
 .chm-header,
 .remark-modal-header,
-.pwa-guide-header {
+.pwa-guide-header,
+.pwa-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -163,7 +166,8 @@ body.body-modal-open {
 /* Modal Body (Scrollable Container) */
 .modal-body,
 .chm-body,
-.remark-modal-body {
+.remark-modal-body,
+.pwa-modal-body {
   flex: 1;
   overflow-y: auto;
   padding: var(--space-5);
@@ -206,8 +210,8 @@ body.body-modal-open {
   .pwa-guide-dialog,
   .pwa-modal-shell {
     max-width: 100% !important;
-    max-height: 92dvh !important;
     max-height: 92vh !important;
+    max-height: 92dvh !important;
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
     border-left: none !important;
@@ -248,16 +252,23 @@ body.body-modal-open {
 
   .modal-header,
   .chm-header,
+  .pwa-modal-header,
   .strip {
     padding: var(--space-3) var(--space-4) !important;
   }
 
   .modal-body,
   .chm-body,
+  .fd-modal-body,
+  .pwa-modal-body,
   .case-panels {
     padding: var(--space-3) var(--space-4) !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pinch-zoom;
   }
 
   .modal-footer,
@@ -338,8 +349,8 @@ body.body-modal-open {
   .remark-modal-dialog,
   .pwa-guide-dialog,
   .pwa-modal-shell {
-    max-height: 94dvh !important;
     max-height: 94vh !important;
+    max-height: 94dvh !important;
   }
 
   .pwa-modal-shell {
@@ -353,9 +364,12 @@ body.body-modal-open {
   .chm-modal-body,
   .fd-modal-body {
     overflow-y: auto !important;
+    overflow-x: hidden !important;
     flex: 1 1 auto !important;
     min-height: 0 !important;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pinch-zoom;
   }
 
   .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
@@ -1335,8 +1349,12 @@ body.body-modal-open {
 .fd-modal-body {
   padding: 20px;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* Section Blocks */
@@ -1507,6 +1525,8 @@ body.body-modal-open {
   overflow-y: auto;
   box-sizing: border-box;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
   scrollbar-width: thin;
   background-color: var(--bg-surface);
 }
@@ -2862,6 +2882,344 @@ body.body-modal-open {
     width: 100%;
     min-height: 44px;
     justify-content: center;
+  }
+
+  /* Forward Date Modal (#fdModal) — Mobile Parity with Forward Date Tab */
+  #fdModal .fd-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  #fdModal .fd-section,
+  #fdModal .fd-calendar-wrap,
+  #fdModal .fd-next-date-card,
+  #fdModal #fdNotesSection,
+  #fdModal .fd-ndc-item {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #fdModal .fd-date-row {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #fdModal .fd-section-desc,
+  #fdModal .fd-cal-footer,
+  #fdModal .fd-ndc-header,
+  #fdModal .fd-quick-stage-pills,
+  #fdModal .fd-cal-nav-btn[onclick*="Year"] {
+    display: none;
+  }
+
+  #fdModal .fd-preset-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    margin-bottom: 10px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #fdModal .fd-preset-chips::-webkit-scrollbar,
+  #fdModal .fd-snippets-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  #fdModal .fd-preset-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--radius-md, 8px);
+    background-color: var(--bg-subtle);
+    border-color: transparent;
+    font-size: 13px;
+  }
+
+  #fdModal .fd-calendar-wrap {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: var(--shadow-sm);
+    padding: 0 0 10px 0;
+  }
+
+  #fdModal .fd-cal-header {
+    background-color: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  #fdModal .fd-cal-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #fdModal .fd-cal-nav-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    background: transparent;
+    border: none;
+  }
+
+  #fdModal .fd-cal-today-btn {
+    min-width: 44px;
+    min-height: 44px;
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-weight: var(--font-bold);
+    font-size: 12.5px;
+    margin-left: 0;
+    padding: 0 4px;
+  }
+
+  #fdModal .fd-cal-weekdays,
+  #fdModal .fd-cal-days {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+
+  #fdModal .fd-cal-day {
+    min-width: 0;
+    width: 100%;
+  }
+
+  #fdModal .fd-next-date-card {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  #fdModal .fd-ndc-body {
+    padding: 0;
+    gap: 10px;
+  }
+
+  #fdModal .fd-stage-rec-wrap {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+  }
+
+  #fdModal .fd-stage-rec-pill {
+    background-color: transparent;
+    border: none;
+    padding: 4px 2px;
+    min-height: 44px;
+  }
+
+  #fdModal .fd-select {
+    min-height: 44px;
+  }
+
+  #fdModal .fd-snippets-bar {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #fdModal .fd-snippets-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #fdModal .fd-snippet-chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--radius-md, 8px);
+    border-color: transparent;
+    font-size: 12.5px;
+  }
+
+  #fdModal .fd-disposal-box {
+    background-color: transparent;
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    border-radius: 0;
+    padding: 12px 0 0 0;
+    margin-top: 12px;
+  }
+
+  #fdModal .fd-disposal-label {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    gap: 12px;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   PWA INSTALL & CREATE SHORTCUT GUIDE MODAL (#pwaGuideModal)
+   ─────────────────────────────────────────────────────────────────── */
+
+#pwaGuideModal .pwa-modal-shell {
+  max-width: 620px;
+}
+
+#pwaGuideModal #pwaGuideTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+  line-height: var(--leading-tight);
+}
+
+#pwaGuideModal #pwaGuideTitle svg,
+#pwaGuideModal .pwa-card-section h4 svg,
+#pwaGuideModal .pwa-alert-warning svg,
+#pwaGuideModal .modal-footer button svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+#pwaGuideModal .pwa-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+#pwaGuideModal .pwa-card-section {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-sizing: border-box;
+}
+
+#pwaGuideModal .pwa-card-section h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3) 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+  line-height: var(--leading-snug);
+}
+
+#pwaGuideModal .pwa-card-section h4 svg {
+  color: var(--accent);
+}
+
+#pwaGuideModal .pwa-card-section p {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--text-xs);
+  color: var(--fg-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+#pwaGuideModal .pwa-step-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+#pwaGuideModal .pwa-step-list li {
+  padding-left: var(--space-1);
+}
+
+#pwaGuideModal .pwa-step-list strong {
+  color: var(--fg-primary);
+  font-weight: var(--font-semibold);
+}
+
+#pwaGuideModal .pwa-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.15em;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-primary);
+  stroke: currentColor;
+}
+
+#pwaGuideModal .pwa-alert-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--feedback-warning-soft);
+  border: 1px solid var(--feedback-warning);
+  border-radius: var(--radius-md);
+  color: var(--fg-primary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+}
+
+#pwaGuideModal .pwa-alert-warning svg {
+  color: var(--feedback-warning);
+  margin-top: 2px;
+}
+
+#pwaGuideModal .modal-footer .primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  #pwaGuideModal .pwa-card-section {
+    padding: var(--space-3);
+  }
+
+  #pwaGuideModal .pwa-step-list {
+    font-size: var(--text-sm);
+    padding-left: var(--space-4);
+  }
+
+  #pwaGuideModal .modal-footer .primary-btn {
+    width: 100%;
+    min-height: 44px;
   }
 }
 

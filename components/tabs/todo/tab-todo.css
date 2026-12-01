@@ -726,8 +726,8 @@
 /* ─── 6. Modern Modal Dialogs & Task Forms ─────────────────────── */
 :is(#todo, [data-todo-scope]) .modal-overlay.todo-task-modal-scope,
 :is(#todo, [data-todo-scope]) .modal-overlay,
-#todoTaskCreateModal,
-#todoReminderModal,
+:is(#todo, [data-todo-scope]) #todoTaskCreateModal,
+:is(#todo, [data-todo-scope]) #todoReminderModal,
 :is(#todo, [data-todo-scope]) #taskDetailsModal {
   position: fixed;
   inset: 0;
@@ -742,8 +742,8 @@
 }
 
 :is(#todo, [data-todo-scope]) .modal-overlay.hidden,
-#todoTaskCreateModal.hidden,
-#todoReminderModal.hidden,
+:is(#todo, [data-todo-scope]) #todoTaskCreateModal.hidden,
+:is(#todo, [data-todo-scope]) #todoReminderModal.hidden,
 :is(#todo, [data-todo-scope]) #taskDetailsModal.hidden {
   display: none;
 }
@@ -1540,10 +1540,18 @@
   margin-left: auto;
 }
 
+:is(#todo, [data-todo-scope]) .modal-footer .todo-modal-delete-btn,
 :is(#todo, [data-todo-scope]) .todo-modal-delete-btn {
   color: var(--feedback-danger);
   border-color: var(--feedback-danger);
   background: var(--feedback-danger-soft);
+}
+
+:is(#todo, [data-todo-scope]) .modal-footer .todo-modal-delete-btn:hover,
+:is(#todo, [data-todo-scope]) .todo-modal-delete-btn:hover {
+  background: var(--feedback-danger);
+  color: var(--accent-ink, #ffffff);
+  border-color: var(--feedback-danger);
 }
 
 /* Task Details Dossier Modal */
@@ -1997,6 +2005,32 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  :is(#todo, [data-todo-scope]) .modal-overlay,
+  :is(#todo, [data-todo-scope]) .modal-overlay.todo-task-modal-scope {
+    padding: 10px;
+  }
+
+  :is(#todo, [data-todo-scope]) .modal-header {
+    padding: 14px 16px;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-form-panel,
+  :is(#todo, [data-todo-scope]) .todo-reminder-modal-box .modal-body,
+  :is(#todo, [data-todo-scope]) .task-details-modal-body {
+    padding: 16px;
+  }
+
+  :is(#todo, [data-todo-scope]) .modal-footer {
+    padding: 12px 16px;
+  }
+
+  :is(#todo, [data-todo-scope]) .modal-footer .primary-btn,
+  :is(#todo, [data-todo-scope]) .modal-footer .secondary-btn,
+  :is(#todo, [data-todo-scope]) .modal-footer .table-view-btn,
+  :is(#todo, [data-todo-scope]) .modal-footer .todo-modal-delete-btn {
+    min-height: 44px;
+  }
+
   :is(#todo, [data-todo-scope]).todo-floating-alert-container {
     right: 16px;
     left: 16px;
@@ -2010,6 +2044,37 @@
   :is(#todo, [data-todo-scope]) .todo-master-head {
     flex-direction: column;
     align-items: stretch;
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-master-head .crest {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-master-head .h1-text {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-master-head .sub {
+    font-size: 12.5px;
+    gap: 6px;
+  }
+
+  :is(#todo, [data-todo-scope]) #todoHeaderCountBadge {
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-master-head .head-actions {
+    width: 100%;
   }
 
   :is(#todo, [data-todo-scope]) .todo-list-header {
@@ -2023,16 +2088,72 @@
   }
 
   :is(#todo, [data-todo-scope]) .todo-item-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 12px 10px;
+    padding: 14px 14px 14px 16px;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-checkbox-wrapper {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: -10px;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-item-content {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
   }
 
   :is(#todo, [data-todo-scope]) .todo-item-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
     justify-content: space-between;
     width: 100%;
-    padding-top: 8px;
+    padding-top: 10px;
     border-top: 1px solid var(--border-subtle);
+  }
+
+  :is(#todo, [data-todo-scope]) .task-details-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :is(#todo, [data-todo-scope]) .task-details-modal-footer > .primary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  :is(#todo, [data-todo-scope]) .task-details-modal-footer .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  :is(#todo, [data-todo-scope]) .task-details-modal-footer .action-grid > button {
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-modal-footer > div {
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-modal-footer > div > button,
+  :is(#todo, [data-todo-scope]) .todo-modal-footer > .todo-modal-delete-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -2183,6 +2304,20 @@ html.dark :is(#todo, [data-todo-scope]) .modal-footer .secondary-btn:hover,
 html.dark :is(#todo, [data-todo-scope]) .modal-footer .table-view-btn:hover {
   border-color: var(--gold-400);
   color: var(--gold-400);
+}
+
+[data-theme="dark"] :is(#todo, [data-todo-scope]) .modal-footer .todo-modal-delete-btn,
+html.dark :is(#todo, [data-todo-scope]) .modal-footer .todo-modal-delete-btn {
+  background: var(--feedback-danger-soft);
+  border-color: var(--feedback-danger);
+  color: var(--feedback-danger);
+}
+
+[data-theme="dark"] :is(#todo, [data-todo-scope]) .modal-footer .todo-modal-delete-btn:hover,
+html.dark :is(#todo, [data-todo-scope]) .modal-footer .todo-modal-delete-btn:hover {
+  background: var(--feedback-danger);
+  border-color: var(--feedback-danger);
+  color: var(--paper-900);
 }
 
 /* Dark Modals & Form Elements */
