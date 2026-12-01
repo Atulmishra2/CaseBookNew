@@ -1438,6 +1438,22 @@ body.dark :is(#detail, [data-detail-scope]) .segment-tab.active {
     min-width: 44px;
   }
 
+  :is(#detail, [data-detail-scope]) .detail-crumb-link,
+  :is(#detail, [data-detail-scope]) a[href^="tel:"] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  :is(#detail, [data-detail-scope]) .copy-case-btn,
+  :is(#detail, [data-detail-scope]) #detailCopyCaseNoBtn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   :is(#detail, [data-detail-scope]) .detail-search-input,
   :is(#detail, [data-detail-scope]) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
     font-size: 16px;

@@ -42,7 +42,7 @@
     min-height: 44px;
   }
   :is(#disposed, [data-disposed-scope]) .chip {
-    min-height: 40px;
+    min-height: 44px;
     white-space: nowrap;
   }
   :is(#disposed, [data-disposed-scope]) .disposed-search-input,
@@ -872,4 +872,21 @@ body.dark :is(#disposed, [data-disposed-scope]) .view-btn.active {
   background: rgba(74, 222, 128, 0.14);
   border-color: rgba(74, 222, 128, 0.4);
   color: var(--success-dark);
+}
+
+@media (max-width: 768px) {
+  :is(#disposed, [data-disposed-scope]) .disposed-search-input,
+  :is(#disposed, [data-disposed-scope]) .custom-dropdown-search-input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  :is(#disposed, [data-disposed-scope]) .disposed-refresh-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  :is(#disposed, [data-disposed-scope]) .disposed-crumb-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
 }

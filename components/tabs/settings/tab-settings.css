@@ -1475,6 +1475,11 @@ body.dark :is(#settings, [data-settings-scope]) .settings-subtab-btn.active {
     min-height: var(--touch-target-min);
   }
 
+  :is(#settings, [data-settings-scope]) .settings-pwd-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   :is(#settings, [data-settings-scope]) .settings-icon-action-btn {
     min-width: var(--touch-target-min);
     min-height: var(--touch-target-min);

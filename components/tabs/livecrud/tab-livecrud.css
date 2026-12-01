@@ -1743,6 +1743,11 @@ body.dark .lc-submit-btn {
     width: 100%;
   }
 
+  :is(#livecrud, [data-livecrud-scope]) .lc-actions-wrap .db-action-btn,
+  :is(#livecrud, [data-livecrud-scope]) .lc-filter-menu-btn {
+    min-height: 44px;
+  }
+
   :is(#livecrud, [data-livecrud-scope]) .lc-actions-wrap .db-action-btn {
     flex: 1 1 0%;
     justify-content: center;

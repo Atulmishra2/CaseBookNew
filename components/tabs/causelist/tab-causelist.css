@@ -905,6 +905,10 @@ body.dark :is(#causelist, [data-causelist-scope]) .ledger-remarks-col,
 
 /* ─── 6. Mobile Responsive Rules ───────────────────────────────────── */
 @media (max-width: 768px) {
+  :is(#causelist, [data-causelist-scope]) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px));
+  }
+
   :is(#causelist, [data-causelist-scope]) .causelist-table-head {
     display: none;
   }
@@ -1162,6 +1166,10 @@ body.dark :is(#causelist, [data-causelist-scope]) .ledger-remarks-col,
   :is(#causelist, [data-causelist-scope]) .empty-action-btn {
     min-height: 44px;
     padding: 10px 20px;
+  }
+
+  :is(#causelist, [data-causelist-scope]) .chip {
+    min-height: 44px;
   }
 
   :is(#causelist, [data-causelist-scope]) .foot {

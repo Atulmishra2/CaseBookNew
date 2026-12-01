@@ -1184,12 +1184,14 @@ body.dark .case-hub-wrapper[data-manage-scope] .segment-btn.active {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  :is(#manage, [data-manage-scope]) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  :is(#manage, [data-manage-scope]) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.search-input):not(.custom-dropdown-search-input),
+  :is(#manage, [data-manage-scope]) input.case-hub-input,
   :is(#manage, [data-manage-scope]) select,
   :is(#manage, [data-manage-scope]) textarea,
   :is(#manage, [data-manage-scope]) .search-input,
   :is(#manage, [data-manage-scope]) .case-hub-input,
-  .case-hub-wrapper[data-manage-scope] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  .case-hub-wrapper[data-manage-scope] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.search-input):not(.custom-dropdown-search-input),
+  .case-hub-wrapper[data-manage-scope] input.case-hub-input,
   .case-hub-wrapper[data-manage-scope] select,
   .case-hub-wrapper[data-manage-scope] textarea,
   .case-hub-wrapper[data-manage-scope] .search-input,
@@ -1203,14 +1205,18 @@ body.dark .case-hub-wrapper[data-manage-scope] .segment-btn.active {
   :is(#manage, [data-manage-scope]) .btn-action,
   .case-hub-wrapper[data-manage-scope] .btn-action,
   :is(#manage, [data-manage-scope]) .search-submit-btn,
-  .case-hub-wrapper[data-manage-scope] .search-submit-btn {
+  .case-hub-wrapper[data-manage-scope] .search-submit-btn,
+  :is(#manage, [data-manage-scope]) .custom-dropdown-trigger,
+  :is(#manage, [data-manage-scope]) .case-hub-preset-chip,
+  .case-hub-wrapper[data-manage-scope] .custom-dropdown-trigger,
+  .case-hub-wrapper[data-manage-scope] .case-hub-preset-chip {
     min-height: 44px;
   }
 }
 
 @media (max-width: 640px) {
   :is(#manage, [data-manage-scope]) {
-    padding: 0;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
   }
 
   :is(#manage, [data-manage-scope]) .case-hub-wrapper,

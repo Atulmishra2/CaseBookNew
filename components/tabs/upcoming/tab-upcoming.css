@@ -2036,7 +2036,7 @@ body.dark :is(#upcoming, [data-upcoming-scope]) .tag.corporate,
 @media (max-width: 768px) {
   :is(#upcoming, [data-upcoming-scope]),
   .upcoming-dashboard-wrapper {
-    padding: 0;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
   }
 
   :is(#upcoming, [data-upcoming-scope]) .board-head.upcoming-master-head {
@@ -2321,7 +2321,7 @@ body.dark :is(#upcoming, [data-upcoming-scope]) .tag.corporate,
 
   :is(#upcoming, [data-upcoming-scope]) .chips.upcoming-chips-full .chip {
     padding: 10px 2px;
-    min-height: 40px;
+    min-height: 44px;
     font-size: 12px;
     letter-spacing: -0.01em;
     white-space: nowrap;

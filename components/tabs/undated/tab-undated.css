@@ -1305,11 +1305,6 @@ body.dark :is(#undated, [data-undated-scope]) .view-btn.active {
   background: var(--feedback-success);
 }
 
-:is(#undated, [data-undated-scope]) .foot-sync .sep {
-  opacity: 0.4;
-  margin: 0 4px;
-}
-
 /* Loading Spinner */
 :is(#undated, [data-undated-scope]) .undated-loading-inner {
   display: flex;
@@ -1337,6 +1332,10 @@ body.dark :is(#undated, [data-undated-scope]) .view-btn.active {
 
 /* Responsive Overrides (Mobile First Ergonomics & Premium Header) */
 @media (max-width: 768px) {
+  :is(#undated, [data-undated-scope]) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px));
+  }
+
   /* 1. Hide messy breadcrumb on mobile */
   :is(#undated, [data-undated-scope]) .undated-breadcrumb,
   :is(#undated, [data-undated-scope]) .breadcrumb-bar {
@@ -1638,12 +1637,16 @@ body.dark :is(#undated, [data-undated-scope]) .view-btn.active {
   }
   :is(#undated, [data-undated-scope]) .category-chips .chip {
     flex-shrink: 0;
-    min-height: 40px;
+    min-height: 44px;
     padding: 6px 12px;
     font-size: 13px;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
+  }
+
+  :is(#undated, [data-undated-scope]) .cat-badge {
+    font-size: 11px;
   }
 
   /* Single Column Mobile Card Feed */
@@ -1671,9 +1674,12 @@ body.dark :is(#undated, [data-undated-scope]) .view-btn.active {
     white-space: nowrap;
   }
 
-  :is(#undated, [data-undated-scope]) .foot.undated-foot .live,
-  :is(#undated, [data-undated-scope]) .foot.undated-foot .foot-sync {
+  :is(#undated, [data-undated-scope]) .foot.undated-foot .live {
     font-size: 11px;
     text-transform: none;
+  }
+
+  :is(#undated, [data-undated-scope]) span.cat-badge {
+    font-size: 11px;
   }
 }

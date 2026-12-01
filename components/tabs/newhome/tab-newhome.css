@@ -916,6 +916,16 @@ html.dark :is(#newhome, [data-newhome-scope]) .newhome-timeline-item:active,
     justify-content: center;
   }
 
+  :is(#newhome, [data-newhome-scope]) .newhome-timeline-content,
+  .newhome-timeline-content {
+    min-height: 44px;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-bar-label,
+  .newhome-bar-label {
+    font-size: 11px;
+  }
+
   /* Mobile Card Header Alignment & No-Wrap Guard */
   :is(#newhome, [data-newhome-scope]) .newhome-card-header,
   .newhome-card-header {
@@ -1149,6 +1159,11 @@ html.dark :is(#newhome, [data-newhome-scope]) .newhome-timeline-item:active,
     flex: 0 0 264px;
     min-width: 264px;
     padding: 0;
+  }
+
+  :is(#newhome, [data-newhome-scope]) .newhome-bar-label,
+  :is(#newhome, [data-newhome-scope]) .newhome-timeline-live-badge {
+    font-size: 11px;
   }
 }
 

@@ -2104,6 +2104,14 @@ body.dark :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
   }
 }
 
+@media (max-width: 920px) {
+  :is(#paisa, [data-paisa-scope]) #paisaTimeRangeMenu.custom-dropdown-menu {
+    left: auto;
+    right: 0;
+    max-width: calc(100vw - 24px);
+  }
+}
+
 @media (max-width: 768px) {
   :is(#paisa, [data-paisa-scope]):not(.modal-overlay):not(.paisa-toast) {
     padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
@@ -2132,6 +2140,9 @@ body.dark :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
   :is(#paisa, [data-paisa-scope]) .paisa-icon-btn,
   :is(#paisa, [data-paisa-scope]) .paisa-action-btn,
   :is(#paisa, [data-paisa-scope]) .paisa-personal-btn,
+  :is(#paisa, [data-paisa-scope]) .paisa-tool-btn,
+  :is(#paisa, [data-paisa-scope]) .filter-btn,
+  :is(#paisa, [data-paisa-scope]) .paisa-pulse-header,
   :is(#paisa, [data-paisa-scope]) .custom-dropdown-trigger {
     min-height: 44px;
     -webkit-tap-highlight-color: transparent;

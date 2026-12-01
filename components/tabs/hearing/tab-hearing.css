@@ -2315,6 +2315,10 @@ html.dark #hearing #hearingSubmitBtn,
 
 /* ─── 9. Responsive Tablet & Mobile Viewports (<= 768px / 0% Desktop Impact) ─ */
 @media (max-width: 768px) {
+  :is(#hearing, [data-hearing-scope]) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px));
+  }
+
   :is(#hearing, [data-hearing-scope]) .fd-dual-grid,
   #hearing .fd-dual-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2623,10 +2627,18 @@ html.dark #hearing #hearingSubmitBtn,
     word-break: break-word;
   }
 
+  :is(#hearing, [data-hearing-scope]) .fd-cal-card,
+  :is(#hearing, [data-hearing-scope]) .cal-card,
+  #hearing .fd-cal-card,
+  #hearing .cal-card {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
   :is(#hearing, [data-hearing-scope]) .fd-cal-day,
   #hearing .fd-cal-day {
     min-height: 44px;
-    min-width: 0;
+    min-width: 44px;
     width: 100%;
     padding: 0;
   }
@@ -2685,6 +2697,17 @@ html.dark #hearing #hearingSubmitBtn,
   :is(#hearing, [data-hearing-scope]) .fd-modal-footer > button,
   #hearing .fd-modal-footer > button {
     width: 100%;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .notes-textarea.fd-auto-expand-textarea,
+  #hearing .notes-textarea.fd-auto-expand-textarea {
+    font-size: 16px;
+  }
+
+  :is(#hearing, [data-hearing-scope]) .clear-btn,
+  #hearing .clear-btn {
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 

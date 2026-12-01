@@ -901,22 +901,11 @@
   box-shadow: 0 0 0 2px var(--feedback-success-soft, rgba(16, 185, 129, 0.2));
 }
 
-:is(#calendar, [data-calendar-scope], #calendarTab) .foot .foot-sync,
-:is(#calendar, [data-calendar-scope], #calendarTab) .calendar-cause-board .foot .foot-sync {
-  font-size: 11.5px;
-  color: var(--fg-tertiary);
-}
-
-:is(#calendar, [data-calendar-scope], #calendarTab) .foot .sep,
-:is(#calendar, [data-calendar-scope], #calendarTab) .calendar-cause-board .foot .sep {
-  margin: 0 4px;
-}
-
 /* ─── 7. Responsive Mobile Adaptations (max-width: 768px) ─────────── */
 @media (max-width: 768px) {
   :is(#calendar, [data-calendar-scope], #calendarTab),
   #calendarTab {
-    padding: 0;
+    padding: 0 0 calc(88px + env(safe-area-inset-bottom, 16px)) 0;
   }
 
   :is(#calendar, [data-calendar-scope], #calendarTab) .calendar-master-head.board-head {
@@ -1288,9 +1277,9 @@
 
   /* 3-Tier Mobile Card Header */
   :is(#calendar, [data-calendar-scope], #calendarTab) .case-head,
-  #dayScheduleList .case-head {
+  :is(#calendar, [data-calendar-scope], #calendarTab) #dayScheduleList .case-head {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas:
       "no tag chev"
       "title title title"
@@ -1298,10 +1287,13 @@
     gap: 6px 8px;
     padding: 12px 16px;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   :is(#calendar, [data-calendar-scope], #calendarTab) .case-head .c-no,
-  #dayScheduleList .case-head .c-no {
+  :is(#calendar, [data-calendar-scope], #calendarTab) #dayScheduleList .case-head .c-no {
     grid-area: no;
     font-size: 12px;
     font-weight: 700;
@@ -1310,38 +1302,50 @@
   }
 
   :is(#calendar, [data-calendar-scope], #calendarTab) .case-head .tag,
-  #dayScheduleList .case-head .tag {
+  :is(#calendar, [data-calendar-scope], #calendarTab) #dayScheduleList .case-head .tag {
     grid-area: tag;
   }
 
   :is(#calendar, [data-calendar-scope], #calendarTab) .case-head .chev,
-  #dayScheduleList .case-head .chev {
+  :is(#calendar, [data-calendar-scope], #calendarTab) #dayScheduleList .case-head .chev {
     grid-area: chev;
   }
 
   :is(#calendar, [data-calendar-scope], #calendarTab) .case-head .c-title-col,
-  #dayScheduleList .case-head .c-title-col {
+  :is(#calendar, [data-calendar-scope], #calendarTab) #dayScheduleList .case-head .c-title-col {
     grid-area: title;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   :is(#calendar, [data-calendar-scope], #calendarTab) .case-head .c-title,
-  #dayScheduleList .case-head .c-title {
+  :is(#calendar, [data-calendar-scope], #calendarTab) #dayScheduleList .case-head .c-title {
     grid-area: title;
     font-size: 14px;
     font-weight: 700;
     line-height: 1.35;
     color: var(--fg-primary);
+    white-space: normal;
     word-break: break-word;
+    min-width: 0;
+    max-width: 100%;
   }
 
   :is(#calendar, [data-calendar-scope], #calendarTab) .case-head .c-court,
-  #dayScheduleList .case-head .c-court {
+  :is(#calendar, [data-calendar-scope], #calendarTab) #dayScheduleList .case-head .c-court {
     grid-area: court;
     font-size: 12px;
     color: var(--fg-secondary);
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    white-space: normal;
+    word-break: break-word;
+    min-width: 0;
+    max-width: 100%;
   }
 
   /* Expanded Drawer on Mobile */

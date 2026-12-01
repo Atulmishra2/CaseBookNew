@@ -2633,6 +2633,19 @@ html.dark :is(#all, [data-all-scope]) .case-remark-count-badge {
 }
 
 [data-theme="dark"] :is(#all, [data-all-scope]) .table-card.is-scrollable-mode table#allCasesTable thead th {
+  background: var(--bg-surface-raised);
+}
+
+@media (max-width: 768px) {
+  :is(#all, [data-all-scope]) .ftab,
+  :is(#all, [data-all-scope]) #allCasesPrintBtn,
+  :is(#all, [data-all-scope]) .btn-print-register {
+    min-height: 44px;
+  }
+  :is(#all, [data-all-scope]) small {
+    font-size: 12px;
+  }
+}
   background: #0f1729;
 }
 

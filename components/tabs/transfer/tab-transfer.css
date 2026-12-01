@@ -1148,6 +1148,16 @@ body.dark :is(#transfer, [data-transfer-scope]) .view-btn.active {
     overflow-x: visible;
   }
 
+  :is(#transfer, [data-transfer-scope]) .transfer-nav-tab-btn,
+  :is(#transfer, [data-transfer-scope]) .transfer-crumb-link {
+    min-height: 44px;
+  }
+
+  :is(#transfer, [data-transfer-scope]) .transfer-crumb-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
   :is(#transfer, [data-transfer-scope]) .transfer-nav-tab-btn {
     width: 100%;
     justify-content: center;
