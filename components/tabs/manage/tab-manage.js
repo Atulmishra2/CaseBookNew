@@ -2363,6 +2363,21 @@ function renderCaseHubAddForm(caseType) {
             )}
           </div>
         </div>
+        <div class="hub-subcard" id="hubAddExtraClientsCard">
+          <div class="hub-subcard-header">
+            <div class="hub-subcard-title-group">
+              <div class="hub-subcard-icon">
+                <svg class="lucide lucide-users" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="hub-subcard-title">Additional Clients &amp; Numbers</h3>
+            </div>
+            <button type="button" class="hub-add-extra-client-btn" onclick="addHubExtraClientRow('add')">
+              <svg class="lucide lucide-user-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+              <span>+ Add Client</span>
+            </button>
+          </div>
+          <div class="hub-extra-clients-list" id="hubAddExtraClientsList"></div>
+        </div>
         <div class="form-actions-bar">
             <button type="button" class="btn-action btn-ghost" onclick="renderCaseHubAddForm('${cat}')">
                 <svg class="lucide lucide-rotate-ccw" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
@@ -2380,6 +2395,40 @@ function renderCaseHubAddForm(caseType) {
   syncCaseHubNumberPreview("add");
 }
 window.renderCaseHubAddForm = renderCaseHubAddForm;
+
+function addHubExtraClientRow(mode = "add", nameVal = "", phoneVal = "", roleVal = "") {
+  const listId = mode === "update" ? "hubUpdExtraClientsList" : "hubAddExtraClientsList";
+  const container = document.getElementById(listId);
+  if (!container) return;
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const row = document.createElement("div");
+  row.className = "hub-extra-client-row";
+  row.innerHTML = `
+    <input type="text" class="hub-extra-name" placeholder="2nd Client Name" value="${esc(nameVal)}" />
+    <input type="tel" class="hub-extra-phone" inputmode="numeric" maxlength="15" placeholder="10-digit Mobile" value="${esc(phoneVal)}" />
+    <input type="text" class="hub-extra-role" placeholder="Role (optional)" value="${esc(roleVal)}" />
+    <button type="button" class="hub-extra-remove-btn" onclick="this.parentElement.remove()" title="Remove client" aria-label="Remove client">
+      <svg class="lucide lucide-trash-2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+    </button>
+  `;
+  container.appendChild(row);
+}
+window.addHubExtraClientRow = addHubExtraClientRow;
+
+function getHubExtraClients(mode = "add") {
+  const listId = mode === "update" ? "hubUpdExtraClientsList" : "hubAddExtraClientsList";
+  const container = document.getElementById(listId);
+  if (!container) return [];
+  const out = [];
+  container.querySelectorAll(".hub-extra-client-row").forEach(row => {
+    const name = (row.querySelector(".hub-extra-name")?.value || "").trim();
+    const phone = (row.querySelector(".hub-extra-phone")?.value || "").trim();
+    const role = (row.querySelector(".hub-extra-role")?.value || "").trim();
+    if (name || phone) out.push({ name, phone, role: role || "Co-Client" });
+  });
+  return out;
+}
+window.getHubExtraClients = getHubExtraClients;
 
 /**
  * Keeps Case Number + Year in sync and renders a live canonical preview (e.g. 1075/2016).
@@ -2558,11 +2607,15 @@ async function handleCaseHubAddSubmit(e) {
     accusedName: defendant,
     oppositeParty: defendant,
     respondent: defendant,
+    additionalClients: getHubExtraClients("add"),
   };
 
   try {
     if (typeof window.addCaseToSupabase === "function") {
       await window.addCaseToSupabase(newRecord);
+      if (newRecord.additionalClients.length > 0 && typeof window.updateCaseInSupabase === "function") {
+        await window.updateCaseInSupabase(caseNo, caseNo, newRecord.caseType, newRecord);
+      }
     } else if (window.supabaseClient) {
       const table =
         cat === "criminal"
