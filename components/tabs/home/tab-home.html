@@ -31,73 +31,84 @@
     </div>
   </header>
 
-  <!-- 2. Four Core Operational Metric Cards -->
+  <!-- 2. Four Core Operational Metric Cards (Zen Minimal) -->
   <section class="home-metrics-grid" aria-label="Practice Metrics">
     <!-- Card 1: Today's Listed Cases -->
-    <div class="metric-card metric-today hoverable" onclick="showTab('causelist', event)" title="View today's court appearances">
+    <button type="button" class="metric-card metric-today hoverable" onclick="showTab('causelist', event)" title="View today's court appearances">
       <div class="metric-top">
         <span class="metric-label">Today's Court Cases</span>
-        <div class="metric-icon-wrap icon-today">
-          <iconify-icon icon="lucide:gavel"></iconify-icon>
-        </div>
+        <span class="metric-icon-wrap icon-today" aria-hidden="true">
+          <svg class="lucide lucide-gavel" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+        </span>
       </div>
       <div class="metric-value-row">
         <span class="metric-val" id="homeTodayCases">0</span>
-        <span class="metric-badge badge-today"><span class="pulse-dot"></span>Live Today</span>
+        <span class="metric-status status-today"><span class="pulse-dot" aria-hidden="true"></span>Live today</span>
       </div>
-      <div class="metric-subtext">Matters listed for today's court session</div>
-    </div>
+      <div class="metric-footer">
+        <span class="metric-subtext">Matters listed for today's court session</span>
+        <svg class="lucide lucide-chevron-right metric-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+    </button>
 
     <!-- Card 2: Upcoming Hearings (7 Days) -->
-    <div class="metric-card metric-upcoming hoverable" onclick="showTab('upcoming', event)" title="View upcoming 7-day schedule">
+    <button type="button" class="metric-card metric-upcoming hoverable" onclick="showTab('upcoming', event)" title="View upcoming 7-day schedule">
       <div class="metric-top">
         <span class="metric-label">Upcoming Hearings</span>
-        <div class="metric-icon-wrap icon-upcoming">
-          <iconify-icon icon="lucide:calendar-clock"></iconify-icon>
-        </div>
+        <span class="metric-icon-wrap icon-upcoming" aria-hidden="true">
+          <svg class="lucide lucide-calendar-clock" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>
+        </span>
       </div>
       <div class="metric-value-row">
         <span class="metric-val" id="homeUpcomingCases">0</span>
-        <span class="metric-badge badge-upcoming">Next 7 Days</span>
+        <span class="metric-status status-upcoming">Next 7 days</span>
       </div>
-      <div class="metric-subtext">Hearings scheduled in upcoming week</div>
-    </div>
+      <div class="metric-footer">
+        <span class="metric-subtext">Hearings scheduled in upcoming week</span>
+        <svg class="lucide lucide-chevron-right metric-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+    </button>
 
     <!-- Card 3: Active Pending Cases -->
-    <div class="metric-card metric-pending hoverable" onclick="showTab('all', event)" title="View all active cases">
+    <button type="button" class="metric-card metric-pending hoverable" onclick="showTab('all', event)" title="View all active cases">
       <div class="metric-top">
         <span class="metric-label">Active Pending Cases</span>
-        <div class="metric-icon-wrap icon-pending">
-          <iconify-icon icon="lucide:folder-open"></iconify-icon>
-        </div>
+        <span class="metric-icon-wrap icon-pending" aria-hidden="true">
+          <svg class="lucide lucide-folder-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+        </span>
       </div>
       <div class="metric-value-row">
         <span class="metric-val" id="homePendingCases">0</span>
-        <span class="metric-badge badge-pending" id="homePendingPercent">0% Active</span>
+        <span class="metric-status status-pending" id="homePendingPercent">0% Active</span>
       </div>
-      <div class="metric-subtext" id="homePortfolioBreakdown">
-        <span>0 Civil • 0 Criminal • 0 Revenue</span>
+      <div class="metric-footer">
+        <span class="metric-subtext" id="homePortfolioBreakdown">0 Civil · 0 Criminal · 0 Revenue</span>
+        <svg class="lucide lucide-chevron-right metric-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </div>
-    </div>
+    </button>
 
     <!-- Card 4: Needs Date (Undated Priority) -->
-    <div
+    <button
+      type="button"
       class="metric-card metric-undated hoverable"
       onclick="showTab('all', event); setTimeout(() => { if (typeof setAllCasesStatusFilter === 'function') setAllCasesStatusFilter('undated'); }, 50);"
       title="View cases awaiting next hearing date"
     >
       <div class="metric-top">
         <span class="metric-label">Needs Date (Undated)</span>
-        <div class="metric-icon-wrap icon-undated">
-          <iconify-icon icon="lucide:alert-circle"></iconify-icon>
-        </div>
+        <span class="metric-icon-wrap icon-undated" aria-hidden="true">
+          <svg class="lucide lucide-alert-circle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        </span>
       </div>
       <div class="metric-value-row">
         <span class="metric-val" id="homeUndatedCases">0</span>
-        <span class="metric-badge badge-undated">Priority Action</span>
+        <span class="metric-status status-undated">Action needed</span>
       </div>
-      <div class="metric-subtext">Cases awaiting hearing date fixture</div>
-    </div>
+      <div class="metric-footer">
+        <span class="metric-subtext">Cases awaiting hearing date fixture</span>
+        <svg class="lucide lucide-chevron-right metric-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+    </button>
   </section>
 
   <!-- 3. Asymmetric Workstation (65% Today's Court Docket / 35% Priority Tasks) -->

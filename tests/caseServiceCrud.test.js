@@ -289,4 +289,105 @@ describe('services/caseService.js - Hearing Update & Upsert', () => {
 
     window.supabaseClient = null;
   });
+
+  it('updateCaseInSupabase updates statecases with crime_section and first_party without victim_name', async () => {
+    expect(window.updateCaseInSupabase).toBeDefined();
+
+    const statePayloads = [];
+    const criminalPayloads = [];
+    window.supabaseClient = {
+      from: vi.fn().mockImplementation((table) => ({
+        update: vi.fn().mockImplementation((payload) => {
+          if (table === 'statecases') statePayloads.push(payload);
+          if (table === 'criminalcases') criminalPayloads.push(payload);
+          return {
+            ilike: vi.fn().mockReturnValue({
+              select: vi.fn().mockResolvedValue({ data: [{ id: 'st-1' }], error: null })
+            })
+          };
+        })
+      }))
+    };
+
+    await window.updateCaseInSupabase('ST/101/2026', 'ST/101/2026', 'state', {
+      caseNo: 'ST/101/2026',
+      caseYear: '2026',
+      caseType: 'state',
+      firstParty: 'State of U.P.',
+      accusedName: 'Mithlesh Kumar',
+      caseName: 'State of U.P. vs Mithlesh Kumar',
+      crimeSection: '137(2),87,64(1) BNs & 3/4 POCSO Act.',
+      policeStation: 'Kotwali',
+      crimeNumber: '42/2026',
+      courtName: 'POCSO Court',
+      clientName: 'Mithlesh Kumar',
+      caseStatus: 'Pending',
+      nextHearing: '—'
+    });
+
+    expect(statePayloads.length).toBe(1);
+    expect(statePayloads[0].crime_section).toBe('137(2),87,64(1) BNs & 3/4 POCSO Act.');
+    expect(statePayloads[0].first_party).toBe('State of U.P.');
+    expect(statePayloads[0].victim_name).toBeUndefined();
+    expect(criminalPayloads.length).toBe(0);
+
+    window.supabaseClient = null;
+  });
+
+  it('updateCaseInSupabase falls back to criminalcases with victim_name and without first_party when statecases has 0 rows', async () => {
+    const statePayloads = [];
+    const criminalPayloads = [];
+    window.supabaseClient = {
+      from: vi.fn().mockImplementation((table) => ({
+        update: vi.fn().mockImplementation((payload) => {
+          if (table === 'statecases') {
+            statePayloads.push(payload);
+            return {
+              ilike: vi.fn().mockReturnValue({
+                select: vi.fn().mockResolvedValue({ data: [], error: null })
+              })
+            };
+          }
+          if (table === 'criminalcases') {
+            criminalPayloads.push(payload);
+            return {
+              ilike: vi.fn().mockReturnValue({
+                select: vi.fn().mockResolvedValue({ data: [{ id: 'cr-1' }], error: null })
+              })
+            };
+          }
+          return {
+            ilike: vi.fn().mockReturnValue({
+              select: vi.fn().mockResolvedValue({ data: [], error: null })
+            })
+          };
+        })
+      }))
+    };
+
+    await window.updateCaseInSupabase('CR/202/2026', 'CR/202/2026', 'criminal', {
+      caseNo: 'CR/202/2026',
+      caseYear: '2026',
+      caseType: 'criminal',
+      plaintiff: 'State of U.P.',
+      defendant: 'Mithlesh Kumar',
+      caseName: 'State of U.P. vs Mithlesh Kumar',
+      crimeSection: '137(2),87,64(1) BNs & 3/4 POCSO Act.',
+      policeStation: 'Kotwali',
+      crimeNumber: '42/2026',
+      courtName: 'POCSO Court',
+      clientName: 'Mithlesh Kumar',
+      caseStatus: 'Pending',
+      nextHearing: '—'
+    });
+
+    expect(statePayloads.length).toBe(1);
+    expect(statePayloads[0].victim_name).toBeUndefined();
+    expect(criminalPayloads.length).toBe(1);
+    expect(criminalPayloads[0].victim_name).toBe('State of U.P.');
+    expect(criminalPayloads[0].first_party).toBeUndefined();
+    expect(criminalPayloads[0].crime_section).toBe('137(2),87,64(1) BNs & 3/4 POCSO Act.');
+
+    window.supabaseClient = null;
+  });
 });

@@ -1,0 +1,194 @@
+<!-- ==============================================================================
+     CASEBOOK DEDICATED INCOMPLETE DETAILS CASES TAB
+     Location: components/tabs/incomplete/tab-incomplete.html
+     Design System: Conforms 100% to DESIGN.md, tokens.css, GEMINI.md, and ui-rules.md
+     ============================================================================== -->
+<div class="incomplete-dashboard-wrapper" data-incomplete-scope id="incompleteDashboardWrapper">
+    <div class="board incomplete-board-shell" id="incompleteBoardShell">
+        <!-- Master Header: Breadcrumb + Title + Sync Action -->
+        <header class="board-head incomplete-master-head">
+            <div class="head-left">
+                <nav class="incomplete-breadcrumb" aria-label="Breadcrumb">
+                    <button type="button" class="incomplete-crumb-link" onclick="showTab('all', event)" title="Return to Cases Register">
+                        <svg class="lucide lucide-briefcase" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        <span>Cases Register</span>
+                    </button>
+                    <svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    <span class="incomplete-crumb-current">Incomplete Details</span>
+                </nav>
+                <div class="incomplete-title-row">
+                    <span class="incomplete-crest" aria-hidden="true">
+                        <svg class="lucide lucide-alert-circle" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    </span>
+                    <div>
+                        <h1 class="incomplete-h1" id="incompleteMainTitle">Incomplete Details Register</h1>
+                        <div class="incomplete-sub" id="incompleteHeaderSub">
+                            <b id="incompleteTotalBadge">0 Cases</b> · <span class="incomplete-sub-desktop">Click any row to complete missing registration fields</span><span class="incomplete-sub-mobile">Tap row to update</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="head-actions" id="incompleteHeadActions">
+                <button
+                    type="button"
+                    class="incomplete-sync-btn"
+                    id="incompleteSyncBtn"
+                    onclick="refreshIncompleteFromSupabase()"
+                    title="Sync fresh cases from Supabase"
+                    aria-label="Sync Incomplete Cases from Supabase"
+                >
+                    <svg class="lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                        <path d="M21 3v5h-5"/>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                        <path d="M3 21v-5h5"/>
+                    </svg>
+                    <span>Sync</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Toolbar: Search Bar + Segmented Filter Buttons Together -->
+        <div class="incomplete-toolbar" id="incompleteToolbar">
+            <div class="incomplete-search-wrap">
+                <svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input
+                    type="search"
+                    id="incompleteSearchInput"
+                    class="incomplete-search-input"
+                    placeholder="Search case no, party, court, or missing field..."
+                    oninput="handleIncompleteSearch(this.value)"
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+            </div>
+            <div class="incomplete-seg-group" id="incompleteFilterSeg" role="group" aria-label="Filter incomplete cases"></div>
+        </div>
+
+        <!-- Table Container (Desktop Rich Table / Mobile Minimalistic Table) -->
+        <div class="incomplete-table-card" id="incompleteTableMount"></div>
+    </div>
+
+    <!-- Instant Update Modal (Centered on Desktop / Bottom Sheet on Mobile) -->
+    <div class="inc-modal-backdrop" id="incompleteQuickModal" role="dialog" aria-modal="true" aria-labelledby="incModalTitle" onclick="if(event.target === this) closeIncompleteQuickModal()">
+        <div class="inc-modal">
+            <div class="inc-sheet-handle" aria-hidden="true"></div>
+            <div class="inc-modal-head">
+                <div>
+                    <h2 class="inc-modal-title" id="incModalTitle">Complete Case Details</h2>
+                    <p class="inc-modal-sub" id="incModalSub">Party · Court</p>
+                </div>
+                <button type="button" class="inc-modal-close" onclick="closeIncompleteQuickModal()" aria-label="Close modal">
+                    <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="incModalForm" onsubmit="saveIncompleteQuickModal(event, false)">
+                <div class="inc-modal-body">
+                    <!-- Live Completion Progress Meter -->
+                    <div class="inc-modal-progress" id="incModalProgress">
+                        <div class="inc-modal-progress-top">
+                            <span class="inc-modal-progress-left">
+                                <svg class="lucide lucide-alert-triangle" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <span id="incMissingSummaryText">Missing: Case No., Client Phone</span>
+                            </span>
+                            <span id="incProgressFraction">0/0</span>
+                        </div>
+                        <div class="inc-modal-bar-track">
+                            <div class="inc-modal-bar-fill" id="incModalBarFill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="inc-modal-filter-row">
+                        <span class="inc-modal-section-label">Registration Fields</span>
+                        <button type="button" class="inc-toggle-missing-btn" id="incToggleMissingBtn" onclick="toggleIncompleteMissingOnly()">Show missing only</button>
+                    </div>
+
+                    <div class="inc-form-grid" id="incFormGrid">
+                        <div class="inc-field" data-field="caseNo">
+                            <label class="inc-label" for="incFieldCaseNo">
+                                <span>Case Number</span>
+                                <span class="inc-missing-flag" hidden>Required</span>
+                            </label>
+                            <input class="inc-input" id="incFieldCaseNo" type="text" placeholder="e.g. ST/412/2026" oninput="updateIncompleteModalProgress()" />
+                        </div>
+
+                        <div class="inc-field" data-field="caseYear">
+                            <label class="inc-label" for="incFieldCaseYear">
+                                <span>Case Year</span>
+                                <span class="inc-missing-flag" hidden>Required</span>
+                            </label>
+                            <input class="inc-input" id="incFieldCaseYear" type="number" inputmode="numeric" placeholder="e.g. 2026" oninput="updateIncompleteModalProgress()" />
+                        </div>
+
+                        <div class="inc-field" data-field="filingDate">
+                            <label class="inc-label" for="incFieldFilingDate">
+                                <span>Filing Date</span>
+                                <span class="inc-missing-flag" hidden>Required</span>
+                            </label>
+                            <input class="inc-input" id="incFieldFilingDate" type="date" oninput="updateIncompleteModalProgress()" />
+                        </div>
+
+                        <div class="inc-field" data-field="clientNumber">
+                            <label class="inc-label" for="incFieldClientNumber">
+                                <span>Client Mobile (10-digit)</span>
+                                <span class="inc-missing-flag" hidden>Required</span>
+                            </label>
+                            <input class="inc-input" id="incFieldClientNumber" type="tel" inputmode="numeric" maxlength="15" placeholder="e.g. 9876543210" oninput="updateIncompleteModalProgress()" />
+                        </div>
+
+                        <div class="inc-field criminal-only" data-field="policeStation">
+                            <label class="inc-label" for="incFieldPoliceStation">
+                                <span>Police Station</span>
+                                <span class="inc-missing-flag" hidden>Required</span>
+                            </label>
+                            <input class="inc-input" id="incFieldPoliceStation" type="text" placeholder="e.g. Kotwali" oninput="updateIncompleteModalProgress()" />
+                        </div>
+
+                        <div class="inc-field criminal-only" data-field="crimeNumber">
+                            <label class="inc-label" for="incFieldCrimeNumber">
+                                <span>Crime / FIR No.</span>
+                                <span class="inc-missing-flag" hidden>Required</span>
+                            </label>
+                            <input class="inc-input" id="incFieldCrimeNumber" type="text" placeholder="e.g. 148/2026" oninput="updateIncompleteModalProgress()" />
+                        </div>
+
+                        <div class="inc-field full-span criminal-only" data-field="crimeSection">
+                            <label class="inc-label" for="incFieldCrimeSection">
+                                <span>Section / Act</span>
+                                <span class="inc-missing-flag" hidden>Required</span>
+                            </label>
+                            <input class="inc-input" id="incFieldCrimeSection" type="text" placeholder="e.g. 303(2) BNS / 138 NI Act" oninput="updateIncompleteModalProgress()" />
+                        </div>
+                    </div>
+
+                    <!-- Additional Clients & Numbers Section -->
+                    <div class="inc-extra-clients-box">
+                        <div class="inc-extra-clients-head">
+                            <span class="inc-modal-section-label">Additional Clients &amp; Numbers</span>
+                            <button type="button" class="inc-add-client-btn" onclick="addIncompleteExtraClientRow()">
+                                <svg class="lucide lucide-user-plus" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                                <span>Add Client</span>
+                            </button>
+                        </div>
+                        <div class="inc-extra-clients-list" id="incExtraClientsList"></div>
+                    </div>
+                </div>
+
+                <div class="inc-modal-foot">
+                    <button type="button" class="inc-btn-cancel" onclick="closeIncompleteQuickModal()">Cancel</button>
+                    <div class="inc-foot-actions">
+                        <button type="button" class="inc-btn-next" id="incSaveNextBtn" onclick="saveIncompleteQuickModal(event, true)">
+                            <span>Save &amp; Next</span>
+                            <svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                        <button type="submit" class="inc-btn-save" id="incSaveBtn">
+                            <svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

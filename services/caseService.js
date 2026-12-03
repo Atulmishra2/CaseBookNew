@@ -201,6 +201,133 @@ function isCaseIncomplete(c) {
 }
 
 /**
+ * Normalizes additional_clients JSONB/array into [{ name, phone, role }].
+ */
+function parseAdditionalClients(raw) {
+  if (!raw) return [];
+  let arr = raw;
+  if (typeof raw === 'string') {
+    try {
+      arr = JSON.parse(raw);
+    } catch (e) {
+      return [];
+    }
+  }
+  if (!Array.isArray(arr)) return [];
+  return arr
+    .map(item => ({
+      name: String((item && (item.name || item.clientName || item.client_name)) || '').trim(),
+      phone: String((item && (item.phone || item.number || item.clientNumber || item.client_number)) || '').trim(),
+      role: String((item && (item.role || item.relation || item.note)) || '').trim()
+    }))
+    .filter(item => item.name || item.phone);
+}
+
+/**
+ * Returns unified list of all clients for a case: Primary Client + Additional Clients.
+ */
+function getCaseAllClients(c) {
+  if (!c) return [];
+  const primaryName = String(c.clientName || c.criminalClientName || c.client_name || '').trim() || 'Primary Client';
+  const primaryPhone = String(c.clientNumber || c.criminalClientNumber || c.client_number || '').trim();
+  const list = [];
+  if (primaryPhone || (primaryName && primaryName !== '—')) {
+    list.push({ name: primaryName, phone: primaryPhone, role: 'Primary', isPrimary: true });
+  }
+  const extras = parseAdditionalClients(c.additionalClients || c.additional_clients);
+  extras.forEach(ex => {
+    list.push({ name: ex.name || 'Client', phone: ex.phone, role: ex.role || 'Co-Client', isPrimary: false });
+  });
+  return list;
+}
+
+/**
+ * Opens a Call or WhatsApp target directly when 1 client phone exists,
+ * or shows a Client Contact Picker modal when 2+ client numbers exist.
+ */
+function openClientContactPicker(caseObjOrNo, mode = 'call', customMessage = '') {
+  let c = caseObjOrNo;
+  if (typeof caseObjOrNo === 'string') {
+    const list = (typeof window !== 'undefined' && Array.isArray(window.allCaseRecords)) ? window.allCaseRecords : [];
+    c = list.find(item => String(item.caseNo || item.criminalCaseNumber || '').toLowerCase() === caseObjOrNo.toLowerCase()) || null;
+  }
+  const clients = getCaseAllClients(c).filter(item => item.phone);
+  if (clients.length === 0) {
+    if (typeof showNotification === 'function') showNotification('No client phone number recorded.', 'warning');
+    return;
+  }
+
+  const triggerAction = (phone) => {
+    const clean = String(phone || '').replace(/[^0-9]/g, '');
+    if (mode === 'whatsapp') {
+      const full = clean.length === 10 ? `91${clean}` : clean;
+      const url = `https://wa.me/${full}${customMessage ? `?text=${encodeURIComponent(customMessage)}` : ''}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = `tel:${phone}`;
+    }
+  };
+
+  if (clients.length === 1) {
+    triggerAction(clients[0].phone);
+    return;
+  }
+
+  let modal = document.getElementById('cbClientPickerModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'cbClientPickerModal';
+    modal.className = 'cb-picker-backdrop';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.onclick = (e) => {
+      if (e.target === modal) modal.classList.remove('is-open');
+    };
+    document.body.appendChild(modal);
+  }
+
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const titleText = mode === 'whatsapp' ? 'Choose Client for WhatsApp' : 'Choose Client to Call';
+
+  modal.innerHTML = `
+    <div class="cb-picker-card">
+      <div class="cb-picker-head">
+        <div>
+          <h3 class="cb-picker-title">${titleText}</h3>
+          <p class="cb-picker-sub">${esc((c && (c.caseName || c.caseNo)) || '')}</p>
+        </div>
+        <button type="button" class="cb-picker-close" onclick="document.getElementById('cbClientPickerModal').classList.remove('is-open')" aria-label="Close">
+          <svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="cb-picker-list">
+        ${clients.map((cl, idx) => `
+          <button type="button" class="cb-picker-item" data-idx="${idx}">
+            <div class="cb-picker-info">
+              <div class="cb-picker-name">${esc(cl.name)} <span class="cb-picker-role">${esc(cl.role)}</span></div>
+              <div class="cb-picker-phone">${esc(cl.phone)}</div>
+            </div>
+            <span class="cb-picker-action ${mode === 'whatsapp' ? 'is-wa' : 'is-call'}">
+              ${mode === 'whatsapp' ? 'WhatsApp' : 'Call'}
+            </span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  modal.querySelectorAll('.cb-picker-item').forEach(btn => {
+    btn.onclick = () => {
+      const idx = parseInt(btn.getAttribute('data-idx'), 10);
+      modal.classList.remove('is-open');
+      if (clients[idx]) triggerAction(clients[idx].phone);
+    };
+  });
+
+  modal.classList.add('is-open');
+}
+
+/**
  * Returns normalized status metadata (key, label, badgeClass, icon, isActionRequired)
  * for any case record, supporting Pending, Disposed, Undated, Not Bail Out, and Not Appeared.
  */
@@ -1531,7 +1658,8 @@ async function updateCaseInSupabase(originalCaseNumber, newCaseNumberOrType, cas
     if (targetCase.originalCase) targetCase.originalCase = String(targetCase.originalCase || '').trim().toUpperCase();
   }
 
-  if (supabaseClient) {
+  const client = (typeof window !== 'undefined' && window.supabaseClient) ? window.supabaseClient : supabaseClient;
+  if (client) {
     try {
       const isDisposedCase = isCaseDisposed(targetCase);
       const isArchivedCase = isCaseArchived(targetCase);
@@ -1539,36 +1667,44 @@ async function updateCaseInSupabase(originalCaseNumber, newCaseNumberOrType, cas
       const resolvedDisposalDate = targetCase.disposalDate || targetCase.disposal_date || (isDisposedCase ? getTodayDateString() : null);
 
       const safeTableUpdate = async (tableName, payload, caseNumber) => {
-        let res = await supabaseClient.from(tableName).update(payload).eq('case_number', caseNumber).select('id');
+        const enriched = { ...payload };
+        if (targetCase && !('additional_clients' in enriched)) {
+          enriched.additional_clients = parseAdditionalClients(targetCase.additionalClients || targetCase.additional_clients);
+        }
+        let res = await client.from(tableName).update(enriched).ilike('case_number', caseNumber).select('id');
+        if (res.error && (res.error.message || '').toLowerCase().includes('additional_clients')) {
+          const fallback = { ...enriched };
+          delete fallback.additional_clients;
+          res = await client.from(tableName).update(fallback).ilike('case_number', caseNumber).select('id');
+        }
         if (res.error && (res.error.message || '').toLowerCase().includes('disposal_comment')) {
-          const fallback = { ...payload };
+          const fallback = { ...enriched };
           delete fallback.disposal_comment;
-          res = await supabaseClient.from(tableName).update(fallback).eq('case_number', caseNumber).select('id');
+          res = await client.from(tableName).update(fallback).ilike('case_number', caseNumber).select('id');
         }
         if (res.error && (res.error.message || '').toLowerCase().includes('disposal_date')) {
-          const fallback = { ...payload };
+          const fallback = { ...enriched };
           delete fallback.disposal_date;
-          res = await supabaseClient.from(tableName).update(fallback).eq('case_number', caseNumber).select('id');
+          res = await client.from(tableName).update(fallback).ilike('case_number', caseNumber).select('id');
         }
         return res;
       };
 
       if (caseType === 'state' || caseType === 'criminal') {
-        const basePayload = {
+        const statePayload = {
           case_number: newCaseNumber,
           crime_year: parseInt(targetCase.caseYear || targetCase.crimeYear, 10) || 2026,
           police_station: targetCase.policeStation,
           crime_section: targetCase.crimeSection,
           crime_number: targetCase.crimeNumber,
           filing_date: targetCase.crimeFilingDate || targetCase.filingDate || null,
-          first_party: targetCase.firstParty || 'State of U.P.',
-          victim_name: targetCase.firstParty || targetCase.victimName || 'State of U.P.',
-          accused_name: targetCase.accusedName,
+          first_party: targetCase.firstParty || targetCase.plaintiff || 'State of U.P.',
+          accused_name: targetCase.accusedName || targetCase.defendant || '',
           court_name: targetCase.courtName,
           client_name: targetCase.clientName,
           client_number: targetCase.clientNumber,
           case_name: targetCase.caseName,
-          party_name: targetCase.partyName,
+          party_name: targetCase.partyName || targetCase.accusedName || targetCase.defendant || '',
           case_status: targetCase.caseStatus || (isDisposedCase ? 'Disposed' : 'Pending'),
           remark: targetCase.remark || '',
           disposal_comment: targetCase.disposalComment || targetCase.disposal_comment || null,
@@ -1576,10 +1712,15 @@ async function updateCaseInSupabase(originalCaseNumber, newCaseNumberOrType, cas
           doc_link: targetCase.docLink || '',
           updated_at: new Date().toISOString()
         };
-        if (resolvedDisposalDate) basePayload.disposal_date = resolvedDisposalDate;
-        let { data, error } = await safeTableUpdate('statecases', basePayload, originalNo);
+        if (resolvedDisposalDate) statePayload.disposal_date = resolvedDisposalDate;
+        let { data, error } = await safeTableUpdate('statecases', statePayload, originalNo);
         if (error || !data || data.length === 0) {
-          await safeTableUpdate('criminalcases', basePayload, originalNo);
+          const criminalPayload = { ...statePayload, victim_name: statePayload.first_party };
+          delete criminalPayload.first_party;
+          const crimRes = await safeTableUpdate('criminalcases', criminalPayload, originalNo);
+          if (crimRes.error) {
+            console.error('Supabase state/criminal update error:', error || crimRes.error);
+          }
         }
       } else if (caseType === 'family') {
         const basePayload = {
@@ -2695,10 +2836,13 @@ async function archiveCaseInSupabase(caseNumber, reason = 'client_left', note = 
 /**
  * Restores an archived case back to active Pending status.
  */
-async function restoreArchivedCaseInSupabase(caseNumber) {
+async function restoreArchivedCaseInSupabase(caseNumber, caseId) {
   const numClean = String(caseNumber || '').trim().toLowerCase();
+  const idClean = caseId !== undefined && caseId !== null ? String(caseId).trim() : '';
   const list = _getLiveCaseRecordsList();
-  const target = list.find(c =>
+  const target = (idClean
+    ? list.find(c => String(c.id || '').trim() === idClean)
+    : null) || list.find(c =>
     String(c.caseNo || c.criminalCaseNumber || c.case_number || '').trim().toLowerCase() === numClean
   );
   if (!target) {
@@ -2744,3 +2888,6 @@ if (typeof archiveCaseInSupabase !== 'undefined') window.archiveCaseInSupabase =
 if (typeof restoreArchivedCaseInSupabase !== 'undefined') window.restoreArchivedCaseInSupabase = restoreArchivedCaseInSupabase;
 if (typeof getCaseMissingFields !== 'undefined') window.getCaseMissingFields = getCaseMissingFields;
 if (typeof isCaseIncomplete !== 'undefined') window.isCaseIncomplete = isCaseIncomplete;
+if (typeof parseAdditionalClients !== 'undefined') window.parseAdditionalClients = parseAdditionalClients;
+if (typeof getCaseAllClients !== 'undefined') window.getCaseAllClients = getCaseAllClients;
+if (typeof openClientContactPicker !== 'undefined') window.openClientContactPicker = openClientContactPicker;

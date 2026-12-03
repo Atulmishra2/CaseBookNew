@@ -379,7 +379,7 @@ describe('components/tabs/causelist/tab-causelist.js - Judicial Grid Architectur
     const footer = document.querySelector('.foot');
     expect(footer).not.toBeNull();
     expect(footer.querySelector('#causeListFooterCount')).not.toBeNull();
-    expect(footer.querySelector('.foot-sync')).not.toBeNull();
+    expect(footer.querySelector('.foot-sync')).toBeNull();
   });
 });
 

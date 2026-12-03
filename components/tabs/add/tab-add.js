@@ -1610,6 +1610,21 @@ window.__casebook_tabs['add'] = `<div class="form-container tab-card-wrapper" da
       </div>
     </div>
 
+    <!-- 2.5 Additional Clients & Numbers (Optional) -->
+    <div class="intake-section-card" id="addExtraClientsCard">
+      <div class="intake-section-head">
+        <div class="intake-section-title">
+          <svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Additional Clients &amp; Numbers (Optional)</span>
+        </div>
+        <button type="button" class="add-extra-client-btn" onclick="if(typeof addExtraClientRow==='function')addExtraClientRow();">
+          <svg class="lucide lucide-user-plus" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          <span>+ Add Client</span>
+        </button>
+      </div>
+      <div class="add-extra-clients-list" id="addExtraClientsList"></div>
+    </div>
+
     <!-- 3. Modern Action Footer Bar -->
     <div class="intake-actions-bar">
       <button type="submit" class="primary-btn form-submit-btn btn-glow">
@@ -1619,7 +1634,7 @@ window.__casebook_tabs['add'] = `<div class="form-container tab-card-wrapper" da
       <button
         type="reset"
         class="intake-secondary-btn"
-        onclick="setTimeout(() => { if (typeof toggleCaseFormByType === 'function') toggleCaseFormByType(); if (typeof toggleAddDetailsPending === 'function') toggleAddDetailsPending(false); }, 10);"
+        onclick="setTimeout(() => { if (typeof toggleCaseFormByType === 'function') toggleCaseFormByType(); if (typeof toggleAddDetailsPending === 'function') toggleAddDetailsPending(false); if (typeof clearAddExtraClients === 'function') clearAddExtraClients(); }, 10);"
       >
         <svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
         <span>Clear Form</span>
@@ -1628,6 +1643,41 @@ window.__casebook_tabs['add'] = `<div class="form-container tab-card-wrapper" da
   </form>
 </div>
 `;
+
+window.addExtraClientRow = function(nameVal = '', phoneVal = '', roleVal = '') {
+  const container = document.getElementById('addExtraClientsList');
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'add-extra-client-row';
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  row.innerHTML = `
+    <input type="text" class="add-extra-name" placeholder="2nd Client Name" value="${esc(nameVal)}" />
+    <input type="tel" class="add-extra-phone" inputmode="numeric" maxlength="15" placeholder="10-digit Mobile" value="${esc(phoneVal)}" />
+    <input type="text" class="add-extra-role" placeholder="Role (optional)" value="${esc(roleVal)}" />
+    <button type="button" class="add-extra-remove-btn" onclick="this.parentElement.remove()" title="Remove client" aria-label="Remove client">
+      <svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+    </button>
+  `;
+  container.appendChild(row);
+};
+
+window.getAddExtraClients = function() {
+  const container = document.getElementById('addExtraClientsList');
+  if (!container) return [];
+  const out = [];
+  container.querySelectorAll('.add-extra-client-row').forEach(row => {
+    const name = (row.querySelector('.add-extra-name')?.value || '').trim();
+    const phone = (row.querySelector('.add-extra-phone')?.value || '').trim();
+    const role = (row.querySelector('.add-extra-role')?.value || '').trim();
+    if (name || phone) out.push({ name, phone, role: role || 'Co-Client' });
+  });
+  return out;
+};
+
+window.clearAddExtraClients = function() {
+  const container = document.getElementById('addExtraClientsList');
+  if (container) container.innerHTML = '';
+};
 
 // Bidirectional Category Rail Synchronizer
 window.toggleAddDetailsPending = function(enabled) {

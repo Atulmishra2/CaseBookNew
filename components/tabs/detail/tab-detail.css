@@ -1502,10 +1502,29 @@ body.dark :is(#detail, [data-detail-scope]) .segment-tab.active {
     grid-template-columns: 1fr;
   }
 
+  :is(#detail, [data-detail-scope]) .detail-segment-strip {
+    overscroll-behavior-x: contain;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  :is(#detail, [data-detail-scope]) .segment-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
   :is(#detail, [data-detail-scope]) .universal-action-deck {
     overflow-x: auto;
     flex-wrap: nowrap;
     padding: 10px;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  :is(#detail, [data-detail-scope]) .universal-action-deck::-webkit-scrollbar {
+    display: none;
   }
 }

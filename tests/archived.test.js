@@ -171,4 +171,32 @@ describe('Archived Cases Tab Module Tests (components/tabs/archived/tab-archived
     expect(updateCalls[1].payload.case_status).toBe('Pending');
     expect(window.allCaseRecords[0].caseStatus).toBe('Pending');
   });
+
+  it('renders simplified header with crest, title, and 3-dot menu (no breadcrumb or subtitle)', () => {
+    expect(document.querySelector('.archived-breadcrumb')).toBeNull();
+    expect(document.getElementById('archivedHeaderSubline')).toBeNull();
+    expect(document.querySelector('.archived-crest')).not.toBeNull();
+    expect(document.getElementById('archivedMainTitle').textContent).toBe('Archived Cases');
+
+    const menuBtn = document.getElementById('archivedHeadMenuBtn');
+    const menu = document.getElementById('archivedHeadMenu');
+    expect(menuBtn).not.toBeNull();
+    expect(menu).not.toBeNull();
+    expect(menu.textContent).toContain('Cases Register');
+    expect(menu.textContent).toContain('Sync Supabase');
+    expect(menu.textContent).toContain('Docket Table View');
+    expect(menu.textContent).toContain('Cards View');
+
+    window.toggleArchivedHeadMenu();
+    expect(menu.classList.contains('open')).toBe(true);
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('true');
+
+    window.setArchivedViewMode('cards', false);
+    expect(document.getElementById('archivedMenuViewCards').classList.contains('active')).toBe(true);
+    expect(document.getElementById('archivedMenuViewTable').classList.contains('active')).toBe(false);
+
+    window.closeArchivedHeadMenu();
+    expect(menu.classList.contains('open')).toBe(false);
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
+  });
 });

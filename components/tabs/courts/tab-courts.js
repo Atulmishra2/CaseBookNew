@@ -1758,9 +1758,38 @@ function setCourtModalMode(mode = "add", count = 0) {
   }
 }
 
-function openAddCourtModal() {
-  const modal = document.getElementById("addCourtModal");
+async function ensureAddCourtModalReady() {
+  let modal = document.getElementById("addCourtModal");
+  if (!modal && typeof window.loadTabContent === "function") {
+    const courtsTab = document.getElementById("courts");
+    if (courtsTab) {
+      await window.loadTabContent(courtsTab);
+    }
+    modal = document.getElementById("addCourtModal");
+  }
+  if (modal) {
+    let portal = document.getElementById("courtsGlobalModalPortal");
+    if (!portal) {
+      portal = document.createElement("div");
+      portal.id = "courtsGlobalModalPortal";
+      portal.setAttribute("data-courts-scope", "");
+      document.body.appendChild(portal);
+    }
+    if (modal.parentElement !== portal) {
+      portal.appendChild(modal);
+    }
+    if (typeof bindCourtsTabEvents === "function") {
+      bindCourtsTabEvents();
+    }
+  }
+  return modal;
+}
+window.ensureAddCourtModalReady = ensureAddCourtModalReady;
+
+async function openAddCourtModal(options = {}) {
+  const modal = await ensureAddCourtModalReady();
   if (!modal) return;
+  window.__pendingAddCourtTargetSelectId = options?.targetSelectId || null;
   setCourtModalMode("add", 0);
   const origInput = document.getElementById("editCourtOriginalName");
   if (origInput) origInput.value = "";
@@ -1783,7 +1812,7 @@ function openAddCourtModal() {
     autoTag.textContent = "Auto";
     autoTag.classList.remove("is-manual");
   }
-  if (cadreSelect) cadreSelect.value = "General";
+  if (cadreSelect) cadreSelect.value = options?.defaultCadre || "General";
   const statusSelect = document.getElementById("courtStatusSelect");
   const remarksInput = document.getElementById("courtRemarksInput");
   const courtTypeSelect = document.getElementById("courtTypeSelect");
@@ -1912,6 +1941,7 @@ function openAddCourtModal() {
 window.openAddCourtModal = openAddCourtModal;
 
 function closeAddCourtModal() {
+  window.__pendingAddCourtTargetSelectId = null;
   const modal = document.getElementById("addCourtModal");
   if (!modal) return;
   modal.classList.add("hidden");

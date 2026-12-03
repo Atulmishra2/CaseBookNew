@@ -916,6 +916,9 @@ function normalizeCaseRecord(raw, defaultType = 'civil') {
     });
   }
   rec.parties = extractCaseParties(raw, candidateParties);
+  rec.additionalClients = (typeof parseAdditionalClients === 'function')
+    ? parseAdditionalClients(raw.additional_clients || raw.additionalClients)
+    : [];
   rec.title = rec.caseName || rec.caseNo || '';
   rec.case_number = rec.caseNo;
   rec.court_name = rec.courtName;
@@ -1209,6 +1212,7 @@ function refreshAllCaseTables() {
   }
   if (typeof updateTopnavUndatedCount === 'function') updateTopnavUndatedCount();
   if (typeof renderUndatedCasesTab === 'function') renderUndatedCasesTab();
+  if (typeof renderIncompleteCasesTab === 'function') renderIncompleteCasesTab();
   if (typeof renderDisposedCasesTable === 'function') renderDisposedCasesTable();
   if (typeof renderArchivedCasesTable === 'function') renderArchivedCasesTable();
   if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
@@ -1691,6 +1695,7 @@ async function performPostCrudRefresh(options = {}) {
     if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
     if (typeof renderNewHomeDashboard === 'function') renderNewHomeDashboard();
     if (typeof renderUndatedCasesTab === 'function') renderUndatedCasesTab();
+  if (typeof renderIncompleteCasesTab === 'function') renderIncompleteCasesTab();
     if (typeof updateTopnavUndatedCount === 'function') updateTopnavUndatedCount();
 
     // 3. If a specific case was currently open in Dossier, keep it updated
@@ -2378,31 +2383,30 @@ async function updateCaseInSupabase(originalCaseNumber, newCaseNumberOrType, cas
   if (supabaseClient) {
     try {
       const safeTableUpdate = async (tableName, payload, caseNumber) => {
-        let res = await supabaseClient.from(tableName).update(payload).eq('case_number', caseNumber).select('id');
+        let res = await supabaseClient.from(tableName).update(payload).ilike('case_number', caseNumber).select('id');
         if (res.error && (res.error.message || '').toLowerCase().includes('disposal_comment')) {
           const fallback = { ...payload };
           delete fallback.disposal_comment;
-          res = await supabaseClient.from(tableName).update(fallback).eq('case_number', caseNumber).select('id');
+          res = await supabaseClient.from(tableName).update(fallback).ilike('case_number', caseNumber).select('id');
         }
         return res;
       };
 
       if (caseType === 'state' || caseType === 'criminal') {
-        const basePayload = {
+        const statePayload = {
           case_number: newCaseNumber,
           crime_year: parseInt(targetCase.caseYear || targetCase.crimeYear, 10) || 2026,
           police_station: targetCase.policeStation,
           crime_section: targetCase.crimeSection,
           crime_number: targetCase.crimeNumber,
           filing_date: targetCase.crimeFilingDate || targetCase.filingDate || null,
-          first_party: targetCase.firstParty || 'State of U.P.',
-          victim_name: targetCase.firstParty || targetCase.victimName || 'State of U.P.',
-          accused_name: targetCase.accusedName,
+          first_party: targetCase.firstParty || targetCase.plaintiff || 'State of U.P.',
+          accused_name: targetCase.accusedName || targetCase.defendant || '',
           court_name: targetCase.courtName,
           client_name: targetCase.clientName,
           client_number: targetCase.clientNumber,
           case_name: targetCase.caseName,
-          party_name: targetCase.partyName,
+          party_name: targetCase.partyName || targetCase.accusedName || targetCase.defendant || '',
           case_status: targetCase.caseStatus || 'Pending',
           remark: targetCase.remark || '',
           disposal_comment: targetCase.disposalComment || targetCase.disposal_comment || null,
@@ -2410,11 +2414,13 @@ async function updateCaseInSupabase(originalCaseNumber, newCaseNumberOrType, cas
           updated_at: new Date().toISOString()
         };
         if (targetCase.nextHearing && targetCase.nextHearing !== '—') {
-          basePayload.next_hearing = targetCase.nextHearing;
+          statePayload.next_hearing = targetCase.nextHearing;
         }
-        let { data, error } = await safeTableUpdate('statecases', basePayload, originalNo);
+        let { data, error } = await safeTableUpdate('statecases', statePayload, originalNo);
         if (error || !data || data.length === 0) {
-          await safeTableUpdate('criminalcases', basePayload, originalNo);
+          const criminalPayload = { ...statePayload, victim_name: statePayload.first_party };
+          delete criminalPayload.first_party;
+          await safeTableUpdate('criminalcases', criminalPayload, originalNo);
         }
       } else if (caseType === 'family') {
         const basePayload = {
@@ -3909,6 +3915,7 @@ async function loadTabContent(tabEl) {
     tabLoadPromises.delete(src);
   }
 }
+window.loadTabContent = loadTabContent;
 
 async function loadCaseModals() {
   const container = document.getElementById('caseModalsContainer');
@@ -4020,29 +4027,34 @@ function initAddTab() {
     caseTypeDropdown.addEventListener('change', toggleCaseFormByType);
   }
 
-  const addCourtBtn = document.getElementById('addCourtBtn');
-  if (addCourtBtn && !addCourtBtn.dataset.bound) {
-    addCourtBtn.dataset.bound = 'true';
-    addCourtBtn.addEventListener('click', () => {
-      showTab('courts');
-      setTimeout(() => {
-        const courtInput = document.getElementById('courtInput');
-        if (courtInput) courtInput.focus();
-      }, 120);
-    });
-  }
+  bindAddCaseCourtButtons();
+}
 
-  const addCriminalCourtBtn = document.getElementById('addCriminalCourtBtn');
-  if (addCriminalCourtBtn && !addCriminalCourtBtn.dataset.bound) {
-    addCriminalCourtBtn.dataset.bound = 'true';
-    addCriminalCourtBtn.addEventListener('click', () => {
-      showTab('courts');
-      setTimeout(() => {
-        const courtInput = document.getElementById('courtInput');
-        if (courtInput) courtInput.focus();
-      }, 120);
-    });
-  }
+function bindAddCaseCourtButtons() {
+  const addCaseCourtMappings = [
+    { btnId: 'addCourtBtn', targetSelectId: 'courtName', defaultCadre: 'General' },
+    { btnId: 'addCriminalCourtBtn', targetSelectId: 'criminalCourtName', defaultCadre: 'General' },
+    { btnId: 'addStateCourtBtn', targetSelectId: 'stateCourtName', defaultCadre: 'General' },
+    { btnId: 'addFamilyCourtBtn', targetSelectId: 'familyCourtName', defaultCadre: 'Family Court' },
+    { btnId: 'addRevenueCourtBtn', targetSelectId: 'revenueCourtName', defaultCadre: 'Revenue / Collectorate' },
+    { btnId: 'addMiscCivilCourtBtn', targetSelectId: 'miscCivilCourtName', defaultCadre: 'General' },
+    { btnId: 'addMiscCriminalCourtBtn', targetSelectId: 'miscCriminalCourtName', defaultCadre: 'General' },
+    { btnId: 'addComplaintCourtBtn', targetSelectId: 'complaintCourtName', defaultCadre: 'General' }
+  ];
+
+  addCaseCourtMappings.forEach(({ btnId, targetSelectId, defaultCadre }) => {
+    const btn = document.getElementById(btnId);
+    if (btn && !btn.dataset.addCourtModalBound) {
+      btn.dataset.addCourtModalBound = 'true';
+      btn.addEventListener('click', () => {
+        if (typeof window.openAddCourtModal === 'function') {
+          window.openAddCourtModal({ targetSelectId, defaultCadre });
+        } else {
+          showTab('courts');
+        }
+      });
+    }
+  });
 }
 if (typeof initAddTab !== 'undefined') window.initAddTab = initAddTab;
 
@@ -4412,6 +4424,7 @@ function updateDocumentTitle(tabId) {
     detail: 'Case Dossier Details',
     disposed: 'Disposed Cases',
     archived: 'Archived Cases',
+    incomplete: 'Incomplete Details',
     livecrud: 'Live CRUD',
     settings: 'Change Password',
     about: 'About & Documentation'
@@ -4690,6 +4703,14 @@ async function showTab(tabId, event, navType = 'navigate') {
       initUndatedTab();
     } else if (typeof renderUndatedCasesTab === 'function') {
       renderUndatedCasesTab();
+    }
+  }
+
+  if (tabId === 'incomplete') {
+    if (typeof initIncompleteTab === 'function') {
+      initIncompleteTab();
+    } else if (typeof renderIncompleteCasesTab === 'function') {
+      renderIncompleteCasesTab();
     }
   }
 
@@ -11594,6 +11615,9 @@ async function handleAddCaseSubmit(e) {
         return;
       }
 
+      newCase.additionalClients = (typeof window.getAddExtraClients === 'function')
+        ? window.getAddExtraClients()
+        : [];
       const recordCountBefore = allCaseRecords.length;
       const addResult = await addCaseToSupabase(newCase);
 
@@ -11603,7 +11627,13 @@ async function handleAddCaseSubmit(e) {
         allCaseRecords.some(c => (c.caseNo || '').toLowerCase() === (newCase.caseNo || '').toLowerCase());
 
       if (wasAdded) {
+        if (Array.isArray(newCase.additionalClients) && newCase.additionalClients.length > 0 && typeof updateCaseInSupabase === 'function') {
+          await updateCaseInSupabase(newCase.caseNo, newCase.caseNo, newCase.caseType || 'civil', newCase);
+        }
         this.reset();
+        if (typeof window.clearAddExtraClients === 'function') {
+          window.clearAddExtraClients();
+        }
         if (typeof clearCaseNumberValidationBadges === 'function') {
           clearCaseNumberValidationBadges();
         }
@@ -11982,29 +12012,7 @@ async function handleAddCaseSubmit(e) {
   // Court mini buttons with return-tab tracking
   let returnToCaseFormTab = null;
 
-  const addCourtBtn = document.getElementById('addCourtBtn');
-  if (addCourtBtn) {
-    addCourtBtn.addEventListener('click', () => {
-      returnToCaseFormTab = 'add';
-      showTab('courts');
-      setTimeout(() => {
-        const courtInput = document.getElementById('courtInput');
-        if (courtInput) courtInput.focus();
-      }, 120);
-    });
-  }
-
-  const addCriminalCourtBtn = document.getElementById('addCriminalCourtBtn');
-  if (addCriminalCourtBtn) {
-    addCriminalCourtBtn.addEventListener('click', () => {
-      returnToCaseFormTab = 'add';
-      showTab('courts');
-      setTimeout(() => {
-        const courtInput = document.getElementById('courtInput');
-        if (courtInput) courtInput.focus();
-      }, 120);
-    });
-  }
+  bindAddCaseCourtButtons();
 
   const updateAddCourtBtn = document.getElementById('updateAddCourtBtn');
   if (updateAddCourtBtn) {
@@ -12030,19 +12038,7 @@ async function handleAddCaseSubmit(e) {
     });
   }
 
-  ['addStateCourtBtn', 'addFamilyCourtBtn', 'addRevenueCourtBtn', 'addMiscCivilCourtBtn', 'addMiscCriminalCourtBtn', 'addComplaintCourtBtn'].forEach(btnId => {
-    const btn = document.getElementById(btnId);
-    if (btn) {
-      btn.addEventListener('click', () => {
-        returnToCaseFormTab = 'add';
-        showTab('courts');
-        setTimeout(() => {
-          const courtInput = document.getElementById('courtInput');
-          if (courtInput) courtInput.focus();
-        }, 120);
-      });
-    }
-  });
+  // Add-tab court buttons are handled by bindAddCaseCourtButtons() above.
 
   ['updateAddStateCourtBtn', 'updateAddFamilyCourtBtn', 'updateAddRevenueCourtBtn', 'updateAddMiscCivilCourtBtn', 'updateAddMiscCriminalCourtBtn', 'updateAddComplaintCourtBtn'].forEach(btnId => {
     const btn = document.getElementById(btnId);
@@ -12137,6 +12133,7 @@ async function handleAddCaseSubmit(e) {
         sort_order: sortOrder
       };
 
+      const pendingTargetSelectId = window.__pendingAddCourtTargetSelectId || null;
       await addCourtToSupabase(courtRecord);
       if (input) input.value = '';
       if (shortCodeInput) shortCodeInput.value = '';
@@ -12150,9 +12147,28 @@ async function handleAddCaseSubmit(e) {
       }
 
       const activeCaseType = document.getElementById('caseTypeDropdown')?.value;
-      const courtSelect = document.getElementById(activeCaseType === 'criminal' ? 'criminalCourtName' : 'courtName');
-      if (courtSelect) {
-        courtSelect.value = courtName;
+      const fallbackSelectId = activeCaseType === 'criminal' ? 'criminalCourtName' : 'courtName';
+      const targetSelect = document.getElementById(pendingTargetSelectId || fallbackSelectId);
+      if (targetSelect) {
+        if (
+          typeof window.getCourtDropdownOptions === 'function' &&
+          (targetSelect.id === 'hubAdd_court' || targetSelect.id === 'hubUpdate_court')
+        ) {
+          targetSelect.innerHTML = window.getCourtDropdownOptions(courtName);
+        }
+        const hasOption = Array.from(targetSelect.options).some(opt => opt.value === courtName);
+        if (!hasOption) {
+          const fallbackOpt = document.createElement('option');
+          fallbackOpt.value = courtName;
+          fallbackOpt.textContent = courtName;
+          targetSelect.appendChild(fallbackOpt);
+        }
+        targetSelect.value = courtName;
+        const customDropdown = targetSelect.closest('.custom-dropdown');
+        if (customDropdown && typeof customDropdown._syncFromSelect === 'function') {
+          customDropdown._syncFromSelect();
+        }
+        targetSelect.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
       if (returnToCaseFormTab) {
@@ -12160,12 +12176,16 @@ async function handleAddCaseSubmit(e) {
         returnToCaseFormTab = null;
         showTab(dest);
         if (typeof showToastNotification === 'function') {
-          showToastNotification(`✅ Court "${courtName}" added and selected in your form!`, 3000);
+          showToastNotification(`Court "${courtName}" added and selected in your form!`, 3000);
         } else {
-          alert(`✅ Court "${courtName}" added and selected in your form!`);
+          alert(`Court "${courtName}" added and selected in your form!`);
+        }
+      } else if (pendingTargetSelectId && targetSelect) {
+        if (typeof showToastNotification === 'function') {
+          showToastNotification(`Court "${courtName}" added and selected!`, 3000);
         }
       } else if (typeof showToastNotification === 'function') {
-        showToastNotification(`✅ Court "${courtName}" added successfully to the directory!`, 3000);
+        showToastNotification(`Court "${courtName}" added successfully to the directory!`, 3000);
       } else {
         alert(`✅ Court "${courtName}" added successfully to the directory!`);
       }
@@ -13558,6 +13578,9 @@ function openPwaGuideModal() {
   const modal = document.getElementById('pwaGuideModal');
   if (modal) {
     modal.classList.remove('hidden');
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      try { window.lucide.createIcons(); } catch (e) {}
+    }
   }
   if (typeof window.syncBodyModalLock === 'function') window.syncBodyModalLock();
 }

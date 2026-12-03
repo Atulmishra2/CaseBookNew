@@ -79,12 +79,13 @@ window.__casebook_tabs['upcoming'] = `<div class="upcoming-dashboard-wrapper" da
 
         <!-- VIEW 1: CAUSE LIST PATTERN DOCKET LIST (Collapsible 5-Col Grid + 3-Col Ledger) -->
         <div id="upcomingTableViewContainer" class="upcoming-view-section">
-            <!-- COLUMN HEADERS (Matching Daily Cause List Pattern) -->
+            <!-- COLUMN HEADERS (6-Track Grid: Date, Cause Title, Court, Case Number, Case Type, Chevron) -->
             <div class="upcoming-table-head causelist-table-head" id="upcomingTableHead" aria-hidden="true">
                 <span class="col-date">Date &amp; Horizon</span>
                 <span class="col-title">Cause Title (Parties)</span>
                 <span class="col-court">Court / Forum</span>
-                <span class="col-no">Case Number · Category</span>
+                <span class="col-no">Case Number</span>
+                <span class="col-cat">Case Type</span>
                 <span class="col-act sr-only">Expand</span>
             </div>
 
@@ -132,7 +133,6 @@ window.__casebook_tabs['upcoming'] = `<div class="upcoming-dashboard-wrapper" da
                 <i aria-hidden="true"></i>
                 <span id="upcomingFooterCount">SHOWING 0 OF 0 CASES</span>
             </span>
-            <span class="foot-sync">UPDATED LIVE <span class="sep">·</span> SYNC OK</span>
         </footer>
     </div>
 </div>

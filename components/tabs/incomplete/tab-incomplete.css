@@ -1,0 +1,1006 @@
+/* ==============================================================================
+   CASEBOOK DEDICATED INCOMPLETE DETAILS CASES TAB STYLES
+   Location: components/tabs/incomplete/tab-incomplete.css
+   Strict Scoping: :is(#incomplete, [data-incomplete-scope])
+   Design System: Conforms 100% to DESIGN.md, tokens.css, GEMINI.md & ui-rules.md
+   ============================================================================== */
+
+:is(#incomplete, [data-incomplete-scope]) {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  color: var(--fg-primary);
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+}
+
+:is(#incomplete, [data-incomplete-scope]) * {
+  box-sizing: border-box;
+}
+
+:is(#incomplete, [data-incomplete-scope]).incomplete-dashboard-wrapper,
+:is(#incomplete, [data-incomplete-scope]) .incomplete-dashboard-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 40px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .board.incomplete-board-shell {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+:is(#incomplete, [data-incomplete-scope]) .board-head.incomplete-master-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-crumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--fg-secondary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-crumb-link:hover {
+  color: var(--accent);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-crumb-current {
+  color: var(--fg-primary);
+  font-weight: var(--font-semibold);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-title-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-crest {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--feedback-warning-soft);
+  color: var(--feedback-warning);
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-h1 {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+  line-height: var(--leading-tight);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-sub {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--fg-secondary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-sub b {
+  color: var(--fg-primary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-sub-mobile {
+  display: none;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-sync-btn:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+/* ── Toolbar (Search + Segmented Filter Group Together) ── */
+:is(#incomplete, [data-incomplete-scope]) .incomplete-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-search-wrap svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 6px 12px 6px 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg, 12px);
+  padding: 3px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-secondary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-seg-btn:hover:not(.active) {
+  color: var(--fg-primary);
+  background-color: var(--bg-surface-hover);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .incomplete-seg-btn.active {
+  background-color: var(--seg-active-bg);
+  border-color: var(--seg-active-border);
+  color: var(--accent);
+  font-weight: var(--font-bold);
+  box-shadow: var(--seg-active-shadow);
+}
+
+/* ── Desktop Rich Table ── */
+:is(#incomplete, [data-incomplete-scope]) .incomplete-table-card {
+  width: 100%;
+  background-color: var(--bg-surface);
+  overflow-x: auto;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-desktop-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-desktop-table th {
+  padding: 11px 16px;
+  font-size: var(--text-2xs);
+  font-weight: var(--font-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-secondary);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  user-select: none;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-sort-btn:hover {
+  color: var(--fg-primary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-desktop-table td {
+  padding: 13px 16px;
+  font-size: var(--text-sm);
+  color: var(--fg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-desktop-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-desktop-table tbody tr:hover {
+  background-color: var(--bg-surface-hover);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-desktop-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-case-title {
+  font-weight: var(--font-semibold);
+  color: var(--fg-primary);
+  line-height: 1.3;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-case-sub {
+  margin-top: 3px;
+  font-size: var(--text-xs);
+  color: var(--fg-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-type-tag {
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-missing-inline {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--feedback-warning);
+  line-height: 1.35;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-progress-row {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-progress-track {
+  flex: 0 0 88px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--feedback-warning);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-progress-fill.is-good {
+  background-color: var(--accent);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-progress-label {
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--btn-glow-border);
+  background-color: var(--action-bg);
+  color: var(--action-fg);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-complete-btn:hover {
+  background-color: var(--action-bg-hover);
+  box-shadow: var(--btn-glow-shadow);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-complete-btn svg {
+  color: inherit !important;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── Mobile Minimalistic Table (Hidden on Desktop) ── */
+:is(#incomplete, [data-incomplete-scope]) .inc-mobile-table-wrap {
+  display: none;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--fg-secondary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: var(--radius-lg, 12px);
+  background-color: var(--feedback-success-soft);
+  color: var(--feedback-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-empty h3 {
+  margin: 0 0 4px;
+  font-size: var(--text-base);
+  color: var(--fg-primary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-empty p {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+/* ── Instant Update Modal ── */
+:is(#incomplete, [data-incomplete-scope]).inc-modal-backdrop,
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1200;
+  backdrop-filter: blur(2px);
+}
+
+:is(#incomplete, [data-incomplete-scope]).inc-modal-backdrop.is-open,
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-backdrop.is-open {
+  display: flex;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal {
+  width: 100%;
+  max-width: 580px;
+  max-height: 90dvh;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: incModalSlideUp 0.18s ease-out;
+}
+
+@keyframes incModalSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-sheet-handle {
+  display: none;
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  margin: 8px auto 0;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--fg-primary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-sub {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--fg-secondary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-close {
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-close:hover {
+  background-color: var(--bg-surface-hover);
+  color: var(--fg-primary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) #incModalForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--feedback-warning-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-progress.is-complete {
+  background-color: var(--feedback-success-soft);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  color: var(--feedback-warning);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-progress.is-complete .inc-modal-progress-top {
+  color: var(--feedback-success);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-progress-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-bar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--feedback-warning);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-progress.is-complete .inc-modal-bar-fill {
+  background-color: var(--feedback-success);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-section-label {
+  font-size: var(--text-2xs);
+  font-weight: var(--font-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-muted);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-toggle-missing-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-field.full-span {
+  grid-column: 1 / -1;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--fg-secondary);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-field.is-missing .inc-label {
+  color: var(--feedback-warning);
+  font-weight: var(--font-bold);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-missing-flag {
+  font-size: 10.5px;
+  font-weight: var(--font-bold);
+  color: var(--feedback-warning);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-field.is-missing .inc-input {
+  border-color: var(--feedback-warning);
+  background-color: var(--bg-subtle);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Additional Clients Repeater inside Modal */
+:is(#incomplete, [data-incomplete-scope]) .inc-extra-clients-box {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-extra-clients-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-add-client-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--seg-active-border);
+  background-color: var(--seg-active-bg);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-add-client-btn svg {
+  color: inherit !important;
+  stroke: currentColor;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-extra-clients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-extra-client-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  gap: 8px;
+  align-items: center;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-remove-client-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--feedback-danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-remove-client-btn:hover {
+  background-color: var(--feedback-danger-soft);
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-modal-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-btn-cancel {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-btn-next {
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--seg-active-border);
+  background-color: var(--seg-active-bg);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-btn-save {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--btn-glow-border);
+  background-color: var(--action-bg);
+  color: var(--action-fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  box-shadow: var(--btn-glow-shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+:is(#incomplete, [data-incomplete-scope]) .inc-btn-save svg,
+:is(#incomplete, [data-incomplete-scope]) .inc-btn-next svg {
+  color: inherit !important;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* ==============================================================================
+   MOBILE-ONLY OVERRIDES (<= 768px) — ZERO DESKTOP REGRESSION
+   ============================================================================== */
+@media (max-width: 768px) {
+  :is(#incomplete, [data-incomplete-scope]).incomplete-dashboard-wrapper,
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-dashboard-wrapper {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .board-head.incomplete-master-head {
+    padding: 12px 14px;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-breadcrumb {
+    display: none;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-crest {
+    width: 36px;
+    height: 36px;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-h1 {
+    font-size: var(--text-lg);
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-sub-desktop {
+    display: none;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-sub-mobile {
+    display: inline;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-sync-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-toolbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-search-input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  /* Hide segmented filter on mobile to keep UI ultra-minimalistic */
+  :is(#incomplete, [data-incomplete-scope]) .incomplete-seg-group {
+    display: none;
+  }
+
+  /* Switch Desktop Table -> Mobile Minimalistic 3-Column Table */
+  :is(#incomplete, [data-incomplete-scope]) .inc-desktop-table-wrap {
+    display: none;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table-wrap {
+    display: block;
+    width: 100%;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table th {
+    padding: 9px 10px;
+    font-size: var(--text-2xs);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-secondary);
+    background-color: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table th.col-missing {
+    width: 104px;
+    text-align: right;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table th.col-chevron {
+    width: 30px;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table tbody tr {
+    cursor: pointer;
+    min-height: 54px;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table tbody tr.is-urgent-missing {
+    box-shadow: inset 3px 0 0 var(--feedback-warning);
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table tbody tr:active {
+    background-color: var(--bg-surface-hover);
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-mobile-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .m-case-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--fg-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .m-case-meta {
+    margin-top: 2px;
+    font-size: var(--text-xs);
+    color: var(--fg-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .m-missing-cell {
+    text-align: right;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .m-missing-hint {
+    font-size: var(--text-2xs);
+    font-weight: var(--font-bold);
+    color: var(--feedback-warning);
+    display: block;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .m-missing-sub {
+    font-size: 11px;
+    color: var(--fg-muted);
+    display: block;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .m-chevron-cell {
+    text-align: center;
+    color: var(--fg-muted);
+    padding-left: 2px !important;
+    padding-right: 8px !important;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .m-table-foot {
+    padding: 9px 12px;
+    background-color: var(--bg-subtle);
+    border-top: 1px solid var(--border-subtle);
+    font-size: 11px;
+    color: var(--fg-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Bottom Sheet Modal on Mobile */
+  :is(#incomplete, [data-incomplete-scope]).inc-modal-backdrop,
+  :is(#incomplete, [data-incomplete-scope]) .inc-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-modal {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-sheet-handle {
+    display: block;
+  }
+
+  :is(#incomplete, [data-incomplete-scope]) .inc-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

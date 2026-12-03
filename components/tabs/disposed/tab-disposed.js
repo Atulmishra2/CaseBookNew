@@ -167,7 +167,6 @@ window.__casebook_tabs['disposed'] = `<div class="disposed-dashboard-wrapper" da
                 <i aria-hidden="true"></i>
                 <span id="disposedFooterCount">SHOWING 0 OF 0 CASES</span>
             </span>
-            <span class="foot-sync" id="disposedFootSync">UPDATED LIVE <span class="sep">·</span> SYNC OK</span>
         </footer>
     </div>
 </div>
@@ -191,14 +190,10 @@ if (typeof window !== 'undefined') {
  */
 async function refreshDisposedFromSupabase(showFeedback = true) {
   const syncBtn = document.getElementById('disposedRefreshBtn');
-  const footSync = document.getElementById('disposedFootSync');
   if (syncBtn) {
     syncBtn.classList.add('loading');
     const icon = syncBtn.querySelector('.lucide-refresh-cw');
     if (icon) icon.classList.add('disposed-spin');
-  }
-  if (footSync) {
-    footSync.innerHTML = '<span class="disposed-spin-icon">⟳</span> SYNCING WITH SUPABASE...';
   }
 
   try {
@@ -214,9 +209,6 @@ async function refreshDisposedFromSupabase(showFeedback = true) {
       syncBtn.classList.remove('loading');
       const icon = syncBtn.querySelector('.lucide-refresh-cw');
       if (icon) icon.classList.remove('disposed-spin');
-    }
-    if (footSync) {
-      footSync.textContent = 'UPDATED LIVE · SYNC OK';
     }
     renderDisposedCasesTable();
   }

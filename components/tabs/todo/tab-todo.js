@@ -42,16 +42,6 @@ window.__casebook_tabs["todo"] = `
                 </div>
 
         <div class="todo-form-panel">
-            <div class="todo-panel-header">
-                <div class="todo-panel-header-gradient">
-                    <div class="todo-panel-header-icon"><iconify-icon icon="lucide:scale"></iconify-icon></div>
-                    <div>
-                        <h4>New Task</h4>
-                        <p class="todo-panel-subtitle">Link a task to a case hearing or general to-do</p>
-                    </div>
-                </div>
-            </div>
-
             <form id="addTodoForm" onsubmit="return handleAddTodoSubmit(event);">
                 <!-- Searchable / Typeable Case Dropdown Group -->
                 <div class="form-group todo-searchable-group">
@@ -453,9 +443,62 @@ var currentTodoFilter = typeof currentTodoFilter !== "undefined" ? currentTodoFi
 var todoSearchQuery = typeof todoSearchQuery !== "undefined" ? todoSearchQuery : "";
 let todoTaskModalPreviousFocus = null;
 let todoTaskModalScrollLock = null;
+const todoModalFocusStack = new WeakMap();
 
-function mountTodoTaskModal() {
-  const modalInstances = Array.from(document.querySelectorAll("#todoTaskCreateModal"));
+function isTodoModalOpen(modal) {
+  return Boolean(modal && !modal.classList.contains("hidden") && modal.style.display !== "none");
+}
+
+function hasAnyOpenTodoModal() {
+  return ["todoTaskCreateModal", "todoReminderModal", "taskDetailsModal"].some((id) =>
+    isTodoModalOpen(document.getElementById(id))
+  );
+}
+
+function openTodoScopedModal(modal, focusTarget) {
+  if (!modal) return;
+  if (document.activeElement && !modal.contains(document.activeElement)) {
+    todoModalFocusStack.set(modal, document.activeElement);
+    if (modal.id === "todoTaskCreateModal") todoTaskModalPreviousFocus = document.activeElement;
+  }
+  if (!todoTaskModalScrollLock) {
+    const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    todoTaskModalScrollLock = {
+      bodyOverflow: document.body.style.overflow,
+      bodyPaddingRight: document.body.style.paddingRight,
+    };
+    document.body.classList.add("todo-task-modal-open");
+    document.body.style.paddingRight = scrollbarWidth > 0 ? `${scrollbarWidth}px` : "";
+  }
+  modal.classList.remove("hidden");
+  modal.style.display = "flex";
+  if (focusTarget) {
+    requestAnimationFrame(() => focusTarget.focus?.());
+  }
+}
+
+function closeTodoScopedModal(modal) {
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.style.display = "none";
+  if (!hasAnyOpenTodoModal()) {
+    document.body.classList.remove("todo-task-modal-open");
+    if (todoTaskModalScrollLock) {
+      document.body.style.overflow = todoTaskModalScrollLock.bodyOverflow;
+      document.body.style.paddingRight = todoTaskModalScrollLock.bodyPaddingRight;
+      todoTaskModalScrollLock = null;
+    }
+  }
+  const prevFocus = todoModalFocusStack.get(modal) || (modal.id === "todoTaskCreateModal" ? todoTaskModalPreviousFocus : null);
+  todoModalFocusStack.delete(modal);
+  if (modal.id === "todoTaskCreateModal") todoTaskModalPreviousFocus = null;
+  if (prevFocus && typeof prevFocus.focus === "function" && document.contains(prevFocus)) {
+    prevFocus.focus();
+  }
+}
+
+function mountTodoModal(modalId) {
+  const modalInstances = Array.from(document.querySelectorAll(`#${modalId}`));
   const modal = modalInstances[modalInstances.length - 1] || null;
   const container = document.getElementById("caseModalsContainer");
   modalInstances
@@ -467,53 +510,42 @@ function mountTodoTaskModal() {
   return modal;
 }
 
+function mountTodoTaskModal() {
+  return mountTodoModal("todoTaskCreateModal");
+}
+
 function openTodoTaskModal() {
   const modal = mountTodoTaskModal();
   if (modal) {
     if (typeof window.populateTodoCaseDropdown === "function") window.populateTodoCaseDropdown(document.getElementById("todoCaseSelect")?.value || "");
-    todoTaskModalPreviousFocus = document.activeElement;
-    const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
-    todoTaskModalScrollLock = {
-      bodyOverflow: document.body.style.overflow,
-      bodyPaddingRight: document.body.style.paddingRight,
-    };
-    modal.classList.remove("hidden");
-    modal.style.display = "flex";
-    document.body.classList.add("todo-task-modal-open");
-    document.body.style.paddingRight = scrollbarWidth > 0 ? `${scrollbarWidth}px` : "";
-    requestAnimationFrame(() => {
-      document.getElementById("todoTaskCreateModalCloseBtn")?.focus();
-    });
+    openTodoScopedModal(modal, document.getElementById("todoTaskCreateModalCloseBtn"));
   }
 }
 if (typeof openTodoTaskModal !== "undefined")
   window.openTodoTaskModal = openTodoTaskModal;
 
 function closeTodoTaskModal() {
-  const modal = document.getElementById("todoTaskCreateModal");
-  if (modal) {
-    modal.classList.add("hidden");
-    modal.style.display = "none";
-    document.body.classList.remove("todo-task-modal-open");
-    if (todoTaskModalScrollLock) {
-      document.body.style.overflow = todoTaskModalScrollLock.bodyOverflow;
-      document.body.style.paddingRight = todoTaskModalScrollLock.bodyPaddingRight;
-      todoTaskModalScrollLock = null;
-    }
-    if (todoTaskModalPreviousFocus && typeof todoTaskModalPreviousFocus.focus === "function" && document.contains(todoTaskModalPreviousFocus)) {
-      todoTaskModalPreviousFocus.focus();
-    }
-    todoTaskModalPreviousFocus = null;
-  }
+  closeTodoScopedModal(document.getElementById("todoTaskCreateModal"));
 }
 if (typeof closeTodoTaskModal !== "undefined")
   window.closeTodoTaskModal = closeTodoTaskModal;
 
 if (!window.__todoTaskModalEscapeBound) {
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      const modal = document.getElementById("todoTaskCreateModal");
-      if (modal && !modal.classList.contains("hidden")) closeTodoTaskModal();
+    if (event.key !== "Escape") return;
+    const reminderModal = document.getElementById("todoReminderModal");
+    if (isTodoModalOpen(reminderModal)) {
+      closeTodoReminderModal();
+      return;
+    }
+    const detailsModal = document.getElementById("taskDetailsModal");
+    if (isTodoModalOpen(detailsModal)) {
+      closeTaskDetailsModal();
+      return;
+    }
+    const createModal = document.getElementById("todoTaskCreateModal");
+    if (isTodoModalOpen(createModal)) {
+      closeTodoTaskModal();
     }
   });
   window.__todoTaskModalEscapeBound = true;
@@ -1376,7 +1408,14 @@ async function handleAddTodoSubmit(e) {
     const reminderFieldsEl = document.getElementById("todoReminderFields");
     if (reminderFieldsEl) reminderFieldsEl.classList.add("hidden");
     if (reminderInput) reminderInput.value = "";
+    if (select) select.value = "";
+    if (typeof window.populateTodoCaseDropdown === "function") {
+      window.populateTodoCaseDropdown("");
+    }
+    const infoBanner = document.getElementById("todoCaseInfoBanner");
+    if (infoBanner) infoBanner.classList.add("hidden");
 
+    closeTodoTaskModal();
     showToastNotification(`📝 Task scheduled${isGeneralTask ? "" : ` for ${caseNo}`}!`);
 
     // Live Supabase Sync (if configured)
@@ -1871,7 +1910,7 @@ function openTaskDetailsModal(taskId) {
   const task = caseTasks.find((t) => t.id === taskId);
   if (!task) return;
 
-  const modal = document.getElementById("taskDetailsModal");
+  const modal = mountTodoModal("taskDetailsModal");
   const content = document.getElementById("taskDetailsModalContent");
   const footer = document.getElementById("taskDetailsModalFooter");
   const taskIdInput = document.getElementById("taskDetailsModalTaskId");
@@ -2054,35 +2093,34 @@ function openTaskDetailsModal(taskId) {
   `;
 
   footer.innerHTML = `
-    <button type="button" class="btn btn-primary ${isDone ? 'btn-mark-pending' : ''}" onclick="toggleTaskStatus('${task.id}');" title="${isDone ? 'Mark as Pending' : 'Mark as Completed'}">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" class="primary-btn ${isDone ? 'btn-mark-pending' : ''}" onclick="toggleTaskStatus('${task.id}');" title="${isDone ? 'Mark as Pending' : 'Mark as Completed'}">
+      <svg class="lucide lucide-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         ${isDone ? '<polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>' : '<polyline points="20 6 9 17 4 12"></polyline>'}
       </svg>
       <span>${isDone ? 'Mark Task as Pending' : 'Mark Task as Completed'}</span>
     </button>
     
     <div class="action-grid">
-      <button type="button" class="btn btn-outline" onclick="openTaskReminderModal('${task.id}')" title="${task.reminderDateTime ? 'Edit Reminder Alert' : 'Set Reminder Alert'}">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      <button type="button" class="secondary-btn" onclick="openTaskReminderModal('${task.id}')" title="${task.reminderDateTime ? 'Edit Reminder Alert' : 'Set Reminder Alert'}">
+        <svg class="lucide lucide-bell" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
         <span>${task.reminderDateTime ? 'Edit Alert' : 'Alert'}</span>
       </button>
-      <button type="button" class="btn btn-outline" onclick="rescheduleCaseTask('${task.id}');" title="Reschedule Target Deadline">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <button type="button" class="secondary-btn" onclick="rescheduleCaseTask('${task.id}');" title="Reschedule Target Deadline">
+        <svg class="lucide lucide-calendar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         <span>Reschedule</span>
       </button>
-      <button type="button" class="btn btn-danger" onclick="deleteCaseTask('${task.id}'); closeTaskDetailsModal();" title="Delete Task">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+      <button type="button" class="secondary-btn todo-modal-delete-btn" onclick="deleteCaseTask('${task.id}'); closeTaskDetailsModal();" title="Delete Task">
+        <svg class="lucide lucide-trash-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
         <span>Delete</span>
       </button>
     </div>
   `;
 
-  modal.classList.remove("hidden");
+  openTodoScopedModal(modal, modal.querySelector(".modal-close-btn"));
 }
 
 function closeTaskDetailsModal() {
-  const modal = document.getElementById("taskDetailsModal");
-  if (modal) modal.classList.add("hidden");
+  closeTodoScopedModal(document.getElementById("taskDetailsModal"));
 }
 
 if (typeof openTaskDetailsModal !== "undefined") window.openTaskDetailsModal = openTaskDetailsModal;
@@ -2346,7 +2384,7 @@ function openTaskReminderModal(taskId) {
   const task = caseTasks.find((t) => t.id === taskId);
   if (!task) return;
 
-  const modal = document.getElementById("todoReminderModal");
+  const modal = mountTodoModal("todoReminderModal");
   const idInput = document.getElementById("todoReminderModalTaskId");
   const dtInput = document.getElementById("todoReminderModalInput");
   const subtitle = document.getElementById("todoReminderModalTaskSubtitle");
@@ -2397,18 +2435,13 @@ function openTaskReminderModal(taskId) {
     if (removeBtn) removeBtn.style.display = "none";
   }
 
-  modal.classList.remove("hidden");
-  modal.style.display = "flex";
+  openTodoScopedModal(modal, modal.querySelector(".modal-close-btn"));
 }
 if (typeof openTaskReminderModal !== "undefined")
   window.openTaskReminderModal = openTaskReminderModal;
 
 function closeTodoReminderModal() {
-  const modal = document.getElementById("todoReminderModal");
-  if (modal) {
-    modal.classList.add("hidden");
-    modal.style.display = "none";
-  }
+  closeTodoScopedModal(document.getElementById("todoReminderModal"));
 }
 if (typeof closeTodoReminderModal !== "undefined")
   window.closeTodoReminderModal = closeTodoReminderModal;
@@ -2475,6 +2508,9 @@ function saveTaskReminderFromModal() {
   saveCaseTasksLocally();
   renderCaseTasks(currentTodoFilter);
   closeTodoReminderModal();
+  if (isTodoModalOpen(document.getElementById("taskDetailsModal"))) {
+    openTaskDetailsModal(task.id);
+  }
 
   const remD = new Date(val);
   const remFmt = !isNaN(remD.getTime())
@@ -2509,6 +2545,9 @@ function removeTaskReminderFromModal() {
   saveCaseTasksLocally();
   renderCaseTasks(currentTodoFilter);
   closeTodoReminderModal();
+  if (isTodoModalOpen(document.getElementById("taskDetailsModal"))) {
+    openTaskDetailsModal(task.id);
+  }
   showToastNotification("⏰ Reminder removed");
 }
 if (typeof removeTaskReminderFromModal !== "undefined")

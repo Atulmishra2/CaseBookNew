@@ -9,14 +9,6 @@ window.__casebook_tabs['archived'] = `<div class="archived-dashboard-wrapper" da
     <div class="board archived-board-shell" id="archivedBoardShell">
         <header class="board-head archived-master-head">
             <div class="head-left">
-                <nav class="breadcrumb-bar archived-breadcrumb" aria-label="Breadcrumb">
-                    <button type="button" class="crumb-link archived-crumb-link" onclick="showTab('all', event)" title="Return to Cases Register">
-                        <svg class="lucide lucide-briefcase" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                        <span>Cases Register</span>
-                    </button>
-                    <svg class="lucide lucide-chevron-right crumb-sep archived-crumb-sep" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                    <span class="crumb-current archived-crumb-current">Archived Cases</span>
-                </nav>
                 <h1 class="h1">
                     <span class="crest archived-crest" aria-hidden="true">
                         <svg class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -27,34 +19,41 @@ window.__casebook_tabs['archived'] = `<div class="archived-dashboard-wrapper" da
                     </span>
                     <span class="h1-text" id="archivedMainTitle">Archived Cases</span>
                 </h1>
-                <div class="sub" id="archivedHeaderSubline">
-                    <b id="archivedTotalBadge">0 Cases</b><span id="archivedSrCount" class="sr-only">0</span> · <span class="archived-stat-pill">Inactive Matters: Client Stopped Coming or Advocate Changed</span>
-                </div>
             </div>
             <div class="head-actions" id="archivedHeadActions">
-                <button
-                    type="button"
-                    class="archived-refresh-btn"
-                    id="archivedRefreshBtn"
-                    onclick="refreshArchivedFromSupabase(true)"
-                    title="Sync Archived Cases from Supabase"
-                    aria-label="Sync Archived Cases from Supabase"
-                >
-                    <svg class="lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
-                        <path d="M21 3v5h-5"/>
-                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
-                        <path d="M3 21v-5h5"/>
-                    </svg>
-                </button>
-
-                <div class="archived-view-toggle view-toggle" id="archivedViewToggle" role="group" aria-label="Switch display mode">
-                    <button type="button" class="view-btn active" id="archivedViewToggleTable" onclick="setArchivedViewMode('table', true)" title="Switch to Docket Table View" aria-label="Switch to Docket Table View">
-                        <svg class="lucide lucide-table-2" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg> <span>Docket Table</span>
+                <div class="archived-head-menu-wrap" id="archivedHeadMenuWrap">
+                    <button
+                        type="button"
+                        class="archived-head-menu-btn"
+                        id="archivedHeadMenuBtn"
+                        onclick="toggleArchivedHeadMenu(event)"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                        aria-controls="archivedHeadMenu"
+                        title="More actions"
+                        aria-label="More actions"
+                    >
+                        <svg class="lucide lucide-more-vertical" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
                     </button>
-                    <button type="button" class="view-btn" id="archivedViewToggleCards" onclick="setArchivedViewMode('cards', true)" title="Switch to Cards View" aria-label="Switch to Cards View">
-                        <svg class="lucide lucide-layout-grid" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> <span>Cards</span>
-                    </button>
+                    <div class="archived-head-menu" id="archivedHeadMenu" role="menu" aria-labelledby="archivedHeadMenuBtn">
+                        <button type="button" class="archived-head-menu-item" role="menuitem" onclick="closeArchivedHeadMenu(); showTab('all', event)">
+                            <svg class="lucide lucide-briefcase" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            <span>Cases Register</span>
+                        </button>
+                        <button type="button" class="archived-head-menu-item" id="archivedMenuSyncBtn" role="menuitem" onclick="closeArchivedHeadMenu(); refreshArchivedFromSupabase(true)">
+                            <svg class="lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                            <span>Sync Supabase</span>
+                        </button>
+                        <div class="archived-head-menu-divider" role="separator"></div>
+                        <button type="button" class="archived-head-menu-item active" id="archivedMenuViewTable" role="menuitemradio" aria-checked="true" onclick="setArchivedViewMode('table', true); closeArchivedHeadMenu()">
+                            <svg class="lucide lucide-table-2" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+                            <span>Docket Table View</span>
+                        </button>
+                        <button type="button" class="archived-head-menu-item" id="archivedMenuViewCards" role="menuitemradio" aria-checked="false" onclick="setArchivedViewMode('cards', true); closeArchivedHeadMenu()">
+                            <svg class="lucide lucide-layout-grid" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                            <span>Cards View</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </header>
@@ -159,7 +158,6 @@ window.__casebook_tabs['archived'] = `<div class="archived-dashboard-wrapper" da
                 <i aria-hidden="true"></i>
                 <span id="archivedFooterCount">SHOWING 0 OF 0 CASES</span>
             </span>
-            <span class="foot-sync" id="archivedFootSync">UPDATED LIVE <span class="sep">·</span> SYNC OK</span>
         </footer>
     </div>
 </div>
@@ -201,15 +199,11 @@ function _getArchivedReason(c) {
 }
 
 async function refreshArchivedFromSupabase() {
-  const syncBtn = document.getElementById('archivedRefreshBtn');
-  const footSync = document.getElementById('archivedFootSync');
+  const syncBtn = document.getElementById('archivedMenuSyncBtn');
   if (syncBtn) {
     syncBtn.classList.add('loading');
     const icon = syncBtn.querySelector('.lucide-refresh-cw');
     if (icon) icon.classList.add('archived-spin');
-  }
-  if (footSync) {
-    footSync.innerHTML = '<span class="archived-spin-icon">⟳</span> SYNCING WITH SUPABASE...';
   }
 
   try {
@@ -226,9 +220,6 @@ async function refreshArchivedFromSupabase() {
       const icon = syncBtn.querySelector('.lucide-refresh-cw');
       if (icon) icon.classList.remove('archived-spin');
     }
-    if (footSync) {
-      footSync.textContent = 'UPDATED LIVE · SYNC OK';
-    }
     renderArchivedCasesTable();
   }
 }
@@ -244,20 +235,36 @@ function setArchivedViewMode(mode, save = true) {
 
   const tableContainer = document.getElementById('archivedTableViewContainer');
   const cardsContainer = document.getElementById('archivedCardsViewContainer');
-  const toggleTableBtn = document.getElementById('archivedViewToggleTable');
-  const toggleCardsBtn = document.getElementById('archivedViewToggleCards');
+  const menuTableBtn = document.getElementById('archivedMenuViewTable');
+  const menuCardsBtn = document.getElementById('archivedMenuViewCards');
 
-  if (mode === 'cards') {
-    if (tableContainer) tableContainer.classList.add('hidden');
-    if (cardsContainer) cardsContainer.classList.remove('hidden');
-    if (toggleTableBtn) toggleTableBtn.classList.remove('active');
-    if (toggleCardsBtn) toggleCardsBtn.classList.add('active');
-  } else {
-    if (tableContainer) tableContainer.classList.remove('hidden');
-    if (cardsContainer) cardsContainer.classList.add('hidden');
-    if (toggleTableBtn) toggleTableBtn.classList.add('active');
-    if (toggleCardsBtn) toggleCardsBtn.classList.remove('active');
+  const isCards = mode === 'cards';
+  if (tableContainer) tableContainer.classList.toggle('hidden', isCards);
+  if (cardsContainer) cardsContainer.classList.toggle('hidden', !isCards);
+  if (menuTableBtn) {
+    menuTableBtn.classList.toggle('active', !isCards);
+    menuTableBtn.setAttribute('aria-checked', !isCards ? 'true' : 'false');
   }
+  if (menuCardsBtn) {
+    menuCardsBtn.classList.toggle('active', isCards);
+    menuCardsBtn.setAttribute('aria-checked', isCards ? 'true' : 'false');
+  }
+}
+
+function toggleArchivedHeadMenu(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('archivedHeadMenu');
+  const btn = document.getElementById('archivedHeadMenuBtn');
+  if (!menu || !btn) return;
+  const isOpen = menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function closeArchivedHeadMenu() {
+  const menu = document.getElementById('archivedHeadMenu');
+  const btn = document.getElementById('archivedHeadMenuBtn');
+  if (menu) menu.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
 }
 
 function handleArchivedSearchInput(val) {
@@ -319,6 +326,59 @@ function setArchivedCategoryFilter(category) {
   if (activeBtn) activeBtn.classList.add('active');
 
   renderArchivedCasesTable();
+}
+
+function _closeArchivedCourtDropdown() {
+  const menu = document.getElementById('archivedCourtDropdownMenu');
+  const trigger = document.getElementById('archivedCourtDropdownTrigger');
+  if (menu) menu.classList.add('invisible', 'opacity-0', 'scale-95');
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
+}
+
+function _bindArchivedDropdownDismissHandlers() {
+  if (typeof document === 'undefined' || window.__archivedDropdownDismissBound) return;
+  window.__archivedDropdownDismissBound = true;
+
+  document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('archivedCourtDropdown');
+    const menu = document.getElementById('archivedCourtDropdownMenu');
+    if (dropdown && menu && !menu.classList.contains('invisible') && !dropdown.contains(e.target)) {
+      _closeArchivedCourtDropdown();
+    }
+
+    const headMenuWrap = document.getElementById('archivedHeadMenuWrap');
+    if (headMenuWrap && !headMenuWrap.contains(e.target)) {
+      closeArchivedHeadMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const menu = document.getElementById('archivedCourtDropdownMenu');
+      if (menu && !menu.classList.contains('invisible')) {
+        _closeArchivedCourtDropdown();
+      }
+      closeArchivedHeadMenu();
+    }
+  });
+}
+
+function _escapeOnclickArg(val, escFn) {
+  const safe = String(val || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  return escFn ? escFn(safe) : safe;
+}
+
+function _formatWhatsAppUrl(rawPhone) {
+  let digits = String(rawPhone || '').replace(/[^0-9]/g, '');
+  if (!digits) return '';
+  if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  if (digits.length === 10) {
+    digits = '91' + digits;
+  }
+  if (digits.length < 10) return '';
+  return `https://wa.me/${digits}`;
 }
 
 function toggleArchivedCourtDropdown() {
@@ -405,8 +465,8 @@ function populateArchivedCourtDropdown(courtNames) {
   }
 }
 
-async function handleRestoreArchivedCase(caseNumber) {
-  if (!caseNumber) return;
+async function handleRestoreArchivedCase(caseNumber, caseId) {
+  if (!caseNumber && !caseId) return;
   const confirmed = typeof window !== 'undefined' && typeof window.confirm === 'function'
     ? window.confirm(`Restore case "${caseNumber}" back to Active (Pending) cases?`)
     : true;
@@ -414,9 +474,9 @@ async function handleRestoreArchivedCase(caseNumber) {
 
   try {
     if (typeof restoreArchivedCaseInSupabase === 'function') {
-      await restoreArchivedCaseInSupabase(caseNumber);
+      await restoreArchivedCaseInSupabase(caseNumber, caseId);
     } else if (typeof window !== 'undefined' && typeof window.restoreArchivedCaseInSupabase === 'function') {
-      await window.restoreArchivedCaseInSupabase(caseNumber);
+      await window.restoreArchivedCaseInSupabase(caseNumber, caseId);
     }
     if (typeof showToast === 'function') {
       showToast(`Case ${caseNumber} restored to Pending.`, 'success');
@@ -559,26 +619,30 @@ function renderArchivedCasesTable(records) {
           : '<span>—</span>';
 
         const clientNum = String(c.clientNumber || c.criminalClientNumber || c.client_number || c.phone || '').trim();
+        const waUrl = _formatWhatsAppUrl(clientNum);
+        const safeCaseNoArg = _escapeOnclickArg(caseNumber, esc);
+        const safeCaseTypeArg = _escapeOnclickArg(c.caseType || c.case_type || '', esc);
+        const safeCaseIdArg = _escapeOnclickArg(c.id || '', esc);
 
         return `
-          <tr class="archived-row-clickable" onclick="openCaseDetailsFullModal('${esc(caseNumber)}', null, '${esc(c.caseType || c.case_type || '')}', '${esc(c.id || '')}')" title="Click to view Case Dossier">
+          <tr class="archived-row-clickable" onclick="openCaseDetailsFullModal('${safeCaseNoArg}', null, '${safeCaseTypeArg}', '${safeCaseIdArg}')" title="Click to view Case Dossier">
             <td class="case-number-cell">${caseNumberDisplay}</td>
             <td class="case-name-cell"><span class="case-title-main">${esc(caseName)}</span></td>
             <td class="case-court-cell"><span class="court-badge">${esc(courtName)}</span></td>
             <td class="case-reason-cell">${reasonHtml}</td>
-            <td class="case-note-cell">${archiveNoteHtml}</td>
+            <td class="case-note-cell${archiveNote ? '' : ' is-empty'}">${archiveNoteHtml}</td>
             <td class="case-action-cell" onclick="event.stopPropagation()">
               <div class="archived-action-wrap">
-                <button type="button" class="act act-dossier" onclick="openCaseDetailsFullModal('${esc(caseNumber)}', null, '${esc(c.caseType || c.case_type || '')}', '${esc(c.id || '')}')" title="Open Case Dossier">
+                <button type="button" class="act act-dossier" onclick="openCaseDetailsFullModal('${safeCaseNoArg}', null, '${safeCaseTypeArg}', '${safeCaseIdArg}')" title="Open Case Dossier">
                   <svg class="lucide lucide-folder-open" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
                   <span>Dossier</span>
                 </button>
-                <button type="button" class="act act-restore" onclick="handleRestoreArchivedCase('${esc(caseNumber).replace(/'/g, "\\'")}')" title="Restore Case to Pending">
+                <button type="button" class="act act-restore" onclick="handleRestoreArchivedCase('${safeCaseNoArg}', '${safeCaseIdArg}')" title="Restore Case to Pending">
                   <svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                   <span>Restore</span>
                 </button>
-                ${clientNum ? `
-                  <a href="https://wa.me/91${clientNum.replace(/[^0-9]/g, '')}" target="_blank" rel="noopener noreferrer" class="act act-whatsapp" title="WhatsApp Client">
+                ${waUrl ? `
+                  <a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="act act-whatsapp" title="WhatsApp Client">
                     <svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                     <span>WhatsApp</span>
                   </a>
@@ -605,45 +669,70 @@ function renderArchivedCasesTable(records) {
     } else {
       cardsContainer.innerHTML = filtered.map((c) => {
         const caseNumber = c.caseNo || c.criminalCaseNumber || c.case_number || c.case_no || '—';
+        const caseYear = c.caseYear || c.case_year || (c.year ? String(c.year) : '');
+        const caseTypeRaw = String(c.caseType || c.case_type || '').trim();
+        const caseTypeLabel = caseTypeRaw ? caseTypeRaw.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) : '';
+        const caseNumberDisplay = (caseYear && !String(caseNumber).includes(String(caseYear)))
+          ? `${esc(caseNumber)} <span class="archived-card-year">/ ${esc(caseYear)}</span>`
+          : esc(caseNumber);
         const caseName = c.caseName || c.case_name || (c.plaintiff ? `${c.plaintiff} vs ${c.defendant}` : (c.victimName ? `${c.victimName} vs ${c.accusedName}` : '—'));
         const courtName = c.courtName || c.criminalCourtName || c.court_name || c.court || 'District Court';
         const reasonMeta = _getArchivedReason(c);
+        const statusToneClass = reasonMeta.key === 'advocate_changed'
+          ? 'is-advocate'
+          : reasonMeta.key === 'client_left'
+            ? 'is-client'
+            : 'is-other';
         const archiveNote = c.disposalComment || c.disposal_comment || rToPlain(c.remark || c.remarks || '') || '';
         const clientNum = String(c.clientNumber || c.criminalClientNumber || c.client_number || c.phone || '').trim();
+        const waUrl = _formatWhatsAppUrl(clientNum);
+        const safeCaseNoArg = _escapeOnclickArg(caseNumber, esc);
+        const safeCaseTypeArg = _escapeOnclickArg(c.caseType || c.case_type || '', esc);
+        const safeCaseIdArg = _escapeOnclickArg(c.id || '', esc);
 
         return `
-          <div class="archived-card" onclick="openCaseDetailsFullModal('${esc(caseNumber)}', null, '${esc(c.caseType || c.case_type || '')}', '${esc(c.id || '')}')">
+          <article class="archived-card archived-folder-card ${statusToneClass}" onclick="openCaseDetailsFullModal('${safeCaseNoArg}', null, '${safeCaseTypeArg}', '${safeCaseIdArg}')">
             <div class="archived-card-header">
-              <span class="archived-card-caseno">${esc(caseNumber)}</span>
-              <span class="archived-reason-badge ${esc(reasonMeta.badgeClass)}">${esc(reasonMeta.label)}</span>
-            </div>
-            <div class="archived-card-name">${esc(caseName)}</div>
-            <div class="archived-card-meta">
-              <span class="court-tag"><svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> ${esc(courtName)}</span>
-            </div>
-            ${archiveNote ? `
-              <div class="archived-card-note">
-                <svg class="lucide lucide-file-text" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
-                <span>${esc(archiveNote)}</span>
+              <div class="archived-card-title-group">
+                <span class="archived-card-caseno">${caseNumberDisplay}</span>
+                ${caseTypeLabel ? `<span class="archived-card-type">${esc(caseTypeLabel)}</span>` : ''}
               </div>
-            ` : ''}
+              <span class="archived-card-status ${statusToneClass}">
+                <span class="archived-card-status-dot" aria-hidden="true"></span>
+                <span>${esc(reasonMeta.label)}</span>
+              </span>
+            </div>
+
+            <div class="archived-card-body">
+              <div class="archived-card-name">${esc(caseName)}</div>
+              <div class="archived-card-meta">
+                <svg class="lucide lucide-landmark" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+                <span>${esc(courtName)}</span>
+              </div>
+              ${archiveNote ? `
+                <div class="archived-card-note">
+                  <span>${esc(archiveNote)}</span>
+                </div>
+              ` : ''}
+            </div>
+
             <div class="archived-card-actions" onclick="event.stopPropagation()">
-              <button type="button" class="act act-dossier" onclick="openCaseDetailsFullModal('${esc(caseNumber)}', null, '${esc(c.caseType || c.case_type || '')}', '${esc(c.id || '')}')">
+              <button type="button" class="act archived-folder-act act-dossier" onclick="openCaseDetailsFullModal('${safeCaseNoArg}', null, '${safeCaseTypeArg}', '${safeCaseIdArg}')" title="Open Case Dossier">
                 <svg class="lucide lucide-folder-open" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
                 <span>Dossier</span>
               </button>
-              <button type="button" class="act act-restore" onclick="handleRestoreArchivedCase('${esc(caseNumber).replace(/'/g, "\\'")}')">
+              <button type="button" class="act archived-folder-act act-restore" onclick="handleRestoreArchivedCase('${safeCaseNoArg}', '${safeCaseIdArg}')" title="Restore Case to Pending">
                 <svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 <span>Restore</span>
               </button>
-              ${clientNum ? `
-                <a href="https://wa.me/91${clientNum.replace(/[^0-9]/g, '')}" target="_blank" rel="noopener noreferrer" class="act act-whatsapp">
+              ${waUrl ? `
+                <a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="act archived-folder-act act-whatsapp" title="WhatsApp Client">
                   <svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                   <span>WhatsApp</span>
                 </a>
               ` : ''}
             </div>
-          </div>
+          </article>
         `;
       }).join('');
     }
@@ -653,6 +742,7 @@ function renderArchivedCasesTable(records) {
 }
 
 function initArchivedTab() {
+  _bindArchivedDropdownDismissHandlers();
   if (typeof localStorage !== 'undefined') {
     try {
       const savedMode = localStorage.getItem('casebook_archived_view_mode');
@@ -670,6 +760,8 @@ if (typeof window !== 'undefined') {
   window.initArchivedTab = initArchivedTab;
   window.refreshArchivedFromSupabase = refreshArchivedFromSupabase;
   window.setArchivedViewMode = setArchivedViewMode;
+  window.toggleArchivedHeadMenu = toggleArchivedHeadMenu;
+  window.closeArchivedHeadMenu = closeArchivedHeadMenu;
   window.handleArchivedSearchInput = handleArchivedSearchInput;
   window.clearArchivedSearch = clearArchivedSearch;
   window.setArchivedReasonFilter = setArchivedReasonFilter;

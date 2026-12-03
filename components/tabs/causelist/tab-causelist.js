@@ -111,7 +111,6 @@ window.__casebook_tabs["causelist"] = `
       <i aria-hidden="true"></i>
       <span id="causeListFooterCount">Showing 0 of 0 cases</span>
     </span>
-    <span class="foot-sync">Updated live <span class="sep">·</span> Sync OK</span>
   </footer>
 </div>
 `;

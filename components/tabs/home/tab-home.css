@@ -170,31 +170,39 @@
 }
 
 /* ───────────────────────────────────────────────────────────────────
-   2. FOUR CORE OPERATIONAL METRIC CARDS (Polished with Top Hairline)
+   2. FOUR CORE OPERATIONAL METRIC CARDS (Zen Minimal)
    ─────────────────────────────────────────────────────────────────── */
 
 :is(#home, [data-home-scope]) .home-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
 :is(#home, [data-home-scope]) .metric-card {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  text-align: left;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  padding: 14px 16px;
+  padding: 16px 18px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--space-2);
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform var(--transition-fast),
     box-shadow var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 :is(#home, [data-home-scope]) .metric-card:hover {
@@ -203,19 +211,31 @@
   border-color: var(--border-default);
 }
 
-/* Polished Top Hairline Accent */
+:is(#home, [data-home-scope]) .metric-card:focus-visible {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Subtle Zen Top Hairline Accent */
 :is(#home, [data-home-scope]) .metric-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
+  opacity: 0.45;
   transition: opacity var(--transition-fast);
 }
 
+:is(#home, [data-home-scope]) .metric-card:hover::before,
+:is(#home, [data-home-scope]) .metric-card:focus-visible::before {
+  opacity: 1;
+}
+
 :is(#home, [data-home-scope]) .metric-today::before {
-  background-color: var(--info);
+  background-color: var(--feedback-info);
 }
 
 :is(#home, [data-home-scope]) .metric-upcoming::before {
@@ -223,7 +243,7 @@
 }
 
 :is(#home, [data-home-scope]) .metric-pending::before {
-  background-color: var(--warning);
+  background-color: var(--feedback-warning);
 }
 
 :is(#home, [data-home-scope]) .metric-undated::before {
@@ -234,30 +254,38 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-2);
+  gap: var(--space-2);
+  width: 100%;
 }
 
 :is(#home, [data-home-scope]) .metric-label {
   font-size: var(--text-2xs);
-  font-weight: var(--font-bold);
+  font-weight: var(--font-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--fg-secondary);
+  min-width: 0;
 }
 
 :is(#home, [data-home-scope]) .metric-icon-wrap {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--icon-sm);
+  flex-shrink: 0;
   transition: transform var(--transition-fast);
 }
 
+:is(#home, [data-home-scope]) .metric-icon-wrap svg {
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
 :is(#home, [data-home-scope]) .metric-card:hover .metric-icon-wrap {
-  transform: scale(1.1);
+  transform: scale(1.06);
 }
 
 /* Icon Wrap Contextual Tints */
@@ -286,48 +314,43 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-bottom: var(--space-1-5);
+  width: 100%;
 }
 
 :is(#home, [data-home-scope]) .metric-val {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl, 28px);
   font-weight: var(--font-bold);
   line-height: var(--leading-none);
   color: var(--fg-primary);
   letter-spacing: -0.02em;
 }
 
-:is(#home, [data-home-scope]) .metric-badge {
+/* Plain-Text Inline Status (Anti-Badge-Clutter) */
+:is(#home, [data-home-scope]) .metric-status {
   font-family: var(--font-sans);
   font-size: var(--text-2xs);
   font-weight: var(--font-semibold);
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   white-space: nowrap;
 }
 
-:is(#home, [data-home-scope]) .badge-today {
-  background-color: var(--feedback-info-soft);
+:is(#home, [data-home-scope]) .status-today {
   color: var(--feedback-info);
 }
 
-:is(#home, [data-home-scope]) .badge-upcoming {
-  background-color: var(--brand-soft);
+:is(#home, [data-home-scope]) .status-upcoming {
   color: var(--accent);
 }
 
-:is(#home, [data-home-scope]) .badge-pending {
-  background-color: var(--feedback-warning-soft);
+:is(#home, [data-home-scope]) .status-pending {
   color: var(--feedback-warning);
 }
 
-:is(#home, [data-home-scope]) .badge-undated {
-  background-color: var(--feedback-danger-soft);
+:is(#home, [data-home-scope]) .status-undated {
   color: var(--feedback-danger);
 }
 
@@ -335,7 +358,7 @@
   width: 6px;
   height: 6px;
   border-radius: var(--radius-full);
-  background-color: var(--info);
+  background-color: var(--feedback-info);
   animation: cbPulse 2s infinite ease-in-out;
 }
 
@@ -345,6 +368,15 @@
   100% { transform: scale(0.95); opacity: 0.8; }
 }
 
+:is(#home, [data-home-scope]) .metric-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+
 :is(#home, [data-home-scope]) .metric-subtext {
   font-size: var(--text-2xs);
   color: var(--fg-tertiary);
@@ -352,6 +384,20 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: var(--font-medium);
+  min-width: 0;
+}
+
+:is(#home, [data-home-scope]) .metric-arrow {
+  color: var(--fg-tertiary);
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: transform var(--transition-fast), opacity var(--transition-fast), color var(--transition-fast);
+}
+
+:is(#home, [data-home-scope]) .metric-card:hover .metric-arrow {
+  transform: translateX(2px);
+  opacity: 1;
+  color: var(--fg-secondary);
 }
 
 /* ───────────────────────────────────────────────────────────────────
@@ -1420,28 +1466,36 @@
     gap: 10px;
   }
   :is(#home, [data-home-scope]) .metric-card {
-    padding: 12px 10px;
-    min-height: 100px;
+    padding: 12px;
+    min-height: 102px;
+    gap: 6px;
+  }
+  :is(#home, [data-home-scope]) .metric-top {
+    align-items: flex-start;
   }
   :is(#home, [data-home-scope]) .metric-label {
     font-size: 10.5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  :is(#home, [data-home-scope]) .metric-icon-wrap {
+    width: 24px;
+    height: 24px;
   }
   :is(#home, [data-home-scope]) .metric-val {
     font-size: 24px;
   }
-  :is(#home, [data-home-scope]) .metric-badge {
-    font-size: 10px;
-    padding: 2px 6px;
-    white-space: nowrap;
+  :is(#home, [data-home-scope]) .metric-status {
+    font-size: 10.5px;
   }
   :is(#home, [data-home-scope]) .metric-subtext {
     font-size: 10.5px;
-    white-space: nowrap;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
   :is(#home, [data-home-scope]) .docket-table-head {
     display: none;

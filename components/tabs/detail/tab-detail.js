@@ -900,28 +900,55 @@ function loadCaseInDetailTab(caseIdentifier) {
 
   // 5. Universal Action Deck Setup
   const phone = (c.clientNumber || c.criminalClientNumber || c.clientPhone || c.phone || c.mobile || "").trim();
+  const allClientsWithPhone = (typeof getCaseAllClients === "function")
+    ? getCaseAllClients(c).filter(item => item.phone)
+    : (phone ? [{ name: c.clientName || "Client", phone }] : []);
+
   const actCall = container.querySelector("#detailActCall");
   if (actCall) {
-    if (phone) {
+    if (allClientsWithPhone.length > 1 && typeof openClientContactPicker === "function") {
+      actCall.href = "javascript:void(0)";
+      actCall.removeAttribute("disabled");
+      actCall.title = `Call Client (${allClientsWithPhone.length} numbers)`;
+      actCall.onclick = (e) => {
+        e.preventDefault();
+        openClientContactPicker(c, "call");
+      };
+    } else if (phone) {
       actCall.href = `tel:${phone}`;
+      actCall.onclick = null;
       actCall.removeAttribute("disabled");
       actCall.title = `Call Client: ${phone}`;
     } else {
       actCall.href = "javascript:void(0)";
+      actCall.onclick = null;
       actCall.title = "No client contact number recorded";
     }
   }
 
   const actWhatsApp = container.querySelector("#detailActWhatsApp");
   if (actWhatsApp) {
-    if (phone) {
+    const rawMsg = `Namaste, regarding Case ${caseNo} (${caseName}) listed in ${courtName} on ${nextDateFormatted} for ${stage}.`;
+    if (allClientsWithPhone.length > 1 && typeof openClientContactPicker === "function") {
+      actWhatsApp.href = "javascript:void(0)";
+      actWhatsApp.removeAttribute("target");
+      actWhatsApp.removeAttribute("disabled");
+      actWhatsApp.title = `WhatsApp Client (${allClientsWithPhone.length} numbers)`;
+      actWhatsApp.onclick = (e) => {
+        e.preventDefault();
+        openClientContactPicker(c, "whatsapp", rawMsg);
+      };
+    } else if (phone) {
       const cleanPhone = phone.replace(/[^0-9]/g, "");
       const fullPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
-      const msg = encodeURIComponent(`Namaste, regarding Case ${caseNo} (${caseName}) listed in ${courtName} on ${nextDateFormatted} for ${stage}.`);
+      const msg = encodeURIComponent(rawMsg);
       actWhatsApp.href = `https://wa.me/${fullPhone}?text=${msg}`;
+      actWhatsApp.setAttribute("target", "_blank");
+      actWhatsApp.onclick = null;
       actWhatsApp.removeAttribute("disabled");
     } else {
       actWhatsApp.href = "javascript:void(0)";
+      actWhatsApp.onclick = null;
       actWhatsApp.title = "No client WhatsApp number recorded";
     }
   }
@@ -1217,6 +1244,15 @@ function loadCaseInDetailTab(caseIdentifier) {
     clientHtml += `
       <tr><th>Primary Contact</th><td>${phone ? `<a href="tel:${safeDetailHtml(phone)}"><svg class="lucide lucide-phone" style="display:inline-block;vertical-align:middle;margin-right:4px;" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${safeDetailHtml(phone)}</a>` : "No contact number recorded"}</td></tr>
     `;
+    const extraClients = (typeof parseAdditionalClients === "function")
+      ? parseAdditionalClients(c.additionalClients || c.additional_clients)
+      : [];
+    extraClients.forEach(ex => {
+      const exPhoneHtml = ex.phone
+        ? `<a href="tel:${safeDetailHtml(ex.phone)}">${safeDetailHtml(ex.phone)}</a>`
+        : "No number";
+      clientHtml += `<tr><th>${safeDetailHtml(ex.role || "Co-Client")}</th><td><strong>${safeDetailHtml(ex.name || "Client")}</strong> · ${exPhoneHtml}</td></tr>`;
+    });
     if (c.clientEmail || c.email) {
       clientHtml += `<tr><th>Email Address</th><td>${safeDetailHtml(c.clientEmail || c.email)}</td></tr>`;
     }

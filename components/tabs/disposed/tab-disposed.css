@@ -889,4 +889,29 @@ body.dark :is(#disposed, [data-disposed-scope]) .view-btn.active {
     display: inline-flex;
     align-items: center;
   }
+  :is(#disposed, [data-disposed-scope]) .chips.category-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  :is(#disposed, [data-disposed-scope]) .chips.category-chips::-webkit-scrollbar {
+    display: none;
+  }
+  :is(#disposed, [data-disposed-scope]) .chips.category-chips .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }

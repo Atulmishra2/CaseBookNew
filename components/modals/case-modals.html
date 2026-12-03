@@ -502,26 +502,24 @@
       <div class="pwa-modal-shell">
         <div class="modal-drag-indicator" aria-hidden="true"></div>
         <div class="pwa-modal-header">
-          <h3 id="pwaGuideTitle">Install App &amp; Create Shortcut</h3>
+          <h3 id="pwaGuideTitle">
+            <i data-lucide="download"></i>
+            <span>Install App &amp; Create Shortcut</span>
+          </h3>
           <button
             type="button"
             class="modal-close-btn"
             onclick="closePwaGuideModal()"
             aria-label="Close"
           >
-            &times;
+            <i data-lucide="x"></i>
           </button>
         </div>
         <div class="pwa-modal-body">
-          <div
-            class="pwa-card-section"
-            class="cm-stat-info-box"
-          >
-            <h4
-              class="cm-stat-title"
-            >
-              <iconify-icon icon="lucide:monitor"></iconify-icon> Desktop Install (Windows
-              / Mac / PC)
+          <div class="pwa-card-section cm-stat-info-box">
+            <h4 class="cm-stat-title">
+              <i data-lucide="monitor"></i>
+              <span>Desktop Install (Windows / Mac / PC)</span>
             </h4>
             <ol class="pwa-step-list">
               <li>
@@ -529,14 +527,14 @@
                 the top right.
               </li>
               <li>
-                Click the <strong>Install icon (💻 or ➕)</strong> that says
+                Click the <strong>Install icon (<i data-lucide="monitor" class="pwa-inline-icon"></i> or <i data-lucide="plus-square" class="pwa-inline-icon"></i>)</strong> that says
                 <em>"Install CaseBook"</em>.
               </li>
               <li>
                 OR click your browser menu
-                <strong>(three dots ⋮ or …)</strong> ➔ Select
+                <strong>(three dots <i data-lucide="more-vertical" class="pwa-inline-icon"></i>)</strong> &rarr; Select
                 <strong>"Install CaseBook..."</strong> (or
-                <em>"Save and share"</em> ➔ <em>"Install page as app"</em>).
+                <em>"Save and share"</em> &rarr; <em>"Install page as app"</em>).
               </li>
               <li>
                 Click <strong>"Install"</strong>. CaseBook will open in its own
@@ -547,10 +545,13 @@
           </div>
 
           <div class="pwa-card-section">
-            <h4>🚀 Quick Install (Mobile / Smartphone)</h4>
+            <h4>
+              <i data-lucide="smartphone"></i>
+              <span>Quick Install (Mobile / Smartphone)</span>
+            </h4>
             <ol class="pwa-step-list">
               <li>
-                Tap the <strong>three dots (⋮)</strong> menu in the top right
+                Tap the <strong>three dots (<i data-lucide="more-vertical" class="pwa-inline-icon"></i>)</strong> menu in the top right
                 of Chrome.
               </li>
               <li>
@@ -566,7 +567,8 @@
 
           <div class="pwa-card-section">
             <h4>
-              ⚠️ Shortcut Not Appearing? (Xiaomi / Realme / Oppo / Vivo)
+              <i data-lucide="alert-triangle"></i>
+              <span>Shortcut Not Appearing? (Xiaomi / Realme / Oppo / Vivo)</span>
             </h4>
             <p>
               Many Android phone launchers block Chrome from creating shortcuts
@@ -574,8 +576,8 @@
             </p>
             <ol class="pwa-step-list">
               <li>
-                Open phone <strong>Settings ⚙️</strong> ➔
-                <strong>Apps</strong> ➔ <strong>Manage Apps</strong>
+                Open phone <strong>Settings <i data-lucide="settings" class="pwa-inline-icon"></i></strong> &rarr;
+                <strong>Apps</strong> &rarr; <strong>Manage Apps</strong>
               </li>
               <li>Find and select <strong>Chrome</strong></li>
               <li>
@@ -594,21 +596,22 @@
           </div>
 
           <div class="pwa-alert-warning">
-            <strong>Note:</strong> Chrome disables shortcut creation in
-            <em>Incognito tabs</em>. Make sure you are using a standard browser
-            tab.
+            <i data-lucide="info"></i>
+            <div>
+              <strong>Note:</strong> Chrome disables shortcut creation in
+              <em>Incognito tabs</em>. Make sure you are using a standard browser
+              tab.
+            </div>
           </div>
         </div>
-        <div
-          class="modal-footer"
-          class="cm-modal-footer-end"
-        >
+        <div class="modal-footer cm-modal-footer-end">
           <button
             type="button"
             class="primary-btn"
             onclick="closePwaGuideModal()"
           >
-            Got It 👍
+            <i data-lucide="check"></i>
+            <span>Got It</span>
           </button>
         </div>
       </div>

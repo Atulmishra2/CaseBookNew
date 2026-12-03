@@ -667,6 +667,17 @@ function getCourtDropdownOptions(selectedCourt) {
 window.getCourtDropdownOptions = getCourtDropdownOptions;
 
 async function handleQuickAddCourt(selectId = "hubAdd_court") {
+  if (typeof window.openAddCourtModal === "function") {
+    const catSelect = document.getElementById("caseHubTypeSelect");
+    const cat = catSelect ? catSelect.value : "";
+    let defaultCadre = "General";
+    if (cat === "family") defaultCadre = "Family Court";
+    else if (cat === "revenue") defaultCadre = "Revenue / Collectorate";
+
+    await window.openAddCourtModal({ targetSelectId: selectId, defaultCadre });
+    return;
+  }
+
   const courtName = prompt("Enter New Court Name to add:");
   if (!courtName || !courtName.trim()) return;
   const trimmed = courtName.trim();
@@ -3231,6 +3242,11 @@ async function handleCaseHubUpdateSubmit(e) {
 
     activeUpdateCaseObj.plaintiff = plaintiff;
     activeUpdateCaseObj.defendant = defendant;
+    if (cat === "criminal") {
+      activeUpdateCaseObj.firstParty = plaintiff;
+      activeUpdateCaseObj.accusedName = defendant;
+      activeUpdateCaseObj.partyName = defendant;
+    }
     activeUpdateCaseObj.caseName = `${plaintiff} vs ${defendant}`;
     activeUpdateCaseObj.courtName = court;
     if (clientName !== undefined) {
@@ -3258,7 +3274,7 @@ async function handleCaseHubUpdateSubmit(e) {
       activeUpdateCaseObj.filingDate = filingDate;
     }
     if (policeStation) activeUpdateCaseObj.policeStation = policeStation;
-    if (sections) {
+    if (document.getElementById("hubUpdate_sections")) {
       activeUpdateCaseObj.crimeSection = sections;
       activeUpdateCaseObj.sections = sections;
     }

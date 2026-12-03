@@ -971,3 +971,81 @@ html.dark :is(#add, [data-add-scope]) .remarks-coparties-box {
 :is(#add, [data-add-scope]) .is-skippable-field select {
   border-style: dashed;
 }
+
+/* Additional Clients & Numbers Repeater */
+:is(#add, [data-add-scope]) .add-extra-client-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--seg-active-border);
+  background-color: var(--seg-active-bg);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+:is(#add, [data-add-scope]) .add-extra-client-btn svg {
+  color: inherit !important;
+  stroke: currentColor;
+}
+
+:is(#add, [data-add-scope]) .add-extra-clients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:is(#add, [data-add-scope]) .add-extra-client-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.9fr) 44px;
+  gap: 10px;
+  align-items: center;
+}
+
+:is(#add, [data-add-scope]) .add-extra-client-row input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+}
+
+:is(#add, [data-add-scope]) .add-extra-remove-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--feedback-danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+:is(#add, [data-add-scope]) .add-extra-remove-btn:hover {
+  background-color: var(--feedback-danger-soft);
+}
+
+@media (max-width: 768px) {
+  :is(#add, [data-add-scope]) .add-extra-client-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+  :is(#add, [data-add-scope]) .add-extra-client-row input {
+    font-size: 16px;
+  }
+  :is(#add, [data-add-scope]) .add-extra-client-btn {
+    min-height: 44px;
+  }
+}

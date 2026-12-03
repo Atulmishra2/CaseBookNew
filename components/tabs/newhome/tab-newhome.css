@@ -1181,16 +1181,17 @@ html.dark :is(#newhome, [data-newhome-scope]) .newhome-timeline-item:active,
 
   :is(#newhome, [data-newhome-scope]) .newhome-stat-card,
   :is(#newhome, [data-newhome-scope]) .newhome-stats-row .newhome-card {
-    flex: 0 0 calc(78vw - 12px);
-    min-width: 248px;
-    max-width: 310px;
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: none;
     scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   :is(#newhome, [data-newhome-scope]) .newhome-stats-row .newhome-chart-card {
-    flex: 0 0 calc(88vw - 12px);
-    min-width: 272px;
-    max-width: 360px;
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: none;
   }
 
   :is(#newhome, [data-newhome-scope]) .newhome-stats-row .newhome-chart-card .newhome-card-header {
@@ -1290,14 +1291,14 @@ html.dark :is(#newhome, [data-newhome-scope]) .newhome-timeline-item:active,
 
   :is(#newhome, [data-newhome-scope]) .newhome-stat-card,
   :is(#newhome, [data-newhome-scope]) .newhome-stats-row .newhome-card {
-    flex: 0 0 240px;
-    min-width: 240px;
+    flex: 0 0 100%;
+    min-width: 0;
     padding: 14px var(--space-4, 16px);
   }
 
   :is(#newhome, [data-newhome-scope]) .newhome-stats-row .newhome-chart-card {
-    flex: 0 0 264px;
-    min-width: 264px;
+    flex: 0 0 100%;
+    min-width: 0;
     padding: 0;
   }
 

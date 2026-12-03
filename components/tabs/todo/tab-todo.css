@@ -724,11 +724,14 @@
 }
 
 /* ─── 6. Modern Modal Dialogs & Task Forms ─────────────────────── */
+body.todo-task-modal-open {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
 :is(#todo, [data-todo-scope]) .modal-overlay.todo-task-modal-scope,
 :is(#todo, [data-todo-scope]) .modal-overlay,
-:is(#todo, [data-todo-scope]) #todoTaskCreateModal,
-:is(#todo, [data-todo-scope]) #todoReminderModal,
-:is(#todo, [data-todo-scope]) #taskDetailsModal {
+:is(#todoTaskCreateModal, #todoReminderModal, #taskDetailsModal)[data-todo-scope] {
   position: fixed;
   inset: 0;
   background: var(--bg-overlay, rgba(28, 25, 23, 0.6));
@@ -736,15 +739,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  z-index: 9990;
   padding: 16px;
   box-sizing: border-box;
 }
 
+#todoTaskCreateModal[data-todo-scope] {
+  z-index: 9990;
+}
+
+#taskDetailsModal[data-todo-scope] {
+  z-index: 9995;
+}
+
+#todoReminderModal[data-todo-scope] {
+  z-index: 10000;
+}
+
 :is(#todo, [data-todo-scope]) .modal-overlay.hidden,
-:is(#todo, [data-todo-scope]) #todoTaskCreateModal.hidden,
-:is(#todo, [data-todo-scope]) #todoReminderModal.hidden,
-:is(#todo, [data-todo-scope]) #taskDetailsModal.hidden {
+:is(#todoTaskCreateModal, #todoReminderModal, #taskDetailsModal)[data-todo-scope].hidden {
   display: none;
 }
 
@@ -1968,13 +1981,21 @@
 
   :is(#todo, [data-todo-scope]) .todo-filter-strip {
     display: flex;
+    flex-wrap: nowrap;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
     padding: 3px;
-    gap: 3px;
+    gap: 4px;
     overflow-x: auto;
+    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-filter-strip::-webkit-scrollbar {
+    display: none;
   }
 
   :is(#todo, [data-todo-scope]) .todo-filter-tab,
@@ -1986,11 +2007,32 @@
   }
 
   :is(#todo, [data-todo-scope]) .todo-filter-tab {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
     justify-content: center;
-    padding: 6px 8px;
+    padding: 6px 12px;
     gap: 5px;
-    font-size: 12px;
+    font-size: 13px;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-shortcuts-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-shortcuts-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  :is(#todo, [data-todo-scope]) .todo-shortcut-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 12px;
   }
 
   :is(#todo, [data-todo-scope]) .todo-checkbox-wrapper,
@@ -2006,8 +2048,21 @@
   }
 
   :is(#todo, [data-todo-scope]) .modal-overlay,
-  :is(#todo, [data-todo-scope]) .modal-overlay.todo-task-modal-scope {
-    padding: 10px;
+  :is(#todo, [data-todo-scope]) .modal-overlay.todo-task-modal-scope,
+  :is(#todoTaskCreateModal, #todoReminderModal, #taskDetailsModal)[data-todo-scope] {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  :is(#todo, [data-todo-scope]) .modal-container.task-details-modal-box {
+    max-width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
   }
 
   :is(#todo, [data-todo-scope]) .modal-header {
@@ -2021,7 +2076,7 @@
   }
 
   :is(#todo, [data-todo-scope]) .modal-footer {
-    padding: 12px 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   }
 
   :is(#todo, [data-todo-scope]) .modal-footer .primary-btn,

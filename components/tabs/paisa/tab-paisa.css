@@ -2301,9 +2301,37 @@ body.dark :is(#paisa, [data-paisa-scope]) .paisa-nav-tab-btn.active {
     grid-template-columns: 1fr;
   }
 
+  :is(#paisa, [data-paisa-scope]) .paisa-cat-chips-grid,
+  :is(#paisa, [data-paisa-scope]) .paisa-mode-chips,
+  :is(#paisa, [data-paisa-scope]) .paisa-fv-chips-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+
+  :is(#paisa, [data-paisa-scope]) .paisa-cat-chips-grid::-webkit-scrollbar,
+  :is(#paisa, [data-paisa-scope]) .paisa-mode-chips::-webkit-scrollbar,
+  :is(#paisa, [data-paisa-scope]) .paisa-fv-chips-grid::-webkit-scrollbar {
+    display: none;
+  }
+
   :is(#paisa, [data-paisa-scope]) .paisa-cat-chip,
-  :is(#paisa, [data-paisa-scope]) .paisa-mode-chip {
+  :is(#paisa, [data-paisa-scope]) .paisa-mode-chip,
+  :is(#paisa, [data-paisa-scope]) .paisa-fv-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
     min-height: 44px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   :is(#paisa, [data-paisa-scope]) .modal-body {

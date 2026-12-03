@@ -425,6 +425,8 @@ window.addEventListener('error', function(e) {
     <link rel="stylesheet" href="components/tabs/hearing/tab-hearing.css?v=2.1" />
     <!-- CaseBook Dedicated Undated Cases Tab -->
     <link rel="stylesheet" href="components/tabs/undated/tab-undated.css?v=2.5" />
+    <!-- CaseBook Dedicated Incomplete Details Cases Tab -->
+    <link rel="stylesheet" href="components/tabs/incomplete/tab-incomplete.css?v=1.0" />
     <!-- CaseBook Upcoming Hearings Tab -->
     <link rel="stylesheet" href="components/tabs/upcoming/tab-upcoming.css?v=2.5" />
     <!-- CaseBook Master Calendar Tab -->
@@ -1191,6 +1193,11 @@ window.addEventListener('error', function(e) {
           <span class="nav-text">Undated Cases</span>
           <span class="badge badge-undated" id="undatedNavCount">0</span>
         </a>
+        <a href="#" onclick="showTab('incomplete', event)" title="Incomplete Details Cases">
+          <iconify-icon icon="lucide:alert-circle" class="nav-icon"></iconify-icon>
+          <span class="nav-text">Incomplete Details</span>
+          <span class="badge" id="incompleteNavCount">0</span>
+        </a>
         <a href="#" onclick="showTab('detail', event)" id="sidebarNavDetail" title="Case Details Dossier">
           <iconify-icon icon="lucide:file-text" class="nav-icon"></iconify-icon>
           <span class="nav-text">Case Details</span>
@@ -1316,6 +1323,9 @@ window.addEventListener('error', function(e) {
 
         <!-- Dedicated Undated Cases Tab: rapid diary date scheduling -->
         <div id="undated" class="tab" data-undated-scope data-tab-src="components/tabs/undated/tab-undated.html"></div>
+
+        <!-- Dedicated Incomplete Details Cases Tab: instant missing-field completion -->
+        <div id="incomplete" class="tab" data-incomplete-scope data-tab-src="components/tabs/incomplete/tab-incomplete.html"></div>
 
         <!-- All Cases Master Register Tab: Unified table with real-time filters -->
         <!-- Case Cards Board: Modern CaseBook v3 Layout -->
@@ -1520,6 +1530,7 @@ window.addEventListener('error', function(e) {
     <script src="components/tabs/manage/tab-manage.js?v=9.0" defer></script>
     <script src="components/tabs/hearing/tab-hearing.js?v=9.72" defer></script>
     <script src="components/tabs/undated/tab-undated.js?v=2.6" defer></script>
+    <script src="components/tabs/incomplete/tab-incomplete.js?v=1.0" defer></script>
     <script src="components/tabs/transfer/tab-transfer.js?v=9.61" defer></script>
     <script src="components/tabs/delete/tab-delete.js?v=8.37" defer></script>
     <script src="components/tabs/courts/tab-courts.js?v=9.71" defer></script>

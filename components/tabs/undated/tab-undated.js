@@ -245,7 +245,6 @@ window.__casebook_tabs['undated'] = `<div class="undated-dashboard-wrapper" data
                 <i aria-hidden="true"></i>
                 <span id="undatedFooterCount">SHOWING 0 OF 0 CASES</span>
             </span>
-            <span class="foot-sync" id="undatedFootSync">UPDATED LIVE <span class="sep">·</span> SYNC OK</span>
         </footer>
     </div>
 </div>`;
@@ -270,14 +269,10 @@ if (typeof window !== 'undefined') {
  */
 async function refreshUndatedFromSupabase(showFeedback = true) {
   const syncBtn = document.getElementById('undatedRefreshBtn');
-  const footSync = document.getElementById('undatedFootSync');
   if (syncBtn) {
     syncBtn.classList.add('loading');
     const icon = syncBtn.querySelector('.lucide-refresh-cw');
     if (icon) icon.classList.add('undated-spin');
-  }
-  if (footSync) {
-    footSync.innerHTML = '<span class="undated-spin-icon">⟳</span> SYNCING WITH SUPABASE...';
   }
 
   try {
@@ -293,9 +288,6 @@ async function refreshUndatedFromSupabase(showFeedback = true) {
       syncBtn.classList.remove('loading');
       const icon = syncBtn.querySelector('.lucide-refresh-cw');
       if (icon) icon.classList.remove('undated-spin');
-    }
-    if (footSync) {
-      footSync.textContent = 'UPDATED LIVE · SYNC OK';
     }
     renderUndatedCasesTab();
     updateTopnavUndatedCount();

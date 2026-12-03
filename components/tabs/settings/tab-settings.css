@@ -1445,24 +1445,34 @@ body.dark :is(#settings, [data-settings-scope]) .settings-subtab-btn.active {
   }
 
   :is(#settings, [data-settings-scope]) .settings-subtabs-bar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-1-5);
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  :is(#settings, [data-settings-scope]) .settings-subtabs-bar::-webkit-scrollbar {
+    display: none;
   }
 
   :is(#settings, [data-settings-scope]) .settings-subtab-btn {
-    width: 100%;
+    flex: 0 0 auto;
+    width: auto;
     justify-content: center;
-    padding: var(--space-1-5) var(--space-2);
-    gap: var(--space-1);
-    font-size: 11px;
+    padding: 6px 12px;
+    gap: var(--space-1-5);
+    font-size: 13px;
     line-height: 1.25;
     text-align: center;
-    white-space: normal;
+    white-space: nowrap;
     min-width: 0;
-    min-height: var(--touch-target-min);
+    min-height: var(--touch-target-min, 44px);
   }
 
   :is(#settings, [data-settings-scope]) .settings-subtab-btn svg.lucide {

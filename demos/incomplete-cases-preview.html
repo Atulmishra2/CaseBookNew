@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaseBook Preview — Incomplete Details Tab & Instant Update Modal</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--fg-primary);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .preview-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── Top Preview Controls Bar ── */
+    .preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg, 12px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preview-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--seg-active-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .preview-bar h1 {
+      margin: 0;
+      font-size: var(--text-md);
+      font-weight: var(--font-bold);
+      color: var(--fg-primary);
+      line-height: var(--leading-tight);
+    }
+
+    .preview-bar p {
+      margin: 2px 0 0;
+      font-size: var(--text-xs);
+      color: var(--fg-secondary);
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg, 12px);
+      padding: 3px;
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover:not(.active) {
+      color: var(--fg-primary);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .seg-btn.active {
+      background-color: var(--seg-active-bg);
+      border-color: var(--seg-active-border);
+      color: var(--accent);
+      font-weight: var(--font-bold);
+      box-shadow: var(--seg-active-shadow);
+    }
+
+    .seg-btn svg {
+      color: inherit;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    .ctrl-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .ctrl-reset-btn:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    /* ── Stage Grid: Desktop + Mobile ── */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 412px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .stage-grid.mode-desktop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stage-grid.mode-desktop .mobile-frame {
+      display: none;
+    }
+
+    .stage-grid.mode-mobile {
+      grid-template-columns: 412px;
+      justify-content: center;
+    }
+
+    .stage-grid.mode-mobile .desktop-frame {
+      display: none;
+    }
+
+    @media (max-width: 1180px) {
+      .stage-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-grid.mode-mobile {
+        grid-template-columns: minmax(0, 412px);
+      }
+    }
+
+    .device-frame {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl, 16px);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .device-frame.mobile-frame {
+      position: relative;
+      max-width: 412px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .device-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: var(--text-xs);
+      font-weight: var(--font-bold);
+      color: var(--fg-secondary);
+    }
+
+    .device-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Shared Incomplete Tab Scope ── */
+    .inc-scope {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-color: var(--bg-page);
+      min-height: 580px;
+    }
+
+    .mobile-frame .inc-scope {
+      padding: 12px;
+      padding-bottom: 84px; /* Smart dock clearance */
+      gap: 10px;
+      min-height: 700px;
+    }
+
+    /* Breadcrumb */
+    .inc-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: var(--text-xs);
+      color: var(--fg-muted);
+      margin-bottom: 6px;
+    }
+
+    .inc-crumb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--fg-secondary);
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+    }
+
+    .inc-crumb-link:hover {
+      color: var(--accent);
+    }
+
+    .inc-crumb-current {
+      color: var(--fg-primary);
+      font-weight: var(--font-semibold);
+    }
+
+    /* Header */
+    .inc-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .inc-title-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .inc-crest {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background-color: var(--feedback-warning-soft);
+      color: var(--feedback-warning);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-frame .inc-crest {
+      width: 36px;
+      height: 36px;
+    }
+
+    .inc-h1 {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: var(--font-bold);
+      color: var(--fg-primary);
+      line-height: var(--leading-tight);
+      letter-spacing: -0.01em;
+    }
+
+    .inc-sub {
+      margin-top: 2px;
+      font-size: var(--text-xs);
+      color: var(--fg-secondary);
+    }
+
+    .inc-sub b {
+      color: var(--fg-primary);
+    }
+
+    .inc-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inc-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .inc-btn-ghost:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    /* Compact KPI Strip (Desktop) */
+    .inc-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .inc-kpi-cell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .inc-kpi-cell:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    .inc-kpi-cell.active {
+      border-color: var(--seg-active-border);
+      background-color: var(--seg-active-bg);
+    }
+
+    .inc-kpi-label {
+      font-size: var(--text-2xs);
+      font-weight: var(--font-semibold);
+      color: var(--fg-secondary);
+    }
+
+    .inc-kpi-val {
+      font-size: var(--text-md);
+      font-weight: var(--font-bold);
+      color: var(--fg-primary);
+    }
+
+    .inc-kpi-cell.is-warn .inc-kpi-val {
+      color: var(--feedback-warning);
+    }
+
+    /* Filter & Search Bar */
+    .inc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inc-search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .inc-search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--fg-muted);
+      pointer-events: none;
+    }
+
+    .inc-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 6px 12px 6px 34px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .inc-search-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: var(--shadow-focus);
+    }
+
+    .mobile-frame .inc-search-input {
+      height: 44px;
+      font-size: 16px; /* Prevent mobile auto-zoom */
+    }
+
+    /* ── Desktop Rich Table ── */
+    .inc-table-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg, 12px);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inc-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .inc-table th {
+      padding: 10px 14px;
+      font-size: var(--text-2xs);
+      font-weight: var(--font-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-secondary);
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .inc-sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+    }
+
+    .inc-sort-btn:hover {
+      color: var(--fg-primary);
+    }
+
+    .inc-table td {
+      padding: 12px 14px;
+      font-size: var(--text-sm);
+      color: var(--fg-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .inc-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .inc-table tbody tr:hover {
+      background-color: var(--bg-surface-hover);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .inc-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .case-title-main {
+      font-weight: var(--font-semibold);
+      color: var(--fg-primary);
+      line-height: 1.3;
+    }
+
+    .case-sub-line {
+      margin-top: 3px;
+      font-size: var(--text-xs);
+      color: var(--fg-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .case-type-tag {
+      font-size: 10px;
+      font-weight: var(--font-bold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    .missing-inline-text {
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      color: var(--feedback-warning);
+      line-height: 1.35;
+    }
+
+    .progress-row {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 0 0 88px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--feedback-warning);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.is-good {
+      background-color: var(--accent);
+    }
+
+    .progress-label {
+      font-size: 10.5px;
+      color: var(--fg-muted);
+      font-weight: var(--font-medium);
+    }
+
+    .act-complete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--btn-glow-border);
+      background-color: var(--action-bg);
+      color: var(--action-fg);
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: var(--font-bold);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .act-complete-btn:hover {
+      background-color: var(--action-bg-hover);
+      box-shadow: var(--btn-glow-shadow);
+    }
+
+    .act-complete-btn svg {
+      color: inherit !important;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ── Mobile Minimalistic Table (Clean 3-Column Tap-to-Modal) ── */
+    .inc-mobile-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .inc-mobile-table th {
+      padding: 9px 10px;
+      font-size: var(--text-2xs);
+      font-weight: var(--font-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-secondary);
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .inc-mobile-table th.col-missing {
+      width: 104px;
+      text-align: right;
+    }
+
+    .inc-mobile-table th.col-chevron {
+      width: 30px;
+    }
+
+    .inc-mobile-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .inc-mobile-table tbody tr {
+      cursor: pointer;
+      min-height: 54px;
+      transition: background-color 0.12s ease;
+    }
+
+    .inc-mobile-table tbody tr.is-urgent-missing {
+      box-shadow: inset 3px 0 0 var(--feedback-warning);
+    }
+
+    .inc-mobile-table tbody tr:active,
+    .inc-mobile-table tbody tr:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    .inc-mobile-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .m-case-name {
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      color: var(--fg-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m-case-meta {
+      margin-top: 2px;
+      font-size: var(--text-xs);
+      color: var(--fg-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m-missing-cell {
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    .m-missing-hint {
+      font-size: var(--text-2xs);
+      font-weight: var(--font-bold);
+      color: var(--feedback-warning);
+      display: block;
+    }
+
+    .m-missing-sub {
+      font-size: 11px;
+      color: var(--fg-muted);
+      display: block;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m-chevron-cell {
+      text-align: center;
+      color: var(--fg-muted);
+      padding-left: 2px !important;
+      padding-right: 8px !important;
+    }
+
+    .m-table-foot {
+      padding: 8px 12px;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Empty State */
+    .inc-empty {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--fg-secondary);
+    }
+
+    .inc-empty-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 10px;
+      border-radius: var(--radius-lg, 12px);
+      background-color: var(--feedback-success-soft);
+      color: var(--feedback-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inc-empty h3 {
+      margin: 0 0 4px;
+      font-size: var(--text-base);
+      color: var(--fg-primary);
+    }
+
+    .inc-empty p {
+      margin: 0;
+      font-size: var(--text-xs);
+    }
+
+    /* Mobile Smart Dock Mock */
+    .mock-smart-dock {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      height: 52px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg, 12px);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+      font-size: 10px;
+      font-weight: var(--font-semibold);
+      color: var(--fg-secondary);
+      z-index: 5;
+    }
+
+    .mock-dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 44px;
+      min-height: 44px;
+      justify-content: center;
+    }
+
+    .mock-dock-item.active {
+      color: var(--accent);
+      font-weight: var(--font-bold);
+    }
+
+    /* ── Instant Update Modal (Responsive Center Dialog -> Mobile Bottom Sheet) ── */
+    .inc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-overlay);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+    }
+
+    .inc-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .inc-modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90dvh;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl, 16px);
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalSlideUp 0.18s ease-out;
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .inc-sheet-handle {
+      display: none;
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-strong);
+      margin: 8px auto 0;
+    }
+
+    @media (max-width: 768px) {
+      .inc-modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .inc-modal {
+        max-width: 100%;
+        max-height: 92dvh;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom: none;
+      }
+      .inc-sheet-handle {
+        display: block;
+      }
+    }
+
+    .inc-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 12px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .inc-modal-title {
+      margin: 0;
+      font-size: var(--text-md);
+      font-weight: var(--font-bold);
+      color: var(--fg-primary);
+    }
+
+    .inc-modal-sub {
+      margin: 2px 0 0;
+      font-size: var(--text-xs);
+      color: var(--fg-secondary);
+    }
+
+    .inc-modal-close {
+      width: 44px;
+      height: 44px;
+      margin: -6px -6px -6px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .inc-modal-close:hover {
+      background-color: var(--bg-surface-hover);
+      color: var(--fg-primary);
+    }
+
+    #incModalForm {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .inc-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 16px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Live Completion Meter inside Modal */
+    .inc-modal-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--feedback-warning-soft);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inc-modal-progress.is-complete {
+      background-color: var(--feedback-success-soft);
+    }
+
+    .inc-modal-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-xs);
+      font-weight: var(--font-bold);
+      color: var(--feedback-warning);
+    }
+
+    .inc-modal-progress.is-complete .inc-modal-progress-top {
+      color: var(--feedback-success);
+    }
+
+    .inc-modal-progress-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .inc-modal-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .inc-modal-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--feedback-warning);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .inc-modal-progress.is-complete .inc-modal-bar-fill {
+      background-color: var(--feedback-success);
+    }
+
+    .inc-modal-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inc-modal-section-label {
+      font-size: var(--text-2xs);
+      font-weight: var(--font-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fg-muted);
+    }
+
+    .inc-toggle-missing-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: var(--text-xs);
+      font-weight: var(--font-bold);
+      cursor: pointer;
+    }
+
+    .inc-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .inc-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .inc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .inc-field.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .inc-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      color: var(--fg-secondary);
+    }
+
+    .inc-field.is-missing .inc-label {
+      color: var(--feedback-warning);
+      font-weight: var(--font-bold);
+    }
+
+    .inc-missing-flag {
+      font-size: 10.5px;
+      font-weight: var(--font-bold);
+      color: var(--feedback-warning);
+    }
+
+    .inc-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: inherit;
+      font-size: 16px; /* Prevents mobile auto-zoom */
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .inc-field.is-missing .inc-input {
+      border-color: var(--feedback-warning);
+      background-color: var(--bg-subtle);
+    }
+
+    .inc-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: var(--shadow-focus);
+    }
+
+    .inc-modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .inc-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .inc-btn-cancel {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+    }
+
+    .inc-btn-next {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--seg-active-border);
+      background-color: var(--seg-active-bg);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: var(--font-bold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .inc-btn-save {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--btn-glow-border);
+      background-color: var(--action-bg);
+      color: var(--action-fg);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: var(--font-bold);
+      box-shadow: var(--btn-glow-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .inc-btn-save svg,
+    .inc-btn-next svg {
+      color: inherit !important;
+      stroke: currentColor;
+    }
+
+    /* Toast */
+    .inc-toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1100;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--feedback-success);
+      color: var(--feedback-success);
+      box-shadow: var(--shadow-lg);
+      font-size: var(--text-xs);
+      font-weight: var(--font-bold);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inc-toast.is-visible {
+      display: inline-flex;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-shell">
+    <!-- Preview Control Bar -->
+    <div class="preview-bar">
+      <div class="preview-title-wrap">
+        <span class="preview-crest" aria-hidden="true">
+          <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+        </span>
+        <div>
+          <h1>Incomplete Details Tab — Polished Interactive Preview</h1>
+          <p>Click any row on Desktop or Mobile to update missing fields instantly or step through cases with Save &amp; Next.</p>
+        </div>
+      </div>
+      <div class="preview-controls">
+        <div class="seg-group" role="group" aria-label="Viewport Mode">
+          <button type="button" class="seg-btn active" data-stage="both" onclick="setStageMode('both')">Split View</button>
+          <button type="button" class="seg-btn" data-stage="desktop" onclick="setStageMode('desktop')">Desktop</button>
+          <button type="button" class="seg-btn" data-stage="mobile" onclick="setStageMode('mobile')">Mobile</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="Theme Switcher">
+          <button type="button" class="seg-btn active" id="themeLightBtn" onclick="setPreviewTheme('light')">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            Light
+          </button>
+          <button type="button" class="seg-btn" id="themeDarkBtn" onclick="setPreviewTheme('dark')">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            Dark
+          </button>
+        </div>
+        <button type="button" class="ctrl-reset-btn" onclick="resetDemoData()">
+          <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Cases
+        </button>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Desktop + Mobile Frames -->
+    <div class="stage-grid" id="stageGrid">
+      <!-- DESKTOP FRAME -->
+      <section class="device-frame desktop-frame" aria-label="Desktop View">
+        <div class="device-label">
+          <span class="device-label-left">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            Desktop View (Rich Register)
+          </span>
+          <span id="desktopCountMeta">4 shown</span>
+        </div>
+
+        <div class="inc-scope">
+          <div>
+            <nav class="inc-breadcrumb" aria-label="Breadcrumb">
+              <button type="button" class="inc-crumb-link" onclick="showToast('Navigates to Cases Register')">
+                <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+                Cases Register
+              </button>
+              <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <span class="inc-crumb-current">Incomplete Details</span>
+            </nav>
+            <header class="inc-head">
+              <div class="inc-title-row">
+                <span class="inc-crest" aria-hidden="true">
+                  <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                </span>
+                <div>
+                  <h2 class="inc-h1">Incomplete Details Register</h2>
+                  <div class="inc-sub"><b id="desktopTotalBadge">4 Cases</b> · Click any row to complete missing registration fields</div>
+                </div>
+              </div>
+              <div class="inc-head-actions">
+                <button type="button" class="inc-btn-ghost" onclick="resetDemoData()">
+                  <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                  Sync
+                </button>
+              </div>
+            </header>
+          </div>
+
+          <div class="inc-toolbar">
+            <div class="inc-search-wrap">
+              <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" class="inc-search-input" id="desktopSearch" placeholder="Search case no, party, court, or missing field..." oninput="syncSearch(this.value)" />
+            </div>
+            <div class="seg-group" id="desktopFilterSeg" role="group" aria-label="Filter by missing type"></div>
+          </div>
+
+          <div class="inc-table-card" id="desktopTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- MOBILE FRAME (412px Minimalistic Table) -->
+      <section class="device-frame mobile-frame" aria-label="Mobile View">
+        <div class="device-label">
+          <span class="device-label-left">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            Mobile View (412px Minimalistic)
+          </span>
+          <span id="mobileCountMeta">4 left</span>
+        </div>
+
+        <div class="inc-scope">
+          <header class="inc-head">
+            <div class="inc-title-row">
+              <span class="inc-crest" aria-hidden="true">
+                <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+              </span>
+              <div>
+                <h2 class="inc-h1">Incomplete Cases</h2>
+                <div class="inc-sub"><b id="mobileTotalBadge">4 Cases</b> · Tap row to update</div>
+              </div>
+            </div>
+          </header>
+
+          <div class="inc-search-wrap" style="flex: none;">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" class="inc-search-input" id="mobileSearch" placeholder="Search party or case..." oninput="syncSearch(this.value)" />
+          </div>
+
+          <div class="inc-table-card" id="mobileTableWrap"></div>
+        </div>
+
+        <!-- Smart Dock Clearance Mock (Matches real CaseBook Smart Dock: no Incomplete item) -->
+        <div class="mock-smart-dock" aria-hidden="true">
+          <div class="mock-dock-item">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </div>
+          <div class="mock-dock-item">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>To-Do</span>
+          </div>
+          <div class="mock-dock-item">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
+            <span>Paisa</span>
+          </div>
+          <div class="mock-dock-item">
+            <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+            <span>Cause List</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Instant Update Modal -->
+  <div class="inc-modal-backdrop" id="incModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="incModalTitle" onclick="if(event.target === this) closeModal()">
+    <div class="inc-modal">
+      <div class="inc-sheet-handle" aria-hidden="true"></div>
+      <div class="inc-modal-head">
+        <div>
+          <h3 class="inc-modal-title" id="incModalTitle">Complete Case Details</h3>
+          <p class="inc-modal-sub" id="incModalSub">Party / Court info</p>
+        </div>
+        <button type="button" class="inc-modal-close" onclick="closeModal()" aria-label="Close modal">
+          <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="incModalForm" onsubmit="handleModalSave(event, false)">
+        <div class="inc-modal-body">
+          <!-- Live Completion Meter -->
+          <div class="inc-modal-progress" id="incModalProgress">
+            <div class="inc-modal-progress-top">
+              <span class="inc-modal-progress-left">
+                <svg class="lucide" id="incProgressIcon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <span id="incMissingSummaryText">Missing: Case No., Client Phone</span>
+              </span>
+              <span id="incProgressFraction">3/7</span>
+            </div>
+            <div class="inc-modal-bar-track">
+              <div class="inc-modal-bar-fill" id="incModalBarFill" style="width: 40%;"></div>
+            </div>
+          </div>
+
+          <div class="inc-modal-filter-row">
+            <span class="inc-modal-section-label" id="incModalSectionLabel">Registration Fields</span>
+            <button type="button" class="inc-toggle-missing-btn" id="incToggleMissingBtn" onclick="toggleMissingOnly()">Show missing only</button>
+          </div>
+
+          <div class="inc-form-grid" id="incFormGrid">
+            <div class="inc-field" data-field="caseNo">
+              <label class="inc-label" for="fCaseNo">
+                <span>Case Number</span>
+                <span class="inc-missing-flag" hidden>Required</span>
+              </label>
+              <input class="inc-input" id="fCaseNo" type="text" placeholder="e.g. ST/412/2026" oninput="updateLiveModalProgress()" />
+            </div>
+
+            <div class="inc-field" data-field="caseYear">
+              <label class="inc-label" for="fCaseYear">
+                <span>Case Year</span>
+                <span class="inc-missing-flag" hidden>Required</span>
+              </label>
+              <input class="inc-input" id="fCaseYear" type="number" inputmode="numeric" placeholder="e.g. 2026" oninput="updateLiveModalProgress()" />
+            </div>
+
+            <div class="inc-field" data-field="filingDate">
+              <label class="inc-label" for="fFilingDate">
+                <span>Filing Date</span>
+                <span class="inc-missing-flag" hidden>Required</span>
+              </label>
+              <input class="inc-input" id="fFilingDate" type="date" oninput="updateLiveModalProgress()" />
+            </div>
+
+            <div class="inc-field" data-field="clientNumber">
+              <label class="inc-label" for="fClientNumber">
+                <span>Client Mobile (10-digit)</span>
+                <span class="inc-missing-flag" hidden>Required</span>
+              </label>
+              <input class="inc-input" id="fClientNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="e.g. 9876543210" oninput="updateLiveModalProgress()" />
+            </div>
+
+            <div class="inc-field criminal-only" data-field="policeStation">
+              <label class="inc-label" for="fPoliceStation">
+                <span>Police Station</span>
+                <span class="inc-missing-flag" hidden>Required</span>
+              </label>
+              <input class="inc-input" id="fPoliceStation" type="text" placeholder="e.g. Kotwali" oninput="updateLiveModalProgress()" />
+            </div>
+
+            <div class="inc-field criminal-only" data-field="crimeNumber">
+              <label class="inc-label" for="fCrimeNumber">
+                <span>Crime / FIR No.</span>
+                <span class="inc-missing-flag" hidden>Required</span>
+              </label>
+              <input class="inc-input" id="fCrimeNumber" type="text" placeholder="e.g. 148/2026" oninput="updateLiveModalProgress()" />
+            </div>
+
+            <div class="inc-field full-span criminal-only" data-field="crimeSection">
+              <label class="inc-label" for="fCrimeSection">
+                <span>Section / Act</span>
+                <span class="inc-missing-flag" hidden>Required</span>
+              </label>
+              <input class="inc-input" id="fCrimeSection" type="text" placeholder="e.g. 303(2) BNS / 138 NI Act" oninput="updateLiveModalProgress()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="inc-modal-foot">
+          <button type="button" class="inc-btn-cancel" onclick="closeModal()">Cancel</button>
+          <div class="inc-foot-actions">
+            <button type="button" class="inc-btn-next" id="incSaveNextBtn" onclick="handleModalSave(event, true)">
+              Save &amp; Next
+              <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button type="submit" class="inc-btn-save">
+              <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Save
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="inc-toast" id="incToast" role="status" aria-live="polite">
+    <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    <span id="incToastText">Case updated!</span>
+  </div>
+
+  <script>
+    const INITIAL_CASES = [
+      {
+        id: 'c1',
+        caseNo: 'PENDING-014',
+        caseYear: '',
+        caseType: 'state',
+        partyName: 'State vs. Ramesh Verma',
+        courtName: 'CJM Court, Room 3',
+        filingDate: '',
+        clientNumber: '1234567890',
+        policeStation: '',
+        crimeNumber: '000',
+        crimeSection: 'To be updated'
+      },
+      {
+        id: 'c2',
+        caseNo: 'CS/208/2026',
+        caseYear: '2026',
+        caseType: 'civil',
+        partyName: 'Mahesh Gupta vs. Suman Devi',
+        courtName: 'Civil Judge (Sr. Div.)',
+        filingDate: '2026-02-14',
+        clientNumber: '',
+        policeStation: '',
+        crimeNumber: '',
+        crimeSection: ''
+      },
+      {
+        id: 'c3',
+        caseNo: 'CR/',
+        caseYear: '2026',
+        caseType: 'complaint',
+        partyName: 'Anil Sharma vs. K.K. Traders',
+        courtName: 'ACJM-II Court',
+        filingDate: '2026-03-01',
+        clientNumber: '9826011223',
+        policeStation: 'Madhoganj',
+        crimeNumber: '',
+        crimeSection: 'Pending'
+      },
+      {
+        id: 'c4',
+        caseNo: 'BAIL/89/2026',
+        caseYear: '2026',
+        caseType: 'criminal',
+        partyName: 'Vikram Singh vs. State',
+        courtName: 'Sessions Judge, Hall 1',
+        filingDate: '',
+        clientNumber: '9988776655',
+        policeStation: '',
+        crimeNumber: '412/2026',
+        crimeSection: '309(4) BNS'
+      }
+    ];
+
+    let cases = JSON.parse(JSON.stringify(INITIAL_CASES));
+    let searchQuery = '';
+    let activeFilter = 'all';
+    let sortKey = 'missing';
+    let sortDir = 'desc';
+    let editingCaseId = null;
+    let showMissingOnlyMode = false;
+
+    function getTotalFieldsForCase(c) {
+      const t = String(c.caseType || '').trim().toLowerCase();
+      if (t === 'state' || t === 'criminal') return 7;
+      if (t === 'misc_criminal' || t === 'complaint') return 6;
+      return 4;
+    }
+
+    // Mirrors services/caseService.js -> getCaseMissingFields(c)
+    function getMissingFields(c) {
+      const missing = [];
+      const cn = String(c.caseNo || '').trim();
+      if (!cn || /pending/i.test(cn) || cn.endsWith('-') || cn.endsWith('/') || !/\d/.test(cn)) {
+        missing.push({ key: 'caseNo', label: 'Case No.' });
+      }
+      if (!String(c.caseYear || '').trim()) {
+        missing.push({ key: 'caseYear', label: 'Year' });
+      }
+      const fd = String(c.filingDate || '').trim();
+      if (!fd || fd === '—' || fd === '-') {
+        missing.push({ key: 'filingDate', label: 'Filing Date' });
+      }
+      const ph = String(c.clientNumber || '').trim();
+      if (!ph || ph === '1234567890' || ph === '1231567890' || /^0+$/.test(ph) || ph.replace(/\D/g, '').length < 10) {
+        missing.push({ key: 'clientNumber', label: 'Client Phone' });
+      }
+      const t = String(c.caseType || '').trim().toLowerCase();
+      if (t === 'state' || t === 'criminal' || t === 'misc_criminal' || t === 'complaint') {
+        if (!String(c.policeStation || '').trim()) {
+          missing.push({ key: 'policeStation', label: 'Police Station' });
+        }
+        const sec = String(c.crimeSection || '').trim();
+        if (!sec || /to be updated|updated soon|pending/i.test(sec)) {
+          missing.push({ key: 'crimeSection', label: 'Section' });
+        }
+        if ((t === 'state' || t === 'criminal')) {
+          const cr = String(c.crimeNumber || '').trim();
+          if (!cr || /^0+$/.test(cr) || /to be updated|pending/i.test(cr)) {
+            missing.push({ key: 'crimeNumber', label: 'Crime No.' });
+          }
+        }
+      }
+      return missing;
+    }
+
+    function getFilteredCases() {
+      const list = cases
+        .map(c => ({
+          ...c,
+          missing: getMissingFields(c),
+          totalFields: getTotalFieldsForCase(c)
+        }))
+        .filter(c => c.missing.length > 0)
+        .filter(c => {
+          if (activeFilter === 'phone') return c.missing.some(m => m.key === 'clientNumber');
+          if (activeFilter === 'caseno') return c.missing.some(m => m.key === 'caseNo' || m.key === 'caseYear');
+          if (activeFilter === 'criminal') return c.missing.some(m => ['policeStation', 'crimeNumber', 'crimeSection'].includes(m.key));
+          return true;
+        })
+        .filter(c => {
+          if (!searchQuery) return true;
+          const q = searchQuery.toLowerCase();
+          return (
+            c.partyName.toLowerCase().includes(q) ||
+            c.caseNo.toLowerCase().includes(q) ||
+            c.courtName.toLowerCase().includes(q) ||
+            c.missing.some(m => m.label.toLowerCase().includes(q))
+          );
+        });
+
+      list.sort((a, b) => {
+        let cmp = 0;
+        if (sortKey === 'party') cmp = a.partyName.localeCompare(b.partyName);
+        else if (sortKey === 'court') cmp = a.courtName.localeCompare(b.courtName);
+        else cmp = a.missing.length - b.missing.length;
+        return sortDir === 'asc' ? cmp : -cmp;
+      });
+
+      return list;
+    }
+
+    function toggleSort(key) {
+      if (sortKey === key) {
+        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortKey = key;
+        sortDir = key === 'missing' ? 'desc' : 'asc';
+      }
+      renderAll();
+    }
+
+    function renderFilterSegments() {
+      const allIncomplete = cases.map(c => ({ ...c, missing: getMissingFields(c) })).filter(c => c.missing.length > 0);
+      const countAll = allIncomplete.length;
+      const countPhone = allIncomplete.filter(c => c.missing.some(m => m.key === 'clientNumber')).length;
+      const countCaseNo = allIncomplete.filter(c => c.missing.some(m => m.key === 'caseNo' || m.key === 'caseYear')).length;
+      const countCrim = allIncomplete.filter(c => c.missing.some(m => ['policeStation', 'crimeNumber', 'crimeSection'].includes(m.key))).length;
+
+      const items = [
+        { key: 'all', label: 'All', val: countAll },
+        { key: 'phone', label: 'No Phone', val: countPhone },
+        { key: 'caseno', label: 'No Case No.', val: countCaseNo },
+        { key: 'criminal', label: 'FIR / Sec', val: countCrim }
+      ];
+
+      document.getElementById('desktopFilterSeg').innerHTML = items.map(item => `
+        <button type="button" class="seg-btn ${activeFilter === item.key ? 'active' : ''}" onclick="setFilter('${item.key}')">
+          <span>${item.label}</span>
+          <span style="opacity:0.75;">(${item.val})</span>
+        </button>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderFilterSegments();
+      const list = getFilteredCases();
+      const totalIncomplete = cases.filter(c => getMissingFields(c).length > 0).length;
+
+      document.getElementById('desktopTotalBadge').textContent = `${totalIncomplete} Case${totalIncomplete === 1 ? '' : 's'}`;
+      document.getElementById('mobileTotalBadge').textContent = `${totalIncomplete} Case${totalIncomplete === 1 ? '' : 's'}`;
+      document.getElementById('desktopCountMeta').textContent = `${list.length} shown`;
+      document.getElementById('mobileCountMeta').textContent = `${list.length} left`;
+
+      const desktopWrap = document.getElementById('desktopTableWrap');
+      const mobileWrap = document.getElementById('mobileTableWrap');
+
+      if (list.length === 0) {
+        const emptyHtml = `
+          <div class="inc-empty">
+            <div class="inc-empty-icon">
+              <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            </div>
+            <h3>All Shown Cases Complete</h3>
+            <p>No pending registration details match your current filter.</p>
+          </div>
+        `;
+        desktopWrap.innerHTML = emptyHtml;
+        mobileWrap.innerHTML = emptyHtml;
+        return;
+      }
+
+      // Desktop Rich Table
+      desktopWrap.innerHTML = `
+        <table class="inc-table">
+          <thead>
+            <tr>
+              <th>
+                <button type="button" class="inc-sort-btn" onclick="toggleSort('party')">
+                  Case &amp; Party
+                  <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                </button>
+              </th>
+              <th>
+                <button type="button" class="inc-sort-btn" onclick="toggleSort('court')">
+                  Court
+                  <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                </button>
+              </th>
+              <th>
+                <button type="button" class="inc-sort-btn" onclick="toggleSort('missing')">
+                  Missing Details
+                  <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                </button>
+              </th>
+              <th style="width:124px; text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(c => {
+              const filled = c.totalFields - c.missing.length;
+              const pct = Math.round((filled / c.totalFields) * 100);
+              return `
+                <tr onclick="openModal('${c.id}')">
+                  <td>
+                    <div class="case-title-main">${c.partyName}</div>
+                    <div class="case-sub-line">
+                      <span>${c.caseNo || 'Pending No.'}</span>
+                      <span>·</span>
+                      <span class="case-type-tag">${c.caseType}</span>
+                    </div>
+                  </td>
+                  <td>${c.courtName}</td>
+                  <td>
+                    <div class="missing-inline-text">${c.missing.map(m => m.label).join(' · ')}</div>
+                    <div class="progress-row">
+                      <div class="progress-track"><div class="progress-fill ${pct >= 65 ? 'is-good' : ''}" style="width:${pct}%"></div></div>
+                      <span class="progress-label">${filled}/${c.totalFields} filled</span>
+                    </div>
+                  </td>
+                  <td style="text-align:right;">
+                    <button type="button" class="act-complete-btn" onclick="event.stopPropagation(); openModal('${c.id}')">
+                      <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      Complete
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+
+      // Mobile Minimalistic Table (Party/Case + Missing Count + Chevron)
+      mobileWrap.innerHTML = `
+        <table class="inc-mobile-table">
+          <thead>
+            <tr>
+              <th>Case &amp; Party</th>
+              <th class="col-missing">Missing</th>
+              <th class="col-chevron" aria-label="Open"></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(c => `
+              <tr class="${c.missing.length >= 3 ? 'is-urgent-missing' : ''}" onclick="openModal('${c.id}')">
+                <td>
+                  <div class="m-case-name">${c.partyName}</div>
+                  <div class="m-case-meta">${c.caseNo || 'Pending No.'} · ${c.courtName}</div>
+                </td>
+                <td class="m-missing-cell">
+                  <span class="m-missing-hint">${c.missing.length} missing</span>
+                  <span class="m-missing-sub">${c.missing[0].label}${c.missing.length > 1 ? ` +${c.missing.length - 1}` : ''}</span>
+                </td>
+                <td class="m-chevron-cell">
+                  <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="m-table-foot">
+          <span>Tap any row to complete</span>
+          <span>${list.length} pending</span>
+        </div>
+      `;
+    }
+
+    function readDraftFromModal(baseCase) {
+      return {
+        ...baseCase,
+        caseNo: document.getElementById('fCaseNo').value.trim(),
+        caseYear: document.getElementById('fCaseYear').value.trim(),
+        filingDate: document.getElementById('fFilingDate').value.trim(),
+        clientNumber: document.getElementById('fClientNumber').value.trim(),
+        policeStation: document.getElementById('fPoliceStation').value.trim(),
+        crimeNumber: document.getElementById('fCrimeNumber').value.trim(),
+        crimeSection: document.getElementById('fCrimeSection').value.trim()
+      };
+    }
+
+    function updateLiveModalProgress() {
+      const baseCase = cases.find(item => item.id === editingCaseId);
+      if (!baseCase) return;
+
+      const draft = readDraftFromModal(baseCase);
+      const missing = getMissingFields(draft);
+      const missingKeys = new Set(missing.map(m => m.key));
+      const total = getTotalFieldsForCase(draft);
+      const filled = total - missing.length;
+      const pct = Math.round((filled / total) * 100);
+
+      const progBox = document.getElementById('incModalProgress');
+      const isComplete = missing.length === 0;
+      progBox.classList.toggle('is-complete', isComplete);
+
+      document.getElementById('incMissingSummaryText').textContent = isComplete
+        ? 'All required registration fields complete!'
+        : `Missing: ${missing.map(m => m.label).join(', ')}`;
+      document.getElementById('incProgressFraction').textContent = `${filled}/${total} fields`;
+      document.getElementById('incModalBarFill').style.width = `${pct}%`;
+
+      document.querySelectorAll('#incFormGrid .inc-field').forEach(el => {
+        const key = el.getAttribute('data-field');
+        const isMiss = missingKeys.has(key);
+        el.classList.toggle('is-missing', isMiss);
+        const flag = el.querySelector('.inc-missing-flag');
+        if (flag) flag.hidden = !isMiss;
+      });
+    }
+
+    function applyMissingOnlyFilter() {
+      const baseCase = cases.find(item => item.id === editingCaseId);
+      if (!baseCase) return;
+      const initialMissingKeys = new Set(getMissingFields(baseCase).map(m => m.key));
+      const isCriminal = ['state', 'criminal', 'misc_criminal', 'complaint'].includes(baseCase.caseType.toLowerCase());
+
+      document.querySelectorAll('#incFormGrid .inc-field').forEach(el => {
+        const isCrimField = el.classList.contains('criminal-only');
+        if (isCrimField && !isCriminal) {
+          el.style.display = 'none';
+          return;
+        }
+        const key = el.getAttribute('data-field');
+        if (showMissingOnlyMode && !initialMissingKeys.has(key)) {
+          el.style.display = 'none';
+        } else {
+          el.style.display = 'flex';
+        }
+      });
+
+      document.getElementById('incToggleMissingBtn').textContent =
+        showMissingOnlyMode ? 'Show all fields' : 'Show missing only';
+    }
+
+    function toggleMissingOnly() {
+      showMissingOnlyMode = !showMissingOnlyMode;
+      applyMissingOnlyFilter();
+    }
+
+    function openModal(id) {
+      const c = cases.find(item => item.id === id);
+      if (!c) return;
+      editingCaseId = id;
+      showMissingOnlyMode = false;
+
+      const missing = getMissingFields(c);
+      document.getElementById('incModalTitle').textContent = c.partyName;
+      document.getElementById('incModalSub').textContent = `${c.courtName} · ${c.caseType.toUpperCase()}`;
+
+      document.getElementById('fCaseNo').value = /pending/i.test(c.caseNo) ? '' : c.caseNo;
+      document.getElementById('fCaseYear').value = c.caseYear;
+      document.getElementById('fFilingDate').value = c.filingDate;
+      document.getElementById('fClientNumber').value = c.clientNumber === '1234567890' ? '' : c.clientNumber;
+      document.getElementById('fPoliceStation').value = c.policeStation;
+      document.getElementById('fCrimeNumber').value = c.crimeNumber === '000' ? '' : c.crimeNumber;
+      document.getElementById('fCrimeSection').value = /to be updated|pending/i.test(c.crimeSection) ? '' : c.crimeSection;
+
+      const remainingIncomplete = cases.filter(item => item.id !== id && getMissingFields(item).length > 0).length;
+      document.getElementById('incSaveNextBtn').style.display = remainingIncomplete > 0 ? 'inline-flex' : 'none';
+
+      applyMissingOnlyFilter();
+      updateLiveModalProgress();
+
+      document.getElementById('incModalBackdrop').classList.add('is-open');
+
+      if (missing.length > 0) {
+        const firstMissingEl = document.querySelector(`#incFormGrid .inc-field[data-field="${missing[0].key}"] .inc-input`);
+        if (firstMissingEl) setTimeout(() => firstMissingEl.focus(), 80);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('incModalBackdrop').classList.remove('is-open');
+      editingCaseId = null;
+    }
+
+    function handleModalSave(e, openNext) {
+      if (e) e.preventDefault();
+      const idx = cases.findIndex(item => item.id === editingCaseId);
+      if (idx === -1) return;
+
+      cases[idx] = readDraftFromModal(cases[idx]);
+      const remaining = getMissingFields(cases[idx]);
+      const party = cases[idx].partyName;
+
+      renderAll();
+
+      if (remaining.length === 0) {
+        showToast(`${party} completed & removed from Incomplete list!`);
+      } else {
+        showToast(`${party} updated (${remaining.length} field${remaining.length > 1 ? 's' : ''} still pending)`);
+      }
+
+      if (openNext) {
+        const nextList = getFilteredCases().filter(item => item.id !== cases[idx].id);
+        if (nextList.length > 0) {
+          openModal(nextList[0].id);
+          return;
+        }
+      }
+      closeModal();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('incToast');
+      document.getElementById('incToastText').textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(window.__incToastTimer);
+      window.__incToastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+    }
+
+    function syncSearch(val) {
+      searchQuery = val.trim();
+      document.getElementById('desktopSearch').value = val;
+      document.getElementById('mobileSearch').value = val;
+      renderAll();
+    }
+
+    function setFilter(f) {
+      activeFilter = f;
+      renderAll();
+    }
+
+    function setStageMode(mode) {
+      const grid = document.getElementById('stageGrid');
+      grid.classList.remove('mode-desktop', 'mode-mobile');
+      if (mode === 'desktop') grid.classList.add('mode-desktop');
+      if (mode === 'mobile') grid.classList.add('mode-mobile');
+      document.querySelectorAll('[data-stage]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-stage') === mode);
+      });
+    }
+
+    function setPreviewTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeLightBtn').classList.toggle('active', theme === 'light');
+      document.getElementById('themeDarkBtn').classList.toggle('active', theme === 'dark');
+    }
+
+    function resetDemoData() {
+      cases = JSON.parse(JSON.stringify(INITIAL_CASES));
+      searchQuery = '';
+      activeFilter = 'all';
+      document.getElementById('desktopSearch').value = '';
+      document.getElementById('mobileSearch').value = '';
+      renderAll();
+      showToast('Sample incomplete cases restored');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && editingCaseId) closeModal();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

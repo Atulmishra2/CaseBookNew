@@ -1142,10 +1142,20 @@ body.dark :is(#transfer, [data-transfer-scope]) .view-btn.active {
   }
 
   :is(#transfer, [data-transfer-scope]) .transfer-nav-bar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-1-5);
-    overflow-x: visible;
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  :is(#transfer, [data-transfer-scope]) .transfer-nav-bar::-webkit-scrollbar {
+    display: none;
   }
 
   :is(#transfer, [data-transfer-scope]) .transfer-nav-tab-btn,
@@ -1159,11 +1169,12 @@ body.dark :is(#transfer, [data-transfer-scope]) .view-btn.active {
   }
 
   :is(#transfer, [data-transfer-scope]) .transfer-nav-tab-btn {
-    width: 100%;
+    flex: 0 0 auto;
+    width: auto;
     justify-content: center;
-    padding: var(--space-2) var(--space-2);
-    font-size: var(--text-xs);
-    white-space: normal;
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
     text-align: center;
     min-width: 0;
   }
