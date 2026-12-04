@@ -627,6 +627,52 @@ function getCourtDropdownOptions(selectedCourt) {
         ? getDeletedCourtsSet()
         : new Set();
 
+  const enrichedList =
+    typeof window !== "undefined" && typeof window.getEnrichedCourtsList === "function"
+      ? window.getEnrichedCourtsList()
+      : [];
+
+  if (Array.isArray(enrichedList) && enrichedList.length > 0) {
+    const groups = new Map();
+    const seen = new Set();
+    enrichedList.forEach((court) => {
+      const name = String(court?.court_name || "").trim();
+      if (!name) return;
+      const lower = name.toLowerCase();
+      if (seen.has(lower)) return;
+      if (deletedSet.has(lower) && !(selectedCourt && lower === selectedCourt.toLowerCase())) return;
+      seen.add(lower);
+
+      const cadre = String(court.cadre || "Other / General Courts").trim() || "Other / General Courts";
+      if (!groups.has(cadre)) groups.set(cadre, []);
+      const code = court.short_code ? `[${court.short_code}] ` : "";
+      const title = court.civil_title || name;
+      const vacantTag = court.status === "VACANT" ? " (Vacant)" : "";
+      const isSel = selectedCourt && lower === selectedCourt.trim().toLowerCase();
+      groups
+        .get(cadre)
+        .push(
+          `<option value="${escapeHtml(name)}" ${isSel ? "selected" : ""}>${escapeHtml(`${code}${title}${vacantTag}`)}</option>`
+        );
+    });
+
+    if (selectedCourt && selectedCourt.trim() && !seen.has(selectedCourt.trim().toLowerCase())) {
+      const sc = selectedCourt.trim();
+      if (!groups.has("Other / General Courts")) groups.set("Other / General Courts", []);
+      groups
+        .get("Other / General Courts")
+        .push(`<option value="${escapeHtml(sc)}" selected>${escapeHtml(sc)}</option>`);
+    }
+
+    let html = "";
+    groups.forEach((optsHtml, cadreLabel) => {
+      if (optsHtml.length > 0) {
+        html += `<optgroup label="${escapeHtml(cadreLabel)}">${optsHtml.join("")}</optgroup>`;
+      }
+    });
+    return html;
+  }
+
   const sourceCourts =
     typeof window !== "undefined" && Array.isArray(window.courts) && window.courts.length > 0
       ? window.courts
@@ -636,7 +682,7 @@ function getCourtDropdownOptions(selectedCourt) {
         ? window.allCourts
         : typeof courts !== "undefined" && Array.isArray(courts)
           ? courts
-          : ["District Court", "Civil Judge (SD)", "High Court", "Chief Judicial Magistrate"];
+          : [];
 
   const uniqueCourts = new Set();
   sourceCourts.forEach((c) => {
@@ -1074,12 +1120,21 @@ function initCaseHubDropdown(containerId, selectId, onSelectCallback) {
   function filterOptions(searchTerm = "") {
     const term = searchTerm.toLowerCase().trim();
     let visibleCount = 0;
+    const groupVis = {};
     listEl.querySelectorAll(".custom-dropdown-item").forEach((item) => {
       const text = (item.textContent || "").toLowerCase();
       const val = (item.getAttribute("data-value") || "").toLowerCase();
       const match = !term || text.includes(term) || val.includes(term);
       item.style.display = match ? "" : "none";
-      if (match) visibleCount++;
+      if (match) {
+        visibleCount++;
+        const grp = item.getAttribute("data-group");
+        if (grp) groupVis[grp] = true;
+      }
+    });
+    listEl.querySelectorAll(".custom-dropdown-group-label").forEach((hdr) => {
+      const grp = hdr.getAttribute("data-group");
+      hdr.style.display = !term || (grp && groupVis[grp]) ? "" : "none";
     });
     if (emptyState) {
       emptyState.classList.toggle("hidden", visibleCount > 0);
@@ -1090,8 +1145,9 @@ function initCaseHubDropdown(containerId, selectId, onSelectCallback) {
     const safe = (typeof escapeHtml === "function")
       ? escapeHtml(rawText)
       : rawText;
-    const match = safe.match(/^(.*?)\s*(\([^)]+\))$/);
-    if (!match || !match[1]) return safe;
+    const withCodeTag = safe.replace(/^(\[[^\]]+\]\s+)/, '<span class="court-short-code-tag">$1</span>');
+    const match = withCodeTag.match(/^(.*?)\s*(\([^)]+\))$/);
+    if (!match || !match[1]) return withCodeTag;
     return `<span class="dropdown-text-main">${match[1]}</span><span class="dropdown-text-sub">${match[2]}</span>`;
   }
 
@@ -1107,13 +1163,14 @@ function initCaseHubDropdown(containerId, selectId, onSelectCallback) {
     }
     if (emptyState) emptyState.classList.add("hidden");
 
-    options.forEach((opt) => {
+    const appendOptItem = (opt, groupKey = "") => {
       const li = document.createElement("li");
       const isSelected = opt.value === selectedVal;
       li.className = `custom-dropdown-item ${isSelected ? "selected" : ""}`;
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", isSelected ? "true" : "false");
       li.setAttribute("data-value", opt.value);
+      if (groupKey) li.setAttribute("data-group", groupKey);
 
       const formattedHtml = formatDropdownTextHtml(opt.textContent || opt.value);
 
@@ -1138,6 +1195,25 @@ function initCaseHubDropdown(containerId, selectId, onSelectCallback) {
       });
 
       listEl.appendChild(li);
+    };
+
+    let groupIdx = 0;
+    Array.from(select.children).forEach((child) => {
+      if (child.tagName === "OPTGROUP") {
+        const groupOpts = Array.from(child.querySelectorAll("option"));
+        if (groupOpts.length === 0) return;
+        groupIdx++;
+        const grpKey = `hub-grp-${groupIdx}`;
+        const hdr = document.createElement("li");
+        hdr.className = "custom-dropdown-group-label";
+        hdr.setAttribute("role", "presentation");
+        hdr.setAttribute("data-group", grpKey);
+        hdr.textContent = child.label || "";
+        listEl.appendChild(hdr);
+        groupOpts.forEach((opt) => appendOptItem(opt, grpKey));
+      } else if (child.tagName === "OPTION") {
+        appendOptItem(child, "");
+      }
     });
 
     const curOpt = select.options[select.selectedIndex];
@@ -1315,6 +1391,28 @@ function initCaseHubAddCustomDropdowns() {
 window.initCaseHubAddCustomDropdowns = initCaseHubAddCustomDropdowns;
 window.initCaseHubDropdown = initCaseHubDropdown;
 window.renderCaseHubCustomDropdownHtml = renderCaseHubCustomDropdownHtml;
+
+if (typeof window !== "undefined" && !window._hubCourtSyncBound) {
+  window._hubCourtSyncBound = true;
+  const syncHubCourts = () => {
+    [
+      { selId: "hubAdd_court", dropId: "hubAdd_courtDropdown" },
+      { selId: "hubUpd_court", dropId: "hubUpd_courtDropdown" }
+    ].forEach(({ selId, dropId }) => {
+      const sel = document.getElementById(selId);
+      const drop = document.getElementById(dropId);
+      if (!sel) return;
+      const cur = sel.value || "";
+      sel.innerHTML = `<option value="">-- Select Court --</option>${getCourtDropdownOptions(cur)}`;
+      if (cur) sel.value = cur;
+      if (drop && typeof drop._syncFromSelect === "function") {
+        drop._syncFromSelect();
+      }
+    });
+  };
+  window.addEventListener("casebook:data-synced", syncHubCourts);
+  window.addEventListener("casebook:courts-updated", syncHubCourts);
+}
 
 function renderCaseHubAddForm(caseType) {
   window.renderCaseHubAddForm = renderCaseHubAddForm;

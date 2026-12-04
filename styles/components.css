@@ -2640,3 +2640,27 @@ body.dark .act.act-passover:hover,
   border-top: 1px solid var(--border-subtle);
   flex-wrap: wrap;
 }
+
+/* Custom Dropdown Cadre Group Headers */
+.custom-dropdown-group-label {
+  padding: 6px 10px 4px;
+  font-size: var(--text-2xs, 11px);
+  font-weight: var(--font-bold, 700);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-muted);
+  user-select: none;
+  pointer-events: none;
+}
+
+.custom-dropdown-group-label:not(:first-child) {
+  margin-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 8px;
+}
+
+@media (min-width: 769px) {
+  .court-short-code-tag {
+    display: none;
+  }
+}

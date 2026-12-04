@@ -2174,17 +2174,31 @@ function initCustomDropdown(containerId, selectId, onSelectCallback) {
   function filterOptions(searchTerm = "") {
     const term = searchTerm.toLowerCase().trim();
     let visibleCount = 0;
+    const groupVisibility = {};
     listEl.querySelectorAll(".custom-dropdown-item").forEach((item) => {
       const text = (item.textContent || "").toLowerCase();
       const val = (item.getAttribute("data-value") || "").toLowerCase();
       const match = !term || text.includes(term) || val.includes(term);
       item.style.display = match ? "" : "none";
-      if (match) visibleCount++;
+      if (match) {
+        visibleCount++;
+        const grp = item.getAttribute("data-group");
+        if (grp) groupVisibility[grp] = true;
+      }
+    });
+    listEl.querySelectorAll(".custom-dropdown-group-label").forEach((hdr) => {
+      const grp = hdr.getAttribute("data-group");
+      hdr.style.display = !term || (grp && groupVisibility[grp]) ? "" : "none";
     });
     if (emptyState) {
       emptyState.classList.toggle("hidden", visibleCount > 0);
     }
   }
+
+  const formatOptHtml = (raw) => {
+    const safe = (typeof escapeHtml === "function") ? escapeHtml(raw) : String(raw || "");
+    return safe.replace(/^(\[[^\]]+\]\s+)/, '<span class="court-short-code-tag">$1</span>');
+  };
 
   function renderOptions() {
     if (!listEl) return;
@@ -2198,25 +2212,26 @@ function initCustomDropdown(containerId, selectId, onSelectCallback) {
     }
     if (emptyState) emptyState.classList.add("hidden");
 
-    options.forEach((opt) => {
+    const appendOptionItem = (opt, groupKey = "") => {
       const li = document.createElement("li");
       const isSelected = opt.value === selectedVal;
       li.className = `custom-dropdown-item ${isSelected ? "selected" : ""}`;
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", isSelected ? "true" : "false");
       li.setAttribute("data-value", opt.value);
+      if (groupKey) li.setAttribute("data-group", groupKey);
 
-      const safeText = (typeof escapeHtml === "function") ? escapeHtml(opt.textContent || opt.value) : (opt.textContent || opt.value);
+      const safeHtml = formatOptHtml(opt.textContent || opt.value);
 
       li.innerHTML = `
-        <span class="truncate">${safeText}</span>
+        <span class="truncate">${safeHtml}</span>
         ${isSelected ? '<svg class="lucide lucide-check w-4 h-4 checkmark custom-dropdown-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
       `;
 
       li.addEventListener("click", (e) => {
         e.stopPropagation();
         select.value = opt.value;
-        if (labelEl) labelEl.textContent = opt.textContent;
+        if (labelEl) labelEl.innerHTML = formatOptHtml(opt.textContent || opt.value);
         closeDropdown();
         renderOptions();
 
@@ -2229,11 +2244,30 @@ function initCustomDropdown(containerId, selectId, onSelectCallback) {
       });
 
       listEl.appendChild(li);
+    };
+
+    let groupIdx = 0;
+    Array.from(select.children).forEach((child) => {
+      if (child.tagName === "OPTGROUP") {
+        const groupOpts = Array.from(child.querySelectorAll("option"));
+        if (groupOpts.length === 0) return;
+        groupIdx++;
+        const grpKey = `grp-${groupIdx}`;
+        const hdr = document.createElement("li");
+        hdr.className = "custom-dropdown-group-label";
+        hdr.setAttribute("role", "presentation");
+        hdr.setAttribute("data-group", grpKey);
+        hdr.textContent = child.label || "";
+        listEl.appendChild(hdr);
+        groupOpts.forEach((opt) => appendOptionItem(opt, grpKey));
+      } else if (child.tagName === "OPTION") {
+        appendOptionItem(child, "");
+      }
     });
 
     const curOpt = select.options[select.selectedIndex];
     if (labelEl && curOpt) {
-      labelEl.textContent = curOpt.textContent;
+      labelEl.innerHTML = formatOptHtml(curOpt.textContent || curOpt.value);
     }
 
     if (searchInput && searchInput.value) {
@@ -2250,7 +2284,7 @@ function initCustomDropdown(containerId, selectId, onSelectCallback) {
     }
     const curOpt = select.options[select.selectedIndex];
     if (labelEl && curOpt) {
-      labelEl.textContent = curOpt.textContent;
+      labelEl.innerHTML = formatOptHtml(curOpt.textContent || curOpt.value);
     }
     renderOptions();
   };

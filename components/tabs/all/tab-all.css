@@ -586,7 +586,7 @@
 :is(#all, [data-all-scope]) .color-complaint.active { border-color: var(--danger-rose); color: var(--danger-rose); background: rgba(225, 29, 72, 0.1); }
 :is(#all, [data-all-scope]) .color-waiting-filing.active { border-color: var(--accent); color: var(--accent); background: rgba(217, 119, 6, 0.1); }
 
-/* ─── 4. SEARCH + FILTER CONTROLS TOOLBAR ──────────────────────── */
+/* ─── 4. SEARCH + FILTER CONTROLS TOOLBAR (Desktop Floating Full-Width Row / Mobile Card) ── */
 :is(#all, [data-all-scope]) .all-cases-filter-bar,
 .all-cases-container .all-cases-filter-bar {
   display: flex;
@@ -745,18 +745,19 @@
   font-weight: 700;
 }
 
-/* Filter Popup */
+/* Desktop Floating Full-Width Filter Row */
 :is(#all, [data-all-scope]) .filter-popup,
 .all-cases-container .filter-popup {
   position: absolute;
   top: calc(100% + 8px);
+  left: 0;
   right: 0;
-  width: 320px;
+  width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xl, 14px);
   box-shadow: var(--shadow-xl, 0 20px 40px rgba(0, 0, 0, 0.14));
-  padding: 18px;
+  padding: 16px 18px;
   z-index: 100;
   display: none;
 }
@@ -768,25 +769,21 @@
 }
 
 @keyframes filterPopupSlideDown {
-  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  from { opacity: 0; transform: translateY(-8px) scale(0.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+:is(#all, [data-all-scope]) .filter-form,
+.all-cases-container .filter-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+  gap: 12px;
+  align-items: end;
 }
 
 :is(#all, [data-all-scope]) .filter-form-header,
 .all-cases-container .filter-form-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-:is(#all, [data-all-scope]) .filter-form-title,
-.all-cases-container .filter-form-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--fg-primary);
+  display: none;
 }
 
 :is(#all, [data-all-scope]) .filter-reset,
@@ -799,22 +796,76 @@
   cursor: pointer;
 }
 
+:is(#all, [data-all-scope]) .filter-reset-desktop,
+.all-cases-container .filter-reset-desktop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+:is(#all, [data-all-scope]) .filter-reset-desktop:hover,
+.all-cases-container .filter-reset-desktop:hover {
+  color: var(--fg-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-surface-hover);
+}
+
+:is(#all, [data-all-scope]) .filter-reset-desktop svg,
+.all-cases-container .filter-reset-desktop svg {
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+:is(#all, [data-all-scope]) .filter-apply,
+.all-cases-container .filter-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--btn-glow-border);
+  background: var(--action-bg);
+  color: var(--action-fg);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: var(--btn-glow-shadow);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
 :is(#all, [data-all-scope]) .form-group,
 .all-cases-container .form-group {
-  margin-bottom: 14px;
+  margin-bottom: 0;
+  min-width: 0;
 }
 
 :is(#all, [data-all-scope]) .form-label,
 .all-cases-container .form-label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--fg-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
+  white-space: nowrap;
 }
 
 :is(#all, [data-all-scope]) .custom-dropdown,
@@ -2175,6 +2226,12 @@ body.dark :is(#all, [data-all-scope]) table#allCasesTable thead th,
   border-color: var(--border-default);
 }
 
+[data-theme="dark"] :is(#all, [data-all-scope]) .filter-reset-desktop {
+  background: var(--bg-subtle);
+  border-color: var(--border-default);
+  color: var(--fg-secondary);
+}
+
 [data-theme="dark"] :is(#all, [data-all-scope]) .table-top,
 [data-theme="dark"] :is(#all, [data-all-scope]) .pagination {
   background: var(--bg-surface-raised);
@@ -2336,6 +2393,48 @@ html.dark :is(#all, [data-all-scope]) .case-remark-count-badge {
 
   :is(#all, [data-all-scope]) .filter-btn,
   .all-cases-container .filter-btn {
+    min-height: 44px;
+  }
+
+  :is(#all, [data-all-scope]) .filter-reset-desktop,
+  .all-cases-container .filter-reset-desktop {
+    display: none;
+  }
+
+  /* Restore previous mobile filter popup card design */
+  :is(#all, [data-all-scope]) .filter-popup,
+  .all-cases-container .filter-popup {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 18px;
+  }
+
+  :is(#all, [data-all-scope]) .filter-form,
+  .all-cases-container .filter-form {
+    display: block;
+  }
+
+  :is(#all, [data-all-scope]) .filter-form-header,
+  .all-cases-container .filter-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  :is(#all, [data-all-scope]) .form-group,
+  .all-cases-container .form-group {
+    margin-bottom: 14px;
+  }
+
+  :is(#all, [data-all-scope]) .filter-apply,
+  .all-cases-container .filter-apply {
+    width: 100%;
     min-height: 44px;
   }
 

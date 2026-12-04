@@ -404,64 +404,12 @@ var isSupabaseConfigured = (typeof window !== 'undefined' && typeof window.isSup
 // Dataset arrays (hydrated live from Supabase or user entries)
 var defaultFallbackCases = [];
 
-// Master 24 Audited Lakhimpur Kheri Courts with Dual Naming & Cadres
-var auditedCourtsData = [
-  { id: 11, court_name: "District and Sessions Judge, Lakhimpur Kheri", short_code: "DJ", civil_title: "District and Sessions Judge", criminal_title: "Sessions Judge", cadre: "District Judge", status: "ACTIVE", remarks: "" },
-  { id: 12, court_name: "Addl. District and Sessions Judge Court No. 1", short_code: "ADJ-1", civil_title: "Addl. District and Sessions Judge Court No. 1", criminal_title: "Addl. Sessions Judge Court No. 1", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "" },
-  { id: 13, court_name: "Special Judge (E.C. Act) / Addl. District Judge", short_code: "ADJ-EC", civil_title: "Special Judge (E.C. Act) / Addl. District Judge", criminal_title: "Special Judge (E.C. Act) / Addl. Sessions Judge", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "" },
-  { id: 14, court_name: "Addl. District and Sessions Judge Court No. 2", short_code: "ADJ-2", civil_title: "Addl. District and Sessions Judge Court No. 2", criminal_title: "Addl. Sessions Judge Court No. 2", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "" },
-  { id: 15, court_name: "Exclusive Special Judge SC/ST Act", short_code: "ADJ-SC/ST", civil_title: "Exclusive Special Judge SC/ST Act", criminal_title: "Special Judge SC/ST (P.A.) Act", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "" },
-  { id: 17, court_name: "Addl. District and Sessions Judge (FTC-1)", short_code: "ADJ-FTC-1", civil_title: "Addl. District and Sessions Judge (FTC)", criminal_title: "Addl. Sessions Judge (FTC)", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "Addl. District and Sessions Judge (FTC)" },
-  { id: 19, court_name: "Addl. District and Sessions Judge / FTC-2 (14th Finance Commission)", short_code: "ADJ-FTC-2", civil_title: "Addl. District and Sessions Judge / FTC-New", criminal_title: "Addl. Sessions Judge / FTC-New", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "Addl. District and Sessions Judge / FTC-New" },
-  { id: 24, court_name: "Addl. District and Sessions Judge Court No. 12", short_code: "ADJ-12", civil_title: "Addl. District and Sessions Judge Court No. 12", criminal_title: "Addl. Sessions Judge Court No. 12", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "" },
-  { id: 25, court_name: "Addl. District and Sessions Judge Court No. 13", short_code: "ADJ-13", civil_title: "Addl. District and Sessions Judge Court No. 13", criminal_title: "Addl. Sessions Judge Court No. 13", cadre: "ADJ / Sessions", status: "ACTIVE", remarks: "" },
-  { id: 28, court_name: "Chief Judicial Magistrate (CJM Court)", short_code: "CJM", civil_title: "Chief Judicial Magistrate", criminal_title: "Chief Judicial Magistrate (CJM Court)", cadre: "Senior Division", status: "ACTIVE", remarks: "" },
-  { id: 1, court_name: "A.C.J.M-FTC/ A.C.J. Sd/FTC", short_code: "ACJM-FTC", civil_title: "Add. Civil Judge Senior Division (FTC)", criminal_title: "ACJM-FTC / Addl. Chief Judicial Magistrate FTC", cadre: "Senior Division / FTC", status: "ACTIVE", remarks: "" },
-  { id: 8, court_name: "Add. Civil Judge Senior Division Court No.1/ACJM-1st", short_code: "A.C.J.S.D. - 1", criminal_short_code: "ACJM-1st", civil_title: "Add. Civil Judge Senior Division Court No. 1", criminal_title: "ACJM-1st / Addl. Chief Judicial Magistrate 1st", cadre: "Senior Division", status: "ACTIVE", remarks: "" },
-  { id: 9, court_name: "Add. Civil Judge Senior Division Court No.2", short_code: "A.C.J.S.D. - 2", civil_title: "Add. Civil Judge Senior Division Court No. 2", criminal_title: "Add. Civil Judge Senior Division Court No. 2", cadre: "Senior Division", status: "ACTIVE", remarks: "" },
-  { id: 10, court_name: "Add. Civil Judge Senior Division Court No.3", short_code: "A.C.J.S.D. - 3", civil_title: "Add. Civil Judge Senior Division Court No. 3", criminal_title: "Add. Civil Judge Senior Division Court No. 3", cadre: "Senior Division", status: "ACTIVE", remarks: "" },
-  { id: 3, court_name: "ACJM-5 / Add. Civil Judge Senior Division Court No. 5", short_code: "A.C.J.S.D. - 5", criminal_short_code: "ACJM-5", civil_title: "Add. Civil Judge Senior Division Court No. 5", criminal_title: "ACJM-5 / Addl. Chief Judicial Magistrate 5th", cadre: "Senior Division", status: "ACTIVE", remarks: "" },
-  { id: 4, court_name: "ACJM-Add. Civil Judge Senior Division", short_code: "ACJSD-Main", criminal_short_code: "ACJM-Main", civil_title: "Add. Civil Judge Senior Division", criminal_title: "ACJM / Addl. Chief Judicial Magistrate", cadre: "Senior Division", status: "ACTIVE", remarks: "" },
-  { id: 29, court_name: "Addl. Civil Judge Junior Division Court No. 1 / AJM 1st", short_code: "ACJJD-1st", criminal_short_code: "AJM-1st", civil_title: "Addl. Civil Judge Junior Division Court No. 1", criminal_title: "AJM-1st / Addl. Judicial Magistrate 1st", cadre: "Junior Division", status: "VACANT", remarks: "" },
-  { id: 30, court_name: "Addl. Civil Judge Junior Division Court No. 2 / AJM 2nd", short_code: "ACJJD-2nd", criminal_short_code: "AJM-2nd", civil_title: "Addl. Civil Judge Junior Division Court No. 2", criminal_title: "AJM-2nd / Addl. Judicial Magistrate 2nd", cadre: "Junior Division", status: "VACANT", remarks: "" },
-  { id: 6, court_name: "Add. Civil Judge Junior Division-3rd /AJM-3rd Lakhimpur Kheri", short_code: "ACJJD-3rd", criminal_short_code: "AJM-3rd", civil_title: "Add. Civil Judge Junior Division-3rd", criminal_title: "AJM-3rd / Addl. Judicial Magistrate 3rd", cadre: "Junior Division", status: "VACANT", remarks: "" },
-  { id: 5, court_name: "Add. Civil Judge Junior Division Court No. 4/AJM-4", short_code: "ACJJD-4th", criminal_short_code: "AJM-4th", civil_title: "Add. Civil Judge Junior Division Court No. 4", criminal_title: "AJM-4th / Addl. Judicial Magistrate 4th", cadre: "Junior Division", status: "ACTIVE", remarks: "" },
-  { id: 7, court_name: "Add. Civil Judge Junior Division/FTC", short_code: "ACJJD-FTC", criminal_short_code: "AJM-FTC", civil_title: "Add. Civil Judge Junior Division (FTC)", criminal_title: "AJM-FTC / Addl. Judicial Magistrate (FTC)", cadre: "Junior Division / FTC", status: "ACTIVE", remarks: "" },
-  { id: 2, court_name: "A.J.M. - F.T.C. - New / Add. Civil Judge Jr. Div. FTC-New", short_code: "ACJJD-FTC-New", criminal_short_code: "AJM-FTC-New", civil_title: "Add. Civil Judge Junior Division (FTC-New)", criminal_title: "AJM-FTC-New / Addl. Judicial Magistrate FTC-New", cadre: "Junior Division / FTC", status: "ACTIVE", remarks: "" },
-  { id: 31, court_name: "Principal Judge, Family Court, Lakhimpur Kheri", short_code: "Family-Court", civil_title: "Principal Judge, Family Court, Lakhimpur Kheri", criminal_title: "Principal Judge, Family Court, Lakhimpur Kheri", cadre: "Family Court", status: "ACTIVE", remarks: "" },
-  { id: 32, court_name: "1st Addl. Principal Judge, Family Court", short_code: "Family-1st-Addl", civil_title: "1st Addl. Principal Judge, Family Court", criminal_title: "1st Addl. Principal Judge, Family Court", cadre: "Family Court", status: "ACTIVE", remarks: "" },
-  { id: 33, court_name: "District Magistrate / Collector, Lakhimpur Kheri", short_code: "DM-Collector", civil_title: "District Magistrate / Collector, Lakhimpur Kheri", criminal_title: "District Magistrate / Collector, Lakhimpur Kheri", cadre: "Revenue / Collectorate", status: "ACTIVE", remarks: "" },
-  { id: 34, court_name: "Additional District Magistrate (ADM), Lakhimpur Kheri", short_code: "ADM", civil_title: "Additional District Magistrate (ADM), Lakhimpur Kheri", criminal_title: "Additional District Magistrate (ADM), Lakhimpur Kheri", cadre: "Revenue / Collectorate", status: "ACTIVE", remarks: "" },
-  { id: 35, court_name: "Sub-Divisional Magistrate (SDM), Lakhimpur Kheri", short_code: "SDM", civil_title: "Sub-Divisional Magistrate (SDM), Lakhimpur Kheri", criminal_title: "Sub-Divisional Magistrate (SDM), Lakhimpur Kheri", cadre: "Revenue / Collectorate", status: "ACTIVE", remarks: "" },
-  { id: 36, court_name: "Court of Tehsildar, Lakhimpur Kheri", short_code: "Tehsildar", civil_title: "Court of Tehsildar, Lakhimpur Kheri", criminal_title: "Court of Tehsildar, Lakhimpur Kheri", cadre: "Revenue / Collectorate", status: "ACTIVE", remarks: "" },
-  { id: 37, court_name: "Court of Naib Tehsildar, Lakhimpur Kheri", short_code: "Naib-Tehsildar", civil_title: "Court of Naib Tehsildar, Lakhimpur Kheri", criminal_title: "Court of Naib Tehsildar, Lakhimpur Kheri", cadre: "Revenue / Collectorate", status: "ACTIVE", remarks: "" },
-  { id: 38, court_name: "Consolidation Officer (CO), Lakhimpur Kheri", short_code: "CO", civil_title: "Consolidation Officer (CO), Lakhimpur Kheri", criminal_title: "Consolidation Officer (CO), Lakhimpur Kheri", cadre: "Revenue / Collectorate", status: "ACTIVE", remarks: "" }
-];
+// Courts are loaded dynamically from Supabase / local backup (no hard-coded courts)
+var auditedCourtsData = [];
+var initialDeletedCourts = [];
 
-var initialDeletedCourts = [
-  "Addl. District & Sessions Judge Court No. 4 / Spl. Judge POCSO Act",
-  "Addl. District Judge / Exclusive Court of Cases of Crime Against Women",
-  "Addl. District and Sessions Judge Court No. 5",
-  "Addl. District and Sessions Judge Court No. 8",
-  "Addl. District and Sessions Judge Court No. 9",
-  "Addl. District and Sessions Judge Court No. 10",
-  "2nd Addl. District Judge / Spl Judge POCSO-2 (Court No. 15)",
-  "Addl. District and Sessions Judge Court No. 16",
-  "Add. Civil Judge Junior Division Court No. 5",
-  "Civil Judge Junior Division Lakhimpur Kheri",
-  "Civil Judge Senior Division Lakhimpur Kheri",
-  "Gram Nyayalaya Gola",
-  "Gram Nyayalaya Gola Tehsil Gola",
-  "S.O.C. Lakhimpur Kheri",
-  "Sub Divisional Magistrate/SDM Lakhimpur Kheri",
-  "Tehsildar Lakhimpur",
-  "Add. Sub Divisional Magistrate/ASDM Lakhimpur Kheri",
-  "Add. District Magistrate Judicial (ADM-J)",
-  "Add. District Magistrate Revenue (ADM-Rev)"
-];
-
-var defaultCourts = auditedCourtsData.map(c => c.court_name);
-var courtsList = [...auditedCourtsData];
+var defaultCourts = [];
+var courtsList = [];
 window.auditedCourtsData = auditedCourtsData;
 window.courtsList = courtsList;
 
@@ -4753,6 +4701,10 @@ async function showTab(tabId, event, navType = 'navigate') {
 
   if (tabId === 'helpers') {
     if (typeof renderHelpersTable === 'function') renderHelpersTable();
+  }
+
+  if (['add', 'update', 'transfer', 'all', 'causelist', 'helpers'].includes(tabId)) {
+    if (typeof renderCourtOptions === 'function') renderCourtOptions();
   }
 
 
@@ -10821,23 +10773,23 @@ function populateCourtSelect(selectElem, mode = 'civil') {
     selectElem.appendChild(optgroup);
   });
 
-  // Handle unmatched custom courts only in general mode (keep civil/criminal/family/revenue strictly scoped)
-  if (mode === 'general') {
-    const matchedNames = new Set(enriched.flatMap(c => orderedCadres.some(cd => cd.matches(c)) ? [c.court_name.toLowerCase()] : []));
-    const otherCourts = enriched.filter(c => !matchedNames.has(c.court_name.toLowerCase()));
-    if (otherCourts.length > 0) {
-      const otherGroup = document.createElement('optgroup');
-      otherGroup.label = 'Other Courts';
-      otherCourts.forEach((court) => {
-        const option = document.createElement('option');
-        option.value = court.court_name;
-        const code = court.short_code ? `[${court.short_code}] ` : '';
-        const vacantTag = (court.status === 'VACANT') ? ' (Vacant)' : '';
-        option.textContent = `${code}${court.court_name}${vacantTag}`;
-        otherGroup.appendChild(option);
-      });
-      selectElem.appendChild(otherGroup);
-    }
+  // Always include unmatched/custom courts in an "Other / General Courts" fallback group
+  const matchedNames = new Set(enriched.flatMap(c => orderedCadres.some(cd => cd.matches(c)) ? [c.court_name.toLowerCase()] : []));
+  const otherCourts = enriched.filter(c => !matchedNames.has(c.court_name.toLowerCase()));
+  if (otherCourts.length > 0) {
+    const otherGroup = document.createElement('optgroup');
+    otherGroup.label = 'Other / General Courts';
+    otherCourts.forEach((court) => {
+      const option = document.createElement('option');
+      option.value = court.court_name;
+      const rawCode = mode === 'criminal' ? (court.criminal_short_code || court.short_code) : court.short_code;
+      const code = rawCode ? `[${rawCode}] ` : '';
+      const title = mode === 'criminal' ? (court.criminal_title || court.court_name) : (court.civil_title || court.court_name);
+      const vacantTag = (court.status === 'VACANT') ? ' (Vacant)' : '';
+      option.textContent = `${code}${title}${vacantTag}`;
+      otherGroup.appendChild(option);
+    });
+    selectElem.appendChild(otherGroup);
   }
 
   // Preserve existing value if still valid or legacy case
@@ -10895,6 +10847,12 @@ function renderCourtOptions() {
     populateHelperCourtDropdowns();
   }
 }
+if (typeof window !== 'undefined') {
+  window.getEnrichedCourtsList = getEnrichedCourtsList;
+  window.populateCourtSelect = populateCourtSelect;
+  window.renderCourtOptions = renderCourtOptions;
+  window.renderSearchCourtFilterOptions = renderSearchCourtFilterOptions;
+}
 
 function renderCriminalCourtOptions() {
   const criminalSelects = [
@@ -10937,6 +10895,7 @@ function renderSearchCourtFilterOptions() {
       { label: 'Revenue & Collectorate Courts', matches: (c) => c.cadre === 'Revenue / Collectorate' }
     ];
 
+    const matchedCourtNames = new Set();
     cadreDefs.forEach((cadreDef) => {
       const courtsInCadre = enriched.filter(cadreDef.matches);
       if (courtsInCadre.length === 0) return;
@@ -10945,6 +10904,7 @@ function renderSearchCourtFilterOptions() {
       group.label = cadreDef.label;
 
       courtsInCadre.forEach((court) => {
+        matchedCourtNames.add(String(court.court_name || '').toLowerCase());
         const opt = document.createElement('option');
         opt.value = court.court_name;
         const code = court.short_code ? `[${court.short_code}] ` : '';
@@ -10955,8 +10915,27 @@ function renderSearchCourtFilterOptions() {
       el.appendChild(group);
     });
 
+    const otherCourts = enriched.filter((c) => !matchedCourtNames.has(String(c.court_name || '').toLowerCase()));
+    if (otherCourts.length > 0) {
+      const otherGroup = document.createElement('optgroup');
+      otherGroup.label = 'Other / General Courts';
+      otherCourts.forEach((court) => {
+        const opt = document.createElement('option');
+        opt.value = court.court_name;
+        const code = court.short_code ? `[${court.short_code}] ` : '';
+        const vacantTag = (court.status === 'VACANT') ? ' (Vacant)' : '';
+        opt.textContent = `${code}${court.civil_title || court.court_name}${vacantTag}`;
+        otherGroup.appendChild(opt);
+      });
+      el.appendChild(otherGroup);
+    }
+
     if (currentVal) el.value = currentVal;
   });
+
+  if (typeof window !== 'undefined' && typeof window.syncAllCasesCourtDropdownFromSelect === 'function') {
+    window.syncAllCasesCourtDropdownFromSelect();
+  }
 }
 
 function toggleCaseFormByType() {

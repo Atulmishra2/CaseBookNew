@@ -428,6 +428,10 @@ window.__casebook_tabs["all"] = `<div class="all-cases-container" data-all-scope
             </div>
           </div>
 
+          <button type="button" class="filter-reset-desktop" id="allCasesFilterResetDesktopBtn" onclick="resetAllCasesFilters()" title="Reset all filters">
+            <svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
           <button type="button" class="filter-apply" id="allCasesFilterApplyBtn" onclick="closeAllCasesFilterPopup()">Apply Filters</button>
         </form>
       </div>
@@ -843,6 +847,14 @@ function handleAllCasesPrint(sortBy) {
   }
 }
 
+function syncAllCasesCourtDropdownFromSelect() {
+  if (typeof initCustomDropdown === 'function') {
+    initCustomDropdown('allCasesCourtDropdown', 'allCasesCourtSelect', () => {
+      if (typeof renderUnifiedCasesView === 'function') renderUnifiedCasesView();
+    });
+  }
+}
+
 function initAllCasesSwipeGestures() {
   initAllCasesStatsSwipe();
   initAllCasesFilterTabsSwipe();
@@ -860,6 +872,10 @@ if (typeof window !== 'undefined') {
   window.initAllCasesStatsSwipe = initAllCasesStatsSwipe;
   window.initAllCasesFilterTabsSwipe = initAllCasesFilterTabsSwipe;
   window.initAllCasesSwipeGestures = initAllCasesSwipeGestures;
+  window.syncAllCasesCourtDropdownFromSelect = syncAllCasesCourtDropdownFromSelect;
+  window.addEventListener('casebook:data-synced', () => {
+    syncAllCasesCourtDropdownFromSelect();
+  });
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('#allCasesPrintBtn');
     if (toggleBtn) {

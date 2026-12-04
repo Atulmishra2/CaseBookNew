@@ -2165,7 +2165,7 @@ function syncCourtModalDropdowns(dropdownIds = []) {
   });
 }
 
-function openEditCourtModal(courtName, count = 0) {
+async function openEditCourtModal(courtName, count = 0) {
   const modal = document.getElementById("addCourtModal");
   const origInput = document.getElementById("editCourtOriginalName");
   const nameInput = document.getElementById("courtInput");
@@ -2192,7 +2192,7 @@ function openEditCourtModal(courtName, count = 0) {
   }
 
   // Ensure modal listeners (dual toggle, segmented status, scroll shadow, etc.) are bound
-  openAddCourtModal();
+  await openAddCourtModal();
   setCourtModalMode("edit", count);
 
   const rec = getEnrichedCourtRecord(courtName);
@@ -2580,6 +2580,11 @@ async function syncAllCourtsFromDatabase() {
     });
     if (typeof saveCourtsToBackup === "function") saveCourtsToBackup();
     if (typeof renderCourtOptions === "function") renderCourtOptions();
+    if (typeof window !== "undefined" && typeof CustomEvent !== "undefined") {
+      try {
+        window.dispatchEvent(new CustomEvent("casebook:courts-updated"));
+      } catch (_) {}
+    }
     if (typeof renderCriminalCourtOptions === "function") renderCriminalCourtOptions();
     if (typeof renderSearchCourtFilterOptions === "function") renderSearchCourtFilterOptions();
     renderCourtsTable();
